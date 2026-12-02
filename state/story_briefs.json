@@ -4,7 +4,11 @@
     "format": "anime_broken_mends",
     "title": "In This World Unsent Letters Grow Roots",
     "rule": "A written letter grows small visible roots while it remains undelivered. Handing it to its intended reader makes those roots fold back into ordinary paper immediately. Delivery does not magically change anybody's feelings.",
-    "cast": ["Mutsumi", "Grandpa Eiji", "Mr. Okabe"],
+    "cast": [
+      "Mutsumi",
+      "Grandpa Eiji",
+      "Mr. Okabe"
+    ],
     "beats": [
       "Mutsumi finds a sealed letter with a thick ball of roots filling Grandpa Eiji's desk drawer. Establish the rule and his fear: the letter apologizes to his former best friend, Mr. Okabe, after a quarrel last year.",
       "Mr. Okabe lives across the narrow hallway. Grandpa can easily deliver it, but says his friend will probably close the door. Mutsumi notices a thin root poking beneath Mr. Okabe's door. Do not explain that second root yet.",
@@ -19,11 +23,14 @@
     "id": "promises_red_thread_repair",
     "format": "anime_feelings_visible",
     "title": "In This World Broken Promises Leave Red Threads",
-    "rule": "A broken promise leaves a thin red thread on the promiser's wrist, pointing toward the person they disappointed. Only fulfilling that exact promise removes that thread. Threads do not force movement and cannot reveal anyone's thoughts.",
-    "cast": ["Ritsuko", "Grandma Yoshie"],
+    "rule": "An unfulfilled promise leaves a thin red thread on the promiser's wrist once its deadline passes, pointing toward the person they disappointed. Completing the promised action, even late, removes that thread. Threads do not force movement and cannot reveal anyone's thoughts.",
+    "cast": [
+      "Ritsuko",
+      "Grandma Yoshie"
+    ],
     "beats": [
-      "Ritsuko has promised to teach Grandma Yoshie to ride a bicycle before Ritsuko leaves for college. She has postponed their lessons until the last evening. Establish that the already-missed promised lessons left a red thread from Ritsuko's wrist toward Grandma.",
-      "Ritsuko brings a low, sturdy bicycle to a flat empty park path. Grandma is excited but ashamed of wobbling. Ritsuko steadies the saddle. The wrist thread stays because bringing the bicycle is not the same as teaching her to ride.",
+      "Last summer, Ritsuko promised to teach Grandma Yoshie to ride a bicycle, then postponed it for months. Tomorrow she leaves for college. Establish that her overdue promise left a red thread from her wrist toward Grandma. Tonight is her last chance to fulfill the action before leaving, although the original deadline is already past.",
+      "Ritsuko brings a low, sturdy bicycle to a flat empty park path. Grandma is excited but ashamed of wobbling. Ritsuko steadies the saddle. The wrist thread stays because bringing a bicycle does not fulfill her promise to teach Grandma to ride.",
       "Grandma tries, loses balance without falling, and plants both feet safely. She says Ritsuko should spend the evening packing. Ritsuko nearly agrees, then notices Grandma's shoes are already on the pedals again. Grandma still wants to learn.",
       "Ritsuko walks alongside, holding the saddle while Grandma pedals. She explains looking ahead rather than down. At Grandma's request, she gradually releases the saddle. Do not portray unsafe speed, traffic or a dangerous stunt.",
       "Grandma rides several steady meters alone. The exact promise is now fulfilled: Ritsuko's red thread quietly disappears. Grandma stops safely, plants both feet, and turns back smiling. Make this payoff visual, not an exposition speech.",
