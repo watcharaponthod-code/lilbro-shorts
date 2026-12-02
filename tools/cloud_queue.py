@@ -77,19 +77,23 @@ def cloud_json(prompt, label, prefer_meta=False):
     work.mkdir(parents=True, exist_ok=True)
     url, token = os.environ.get('WORKER_URL'), os.environ.get('ADMIN_TOKEN')
     if CF_AVAILABLE and url and token and not prefer_meta:
-        response = requests.post(url.rstrip('/') + '/llm', timeout=240,
-            headers={'Authorization': 'Bearer ' + token},
-            json={'prompt': prompt + '\nReply with only one JSON object.',
-                  'model': '@cf/openai/gpt-oss-120b', 'temperature': 0.65,
-                  'max_tokens': 6000, 'effort': 'medium'})
-        if response.ok:
+        try:
+            response = requests.post(url.rstrip('/') + '/llm', timeout=240,
+                headers={'Authorization': 'Bearer ' + token},
+                json={'prompt': prompt + '\nReply with only one JSON object.',
+                      'model': '@cf/openai/gpt-oss-120b', 'temperature': 0.65,
+                      'max_tokens': 6000, 'effort': 'medium'})
+        except requests.RequestException:
+            response = None
+        if response is not None and response.ok:
             try:
                 return make._parse_json(response.json()['text'])
             except (ValueError, KeyError, TypeError):
                 print('Cloudflare response was not complete JSON; using cloud-runner fallback')
         else:
             # Never log provider bodies: keep credentials and echoed request data out of Actions logs.
-            print(f'Cloudflare writer HTTP {response.status_code}; using existing Meta session on GitHub')
+            status = response.status_code if response is not None else 'transport failure'
+            print(f'Cloudflare writer {status}; using existing Meta session on GitHub')
             CF_AVAILABLE = False  # one failed CF request per run, not a quota-burning retry loop
     prompt_file, output_file = work / f'{label}.txt', work / f'{label}.json'
     prompt_file.write_text(prompt + '\nReply with ONLY the JSON object, no markdown.', encoding='utf-8')

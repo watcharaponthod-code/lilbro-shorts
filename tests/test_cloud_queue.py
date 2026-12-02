@@ -2,6 +2,7 @@ import importlib.util
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,12 @@ class CloudQueueTests(unittest.TestCase):
         return module
 
     def script(self):
-        return json.loads(next((ROOT / 'state/script_queue').glob('*.json')).read_text())
+        return {'format': 'anime_object_memories', 'title': 'In This World Test Objects Remember',
+                'description': '#anime #shorts #animestory #retroanime', 'music_mood': 'emotional',
+                'tags': [f'tag{i}' for i in range(15)], 'characters': {'TestPerson': 'A fictional test character'},
+                'scenes': [{'say': ' '.join(['word'] * 28),
+                            'video': '[0-4s] A room. [4-7s] A room. [7-10s] A room.', 'sfx': []}
+                           for _ in range(6)]}
 
     def test_rejects_duplicate_or_malformed_stories(self):
         module = self.module()
@@ -46,6 +52,12 @@ class CloudQueueTests(unittest.TestCase):
             approved = {'scores': {k: 8 for k in module.CRITERIA}}
             self.assertTrue(module.save_accepted(script, approved, [], [], target))
             self.assertEqual(json.loads(target.read_text())['quality']['avg'], 8)
+
+    def test_production_writer_refuses_local_execution(self):
+        module = self.module()
+        with patch.dict('os.environ', {'GITHUB_ACTIONS': 'false'}):
+            with self.assertRaisesRegex(RuntimeError, 'restricted to GitHub Actions'):
+                module.main()
 
 
 if __name__ == '__main__':
