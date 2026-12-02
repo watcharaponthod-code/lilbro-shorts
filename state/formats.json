@@ -320,5 +320,14 @@
   "scenes": [
    6
   ]
+ },
+ {
+  "id": "anime_object_memories",
+  "look": "anime",
+  "idea": "An everyday object preserves a memory under one consistent magical rule; a family discovers why it was cherished.",
+  "title_pattern": "In This World Umbrellas Remember Who Needed Them",
+  "scenes": [
+   6
+  ]
  }
 ]

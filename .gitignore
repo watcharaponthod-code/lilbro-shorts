@@ -2,3 +2,4 @@ node_modules/
 work/
 test/
 __pycache__/
+.maintenance-logs/

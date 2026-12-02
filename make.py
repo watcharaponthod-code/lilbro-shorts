@@ -345,6 +345,8 @@ def enqueue(final, s, why, stamp):
     meta.write_text(json.dumps({"script": s, "why": why}, ensure_ascii=False), encoding="utf-8")
     r = gh("release", "create", tag, str(final), str(meta), "--title", tag, "--notes", s["title"], "--prerelease")
     print("queued", tag, r.returncode, r.stderr[:200])
+    if r.returncode:
+        raise RuntimeError(f"failed to preserve rendered video in release {tag}: {r.stderr[:200]}")
 
 
 def drain_queue(hist):
@@ -906,7 +908,10 @@ def main():
             try:
                 vid = upload(final, s)
             except UploadLimit as e:
-                mark_limited(str(e)); enqueue(final, s, why, stamp); result["note"] = "upload limit: queued"; print(result["note"]); return
+                mark_limited(str(e)); enqueue(final, s, why, stamp)
+                if used_q:
+                    used_q.unlink(missing_ok=True)  # safe now: the completed video is durably queued
+                result["note"] = "upload limit: queued"; print(result["note"]); return
             result.update(id=vid, url=f"https://youtube.com/shorts/{vid}")
             print("UPLOADED", result["url"])
             hist.append({"id": vid, "t": time.time(), "format": fmt["id"], "title": s["title"], "why": why,
@@ -919,11 +924,8 @@ def main():
         mark_limited(str(e), hours=META_PAUSE_H); result["note"] = f"paused {META_PAUSE_H}h: {e}"; print(result["note"])
     except Exception as e:
         result["error"] = f"{type(e).__name__}: {e}"; print("ERROR", result["error"])
-        uq = locals().get("used_q")
-        if uq and uq.exists() and "clips" in str(e):    # meta.ai refused/failed most scenes: park it so the queue moves on
-            (STATE / "script_failed").mkdir(exist_ok=True)
-            uq.rename(STATE / "script_failed" / uq.name); print("parked failed queued script", uq.name)
-            result["note"] = "parked queued script after clip failure: " + result.pop("error")
+        # A timeout or expired session is not evidence of a bad script. Keep it for retry;
+        # the Codex maintainer can quarantine a specifically refused premise after reviewing diagnostics.
         if not a.no_upload and result.get("error"):   # meta.ai / LLM out of quota usually fails twice in a row: pause instead of burning runs
             prev = [json.loads(l) for l in (STATE / "runs.jsonl").read_text(encoding="utf-8").splitlines()[-1:] if l.strip()] \
                 if (STATE / "runs.jsonl").exists() else []

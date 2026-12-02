@@ -1,0 +1,64 @@
+name: publish-reviewed
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Successful short.yml render whose final.mp4 has been inspected"
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: short
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LOOK: anime
+      DAILY_MAX: ${{ vars.DAILY_MAX || '4' }}
+      MIN_GAP_MIN: ${{ vars.MIN_GAP_MIN || '300' }}
+      MATON_API_KEY: ${{ secrets.MATON_API_KEY }}
+      MATON_YT_MONKEY_CONNECTION: ${{ secrets.MATON_YT_MONKEY_CONNECTION }}
+      SOURCE_RUN: ${{ inputs.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Verify render source
+        run: |
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" > /tmp/render-run.json
+          python3 - <<'PY'
+          import json
+          r = json.load(open('/tmp/render-run.json'))
+          assert r['conclusion'] == 'success', 'Source render did not succeed'
+          assert r['path'] == '.github/workflows/short.yml', 'Unexpected source workflow'
+          assert r['head_branch'] == 'master', 'Source must be the production branch'
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: run-${{ inputs.run_id }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: work/reviewed
+      - name: Install media probe
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Publish reviewed video once
+        run: uv run -q --no-project --python 3.12 --with numpy --with requests python tools/publish_reviewed.py work/reviewed --run-id "$SOURCE_RUN"
+      - name: Save publication receipt
+        if: always()
+        run: |
+          git config user.name shorts-bot
+          git config user.email bot@users.noreply.github.com
+          git add state
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Record reviewed publication from $SOURCE_RUN"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          exit 1

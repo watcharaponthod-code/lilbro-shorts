@@ -78,6 +78,21 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(script_path.exists())
         self.assertEqual(json.loads((self.state / 'history.json').read_text())[-1]['id'], 'video-id')
 
+    def test_missing_footage_does_not_discard_a_reviewed_script(self):
+        q = self.state / 'script_queue'
+        q.mkdir()
+        script_path = q / '001.json'
+        script_path.write_text(json.dumps(self.script))
+        with self.assertRaises(SystemExit):
+            self.run_main(['--clips', str(self.root / 'missing')])
+        self.assertTrue(script_path.exists())
+
+    def test_failed_release_storage_is_not_reported_as_durable_queue(self):
+        from types import SimpleNamespace
+        with patch.object(make, 'gh', return_value=SimpleNamespace(returncode=1, stderr='storage unavailable')):
+            with self.assertRaises(RuntimeError):
+                make.enqueue(self.root / 'final.mp4', self.script, 'test', 'test')
+
 
 if __name__ == '__main__':
     unittest.main()
