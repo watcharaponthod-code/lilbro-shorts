@@ -855,11 +855,11 @@ def main():
         if a.script:
             s = jload(a.script, None); fmt = {"id": s.get("format", "test")}; why = "manual"
         elif queued and not os.environ.get("FORCE_FORMAT", "").strip():
-            # Reviewed Codex scripts go first; do not burn limited fallback LLM credits when the queue is empty.
+            # Reviewed cloud-maintenance scripts go first; do not burn credits in the rendering loop.
             s = jload(queued[0], None); used_q = queued[0]
             fmt = next((f for f in formats if f["id"] == s.get("format")), {"id": s.get("format", "queued")}); why = "queued-script"
         elif LOOK == "anime" and not os.environ.get("FORCE_FORMAT", "").strip():
-            raise QualityReject("script queue empty: Codex must replenish state/script_queue before rendering")
+            raise QualityReject("script queue empty: cloud-maintenance must replenish state/script_queue before rendering")
         else:
             pool = [f for f in formats if f.get("look") == "anime"] if LOOK == "anime" else [f for f in formats if f.get("look") != "anime"]
             fmt, why = pick_format(pool, hist)

@@ -1,0 +1,165 @@
+"""Bounded script writing + editorial review, executed only on GitHub-hosted runners."""
+import datetime as dt
+import json
+import os
+import random
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import make
+
+ROOT = Path(__file__).resolve().parents[1]
+CRITERIA = ('hook', 'clarity', 'logic', 'escalation', 'payoff', 'originality', 'visual')
+CF_AVAILABLE = True
+
+
+def validate(s, history, queued):
+    errors = []
+    title = s.get('title', '')
+    if not isinstance(title, str) or not title.startswith('In This World') or len(title) > 60:
+        errors.append('Title must begin In This World and be at most 60 characters')
+    if any(h.get('title', '').casefold() == title.casefold() for h in history + queued):
+        errors.append('Duplicate title')
+    names = set().union(*(set(q.get('characters', {})) for q in queued)) if queued else set()
+    names.update(n for h in history for n in h.get('cast', []))
+    chars = s.get('characters', {})
+    if not isinstance(chars, dict) or not chars or names.intersection(chars):
+        errors.append('Need a new cast, with fixed full appearances')
+    if s.get('music_mood') not in {'emotional', 'mystery', 'dramatic', 'epic', 'funny'}:
+        errors.append('Invalid music_mood')
+    if len(s.get('tags', [])) != 15:
+        errors.append('Need exactly 15 tags')
+    if not all(t in s.get('description', '') for t in ('#anime', '#shorts', '#animestory', '#retroanime')):
+        errors.append('Missing required description hashtags')
+    scenes = s.get('scenes', [])
+    if not isinstance(scenes, list) or len(scenes) != 6:
+        errors.append('Need exactly six scenes')
+    for i, scene in enumerate(scenes, 1):
+        if not isinstance(scene, dict):
+            errors.append(f'Scene {i} must be an object'); continue
+        words = len(scene.get('say', '').split())
+        if not 25 <= words <= 32:
+            errors.append(f'Scene {i} narration has {words} words; must have 25-32')
+        if not all(t in scene.get('video', '') for t in ('[0-4s]', '[4-7s]', '[7-10s]')):
+            errors.append(f'Scene {i} needs all three shot timings')
+        if not isinstance(scene.get('sfx'), list):
+            errors.append(f'Scene {i} needs an sfx array')
+    return errors
+
+
+def accepted(review):
+    try:
+        scores = [float(review['scores'][k]) for k in CRITERIA]
+        return all(6 <= v <= 10 for v in scores) and sum(scores) / len(scores) >= 7.5
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def save_accepted(s, review, history, queued, path):
+    if validate(s, history, queued) or not accepted(review):
+        return False
+    scores = {k: float(review['scores'][k]) for k in CRITERIA}
+    s['quality'] = {'avg': round(sum(scores.values()) / len(scores), 2), 'scores': scores,
+                    'reviewer': 'cloud-editor', 'reviewed_at': dt.datetime.now(dt.UTC).isoformat()}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(s, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return True
+
+
+def cloud_json(prompt, label, prefer_meta=False):
+    global CF_AVAILABLE
+    work = ROOT / 'work/cloud-writer'
+    work.mkdir(parents=True, exist_ok=True)
+    url, token = os.environ.get('WORKER_URL'), os.environ.get('ADMIN_TOKEN')
+    if CF_AVAILABLE and url and token and not prefer_meta:
+        response = requests.post(url.rstrip('/') + '/llm', timeout=240,
+            headers={'Authorization': 'Bearer ' + token},
+            json={'prompt': prompt + '\nReply with only one JSON object.',
+                  'model': '@cf/openai/gpt-oss-120b', 'temperature': 0.65,
+                  'max_tokens': 6000, 'effort': 'medium'})
+        if response.ok:
+            try:
+                return make._parse_json(response.json()['text'])
+            except (ValueError, KeyError, TypeError):
+                print('Cloudflare response was not complete JSON; using cloud-runner fallback')
+        else:
+            # Never log provider bodies: keep credentials and echoed request data out of Actions logs.
+            print(f'Cloudflare writer HTTP {response.status_code}; using existing Meta session on GitHub')
+            CF_AVAILABLE = False  # one failed CF request per run, not a quota-burning retry loop
+    prompt_file, output_file = work / f'{label}.txt', work / f'{label}.json'
+    prompt_file.write_text(prompt + '\nReply with ONLY the JSON object, no markdown.', encoding='utf-8')
+    output_file.unlink(missing_ok=True)
+    subprocess.run(['node', str(ROOT / 'ask_meta.mjs'), str(prompt_file), str(output_file)], check=True, timeout=300)
+    return json.loads(output_file.read_text(encoding='utf-8'))
+
+
+def main():
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        raise RuntimeError('Production writing is restricted to GitHub Actions; no local model/browser jobs')
+    queue_dir = ROOT / 'state/script_queue'
+    history = make.jload(ROOT / 'state/history.json', [])
+    queued = [make.jload(p, {}) for p in sorted(queue_dir.glob('*.json'))]
+    report = {'checked_at': dt.datetime.now(dt.UTC).isoformat(), 'before': len(queued), 'added': [], 'rejected': []}
+    formats = [f for f in make.jload(ROOT / 'state/formats.json', []) if f.get('look') == 'anime' and not f.get('style')]
+    rules = (ROOT / 'WRITING.md').read_text(encoding='utf-8')
+    max_new = min(2, max(0, 6 - len(queued)))
+    try:
+        for index in range(max_new):
+            previous = queued[-1].get('format') if queued else (history[-1].get('format') if history else None)
+            fmt = random.choice([f for f in formats if f['id'] != previous])
+            avoid = [{'title': h.get('title'), 'cast': h.get('cast', list(h.get('characters', {})))} for h in (history[-80:] + queued)]
+            prompt = f'''Write ONE finished, original Paper Crane Tales story as JSON. Follow this editorial brief exactly:
+{rules}
+Required format: {json.dumps(fmt)}
+Already used stories/cast; invent a distinctly different premise and new names: {json.dumps(avoid)}
+Plan the magic rule, the constraint, and the final reveal before writing. Check cause/effect and word counts silently.
+Use six scenes, each say 25-32 words. Return the complete script JSON, not an outline.'''
+            script = cloud_json(prompt, f'{index}-draft')
+            review = {}
+            for attempt in range(3):
+                script['format'] = fmt['id']
+                errors = validate(script, history, queued)
+                if not errors:
+                    review = cloud_json(f'''Independently edit this surreal retro-anime story for teens/adults, not a Roblox comedy.
+Score each criterion 1-10; 5 is average, 8 is strong. Criteria: {', '.join(CRITERIA)}.
+The quiet emotional payoff may be tender, surprising OR funny; a forced joke or escalating spectacle is not required.
+Check the actual magical rule stays consistent, every reveal is set up, characters and motives are introduced,
+each scene causes the next, visuals show the narrated action, and no scene requires unreadable text or a crowd.
+Do not reward generic morals, arbitrary magic exceptions or disconnected twists. Do not rubber-stamp the story.
+Return {{"scores":{{criterion:number for all seven criteria}},"weakest":"specific defect or none","fixes":["concrete changes"]}}.
+SCRIPT: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-review', prefer_meta=True)
+                    print('editor scores', json.dumps(review.get('scores', {})), 'weakest:', str(review.get('weakest', ''))[:180])
+                    name = dt.datetime.now(dt.UTC).strftime('%Y%m%d_%H%M%S') + f'_{index:02d}_{fmt["id"]}.json'
+                    if save_accepted(script, review, history, queued, queue_dir / name):
+                        report['added'].append(script['title']); queued.append(script)
+                        print('QUEUED', script['title']); break
+                if attempt == 2:
+                    report['rejected'].append({'title': script.get('title'), 'errors': errors, 'review': review})
+                    print('REJECTED; no script queued'); break
+                fixes = errors + review.get('fixes', [])
+                script = cloud_json(f'''Rewrite the full script JSON. Preserve the one core magic rule and fix these exact problems:
+{json.dumps(fixes)}. Every say must have 25-32 words; exactly six scenes.
+Keep the same schema and obey this brief: {rules}
+SCRIPT: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-rewrite')
+        report['queue_count'] = len(queued)
+        latest = max((h.get('t', 0) for h in history if h.get('id')), default=0)
+        report['hours_since_upload'] = round((time.time() - latest) / 3600, 2) if latest else None
+        if report['rejected'] or not queued or (latest and time.time() - latest > 36 * 3600):
+            raise RuntimeError('Cloud maintenance needs attention; see state/cloud_health.json')
+    except Exception as exc:
+        report['error'] = f'{type(exc).__name__}: {str(exc)[:250]}'
+        raise
+    finally:
+        (ROOT / 'state/cloud_health.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        if os.environ.get('GITHUB_STEP_SUMMARY'):
+            with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+                f.write('## Paper Crane Tales cloud maintenance\n```json\n' + json.dumps(report, ensure_ascii=False, indent=2) + '\n```\n')
+
+
+if __name__ == '__main__':
+    main()

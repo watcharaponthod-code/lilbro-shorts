@@ -1,3 +1,5 @@
+> CORRECTION: The user requires cloud-only runtime. The local Codex task described below was removed on 2026-12-02; it never performed a full editorial run. The replacement is GitHub cloud-maintenance using existing Cloudflare/Meta services. See README.md for current operations. The publication verification below remains valid.
+
 # Migration receipt — 2026-12-02
 
 - Working copy moved to `C:\Users\db2b2\projects\paper-crane-tales`; remote remains `watcharaponthod-code/lilbro-shorts`.
