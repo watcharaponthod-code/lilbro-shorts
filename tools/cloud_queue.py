@@ -110,16 +110,20 @@ def main():
     queued = [make.jload(p, {}) for p in sorted(queue_dir.glob('*.json'))]
     report = {'checked_at': dt.datetime.now(dt.UTC).isoformat(), 'before': len(queued), 'added': [], 'rejected': []}
     formats = [f for f in make.jload(ROOT / 'state/formats.json', []) if f.get('look') == 'anime' and not f.get('style')]
+    briefs = make.jload(ROOT / 'state/story_briefs.json', [])
     rules = (ROOT / 'WRITING.md').read_text(encoding='utf-8')
     max_new = min(2, max(0, 6 - len(queued)))
     try:
         for index in range(max_new):
             previous = queued[-1].get('format') if queued else (history[-1].get('format') if history else None)
-            fmt = random.choice([f for f in formats if f['id'] != previous])
+            used_titles = {s.get('title') for s in history + queued}
+            brief = next((b for b in briefs if b['title'] not in used_titles and b['format'] != previous), None)
+            fmt = next(f for f in formats if f['id'] == brief['format']) if brief else random.choice([f for f in formats if f['id'] != previous])
             avoid = [{'title': h.get('title'), 'cast': h.get('cast', list(h.get('characters', {})))} for h in (history[-80:] + queued)]
             prompt = f'''Write ONE finished, original Paper Crane Tales story as JSON. Follow this editorial brief exactly:
 {rules}
 Required format: {json.dumps(fmt)}
+Immutable story blueprint (if present, follow its rule, title, cast and six beats; do not invent a different premise): {json.dumps(brief)}
 Already used stories/cast; invent a distinctly different premise and new names: {json.dumps(avoid)}
 Plan the magic rule, the constraint, and the final reveal before writing. Check cause/effect and word counts silently.
 Use six scenes, each say 25-32 words. Return the complete script JSON, not an outline.'''
@@ -136,9 +140,12 @@ Check the actual magical rule stays consistent, every reveal is set up, characte
 each scene causes the next, visuals show the narrated action, and no scene requires unreadable text or a crowd.
 Do not reward generic morals, arbitrary magic exceptions or disconnected twists. Do not rubber-stamp the story.
 Return {{"scores":{{criterion:number for all seven criteria}},"weakest":"specific defect or none","fixes":["concrete changes"]}}.
+Immutable blueprint, if any: {json.dumps(brief)}
 SCRIPT: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-review', prefer_meta=True)
                     print('editor scores', json.dumps(review.get('scores', {})), 'weakest:', str(review.get('weakest', ''))[:180])
                     name = dt.datetime.now(dt.UTC).strftime('%Y%m%d_%H%M%S') + f'_{index:02d}_{fmt["id"]}.json'
+                    if brief:
+                        script['story_brief'] = brief['id']
                     if save_accepted(script, review, history, queued, queue_dir / name):
                         report['added'].append(script['title']); queued.append(script)
                         print('QUEUED', script['title']); break
@@ -149,11 +156,12 @@ SCRIPT: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-review'
                 script = cloud_json(f'''Rewrite the full script JSON. Preserve the one core magic rule and fix these exact problems:
 {json.dumps(fixes)}. Every say must have 25-32 words; exactly six scenes.
 Keep the same schema and obey this brief: {rules}
+IMMUTABLE BLUEPRINT: {json.dumps(brief)}. Do not change its rule, title, cast, or six-scene causal sequence.
 SCRIPT: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-rewrite')
         report['queue_count'] = len(queued)
         latest = max((h.get('t', 0) for h in history if h.get('id')), default=0)
         report['hours_since_upload'] = round((time.time() - latest) / 3600, 2) if latest else None
-        if report['rejected'] or not queued or (latest and time.time() - latest > 36 * 3600):
+        if (max_new and not report['added']) or not queued or (latest and time.time() - latest > 36 * 3600):
             raise RuntimeError('Cloud maintenance needs attention; see state/cloud_health.json')
     except Exception as exc:
         report['error'] = f'{type(exc).__name__}: {str(exc)[:250]}'

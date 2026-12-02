@@ -1,0 +1,34 @@
+[
+  {
+    "id": "letters_roots_neighbors",
+    "format": "anime_broken_mends",
+    "title": "In This World Unsent Letters Grow Roots",
+    "rule": "A written letter grows small visible roots while it remains undelivered. Handing it to its intended reader makes those roots fold back into ordinary paper immediately. Delivery does not magically change anybody's feelings.",
+    "cast": ["Mutsumi", "Grandpa Eiji", "Mr. Okabe"],
+    "beats": [
+      "Mutsumi finds a sealed letter with a thick ball of roots filling Grandpa Eiji's desk drawer. Establish the rule and his fear: the letter apologizes to his former best friend, Mr. Okabe, after a quarrel last year.",
+      "Mr. Okabe lives across the narrow hallway. Grandpa can easily deliver it, but says his friend will probably close the door. Mutsumi notices a thin root poking beneath Mr. Okabe's door. Do not explain that second root yet.",
+      "Grandpa asks Mutsumi to leave the letter outside. She points out that he would still never know whether the friend wanted to see him. She offers to stand beside him, without speaking for him. He agrees to knock himself.",
+      "Grandpa knocks and holds out the rooted letter. Mr. Okabe accepts it; its roots fold into the paper exactly as the rule promised. Neither man instantly smiles. Mr. Okabe steps back, revealing his own rooted letter waiting on a hall table.",
+      "Mr. Okabe admits he was afraid of the same closed door. He hands his letter to Grandpa; its roots fold away too. Each has to choose to accept the apology. Grandpa asks whether they can have tea, and Mr. Okabe nods.",
+      "Mutsumi leaves the two men pouring tea together. Back at Grandpa's desk, she places a small real potted plant in the now-empty drawer space. End on a concrete callback: for once, they have something growing that they actually want to keep. No moral lecture."
+    ],
+    "visual_constraints": "Three consistent ordinary humans. Root balls are small enough to carry, not giant trees. Sealed envelopes with absolutely no readable writing. One apartment corridor, Grandpa's desk, neighbor's hall table and tea room. Never show text on the letters; apologies are narrated."
+  },
+  {
+    "id": "promises_red_thread_repair",
+    "format": "anime_feelings_visible",
+    "title": "In This World Broken Promises Leave Red Threads",
+    "rule": "A broken promise leaves a thin red thread on the promiser's wrist, pointing toward the person they disappointed. Only fulfilling that exact promise removes that thread. Threads do not force movement and cannot reveal anyone's thoughts.",
+    "cast": ["Ritsuko", "Grandma Yoshie"],
+    "beats": [
+      "Ritsuko has promised to teach Grandma Yoshie to ride a bicycle before Ritsuko leaves for college. She has postponed their lessons until the last evening. Establish that the already-missed promised lessons left a red thread from Ritsuko's wrist toward Grandma.",
+      "Ritsuko brings a low, sturdy bicycle to a flat empty park path. Grandma is excited but ashamed of wobbling. Ritsuko steadies the saddle. The wrist thread stays because bringing the bicycle is not the same as teaching her to ride.",
+      "Grandma tries, loses balance without falling, and plants both feet safely. She says Ritsuko should spend the evening packing. Ritsuko nearly agrees, then notices Grandma's shoes are already on the pedals again. Grandma still wants to learn.",
+      "Ritsuko walks alongside, holding the saddle while Grandma pedals. She explains looking ahead rather than down. At Grandma's request, she gradually releases the saddle. Do not portray unsafe speed, traffic or a dangerous stunt.",
+      "Grandma rides several steady meters alone. The exact promise is now fulfilled: Ritsuko's red thread quietly disappears. Grandma stops safely, plants both feet, and turns back smiling. Make this payoff visual, not an exposition speech.",
+      "Grandma asks Ritsuko to promise a long visit after her first term. Ritsuko begins to answer automatically, then checks her train plans and offers one specific weekend she can keep. Grandma agrees. Close on their unthreaded hands resting together on the bicycle handlebar."
+    ],
+    "visual_constraints": "Two ordinary humans, one low bicycle, a flat quiet park path with no traffic. Grandma wears trousers and flat shoes; both wear simple bicycle helmets for the lesson, specified consistently. The red thread is thin and simple, never a glowing tangle. Do not show readable train plans or screens."
+  }
+]
