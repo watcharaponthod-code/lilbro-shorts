@@ -1,7 +1,7 @@
 name: short
 on:
   schedule:
-    - cron: "7 * * * *"    # hourly tick; make.py --gate keeps it to 10 uploads/24 h, >=110 min apart (GitHub often skips slots)
+    - cron: "7 * * * *"    # hourly tick; repository variables enforce the current daily cap and spacing
   workflow_dispatch:
     inputs:
       test:
@@ -17,7 +17,7 @@ on:
         type: string
         default: ""
       look:
-        description: "visual style: roblox (current) or anime (retro 90s TV anime, human characters)"
+        description: "visual style: anime (retro 90s TV anime, human characters)"
         type: string
         default: ""
 permissions:
@@ -38,9 +38,9 @@ jobs:
       FONTS_DIR: ${{ github.workspace }}/assets/fonts
       META_MAX_MIN: "16"
       FORCE_FORMAT: ${{ inputs.format }}
-      LOOK: ${{ inputs.look || vars.LOOK || 'roblox' }}
-      DAILY_MAX: ${{ vars.DAILY_MAX || '10' }}
-      MIN_GAP_MIN: ${{ vars.MIN_GAP_MIN || '110' }}
+      LOOK: ${{ inputs.look || vars.LOOK || 'anime' }}
+      DAILY_MAX: ${{ vars.DAILY_MAX || '4' }}
+      MIN_GAP_MIN: ${{ vars.MIN_GAP_MIN || '300' }}
       WORKER_URL: ${{ secrets.WORKER_URL }}
       ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
     steps:
@@ -83,6 +83,8 @@ jobs:
             work/*/script.json
             work/*/clips/gen_result.json
             work/*/clips/fail_*.html
+            work/*/clips/fail_*.png
+            work/*/clips/fail_*.json
           retention-days: 3
           if-no-files-found: ignore
 

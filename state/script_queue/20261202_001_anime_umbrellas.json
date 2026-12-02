@@ -1,0 +1,45 @@
+{
+  "format": "anime_object_memories",
+  "title": "In This World Umbrellas Remember Who Needed Them",
+  "description": "Her father kept a broken umbrella for twenty years. One rainy afternoon, she finally understood why. Which ordinary object would you never throw away? #anime #shorts #animestory #retroanime",
+  "music_mood": "emotional",
+  "tags": ["anime", "retro anime", "90s anime", "anime story", "in this world", "umbrella", "family story", "anime shorts", "emotional story", "animated story", "rainy day", "storytelling", "plot twist", "wholesome", "paper crane tales"],
+  "characters": {
+    "Fumika": "17-year-old Japanese girl, straight chin-length dark brown bob, cream cardigan over a pale blue blouse, charcoal pleated skirt, brown loafers, no hat, no jewelry",
+    "Hiroaki": "45-year-old Japanese man, short slightly graying black hair, olive work jacket over a white shirt, navy trousers, worn brown shoes, no hat, no glasses",
+    "Young Hiroaki": "25-year-old Japanese man, short black hair, faded olive work jacket over a white shirt, navy trousers, worn brown shoes, no hat, no glasses",
+    "Young Tomoko": "24-year-old Japanese woman, shoulder-length black hair tucked behind one ear, plain rust-red raincoat, cream trousers, brown shoes, no hat, no jewelry"
+  },
+  "scenes": [
+    {
+      "say": "In this world, umbrellas remember everyone they have sheltered. Open one in the rain, and its oldest memory appears. Fumika's father won't let her replace his broken umbrella.",
+      "video": "[0-4s] Inside a modest Japanese apartment doorway, Fumika holds a worn mustard-yellow umbrella with one bent rib while Hiroaki gently steadies her hand. [4-7s] Inside the same apartment doorway, close-up of the bent metal rib and a carefully stitched patch on the yellow fabric. [7-10s] Inside the same apartment doorway, Hiroaki shakes his head with a small protective smile as rain falls outside. No readable text anywhere.",
+      "sfx": []
+    },
+    {
+      "say": "So she opens it outside. Beneath the yellow fabric, a younger version of Dad appears, shivering beside a closed bakery. He has no umbrella. He's holding an empty lunchbox.",
+      "video": "[0-4s] Outside a modest Japanese apartment doorway in gentle rain, Fumika opens the worn mustard-yellow umbrella. [4-7s] Beneath the yellow umbrella outside the apartment doorway, close-up of Fumika watching a soft-edged memory appear. [7-10s] In the remembered scene outside a small closed bakery with blank wooden shutters, Young Hiroaki shivers in his wet olive jacket, holding an open empty plain metal lunchbox. No signs or writing.",
+      "sfx": []
+    },
+    {
+      "say": "A woman stops and pushes the umbrella into his hands. Then she puts half her bread inside his lunchbox. Fumika recognizes her mother's red coat, but Dad looks completely surprised.",
+      "video": "[0-4s] In the remembered rainy lane outside the closed bakery with blank wooden shutters, Young Tomoko in her rust-red raincoat offers a mustard-yellow umbrella to Young Hiroaki. [4-7s] Outside the same closed bakery, close-up of Young Tomoko placing half a plain bread roll into Young Hiroaki's empty metal lunchbox. [7-10s] Outside the same closed bakery, Young Hiroaki looks up in quiet surprise at Young Tomoko. Keep both beneath one yellow umbrella; no extra people.",
+      "sfx": []
+    },
+    {
+      "say": "The memory fades. Fumika asks why he never told her. Dad says everyone remembers their wedding. He wanted to keep the afternoon someone helped him before knowing his name.",
+      "video": "[0-4s] Outside the modest Japanese apartment doorway in gentle rain, the memory fades beneath Fumika's worn yellow umbrella. [4-7s] Inside the same apartment doorway, Fumika looks up at present-day Hiroaki with a softened expression. [7-10s] Inside the same apartment doorway, close-up of Hiroaki touching the old stitched patch on the yellow umbrella, smiling shyly. Quiet framing, no text.",
+      "sfx": []
+    },
+    {
+      "say": "She takes it to a repair shop instead. The next evening, Dad opens it in the rain. His wife's kindness appears again, beneath a straightened rib and a fresh patch.",
+      "video": "[0-4s] Inside a small umbrella repair workshop, close-up of Fumika laying the worn yellow umbrella and a plain envelope on a wooden counter; no other face visible. [4-7s] Outside the modest apartment doorway at rainy dusk, present-day Hiroaki opens the repaired mustard-yellow umbrella, its rib straight and fabric neatly patched. [7-10s] Beneath the repaired yellow umbrella outside the apartment, a soft-edged memory shows Young Tomoko offering bread to Young Hiroaki outside the bakery. No readable labels.",
+      "sfx": []
+    },
+    {
+      "say": "Fumika steps underneath beside him. Now she understands: he wasn't keeping the rain out. He was keeping that afternoon close. In this world, umbrellas remember who needed them.",
+      "video": "[0-4s] Outside the modest Japanese apartment doorway at rainy dusk, Fumika steps beside Hiroaki beneath the repaired mustard-yellow umbrella. [4-7s] Outside the same doorway, medium close-up of father and daughter exchanging a quiet smile as rain beads along the stitched fabric. [7-10s] Outside the same doorway, close-up of the repaired rib and yellow fabric above their shoulders, matching the opening composition. No writing, no sparkles, no crowds.",
+      "sfx": []
+    }
+  ]
+}

@@ -87,6 +87,13 @@ async function collect(p, i) {
     }
   }
   log(`scene ${i} timed out`, chat);
+  await p.screenshot({ path: path.join(outDir, `fail_${i}.png`) }).catch(() => {});
+  const diagnostic = await p.evaluate(() => ({
+    text: document.body.innerText.slice(-3500),
+    buttons: [...document.querySelectorAll('button,[role=button]')].map(b => ({text: b.innerText?.slice(0,100), label: b.getAttribute('aria-label')})).slice(-40),
+    videos: [...document.querySelectorAll('video')].map(v => ({src: v.currentSrc || v.src, readyState: v.readyState}))
+  })).catch(() => ({}));
+  fs.writeFileSync(path.join(outDir, `fail_${i}.json`), JSON.stringify(diagnostic, null, 2));
   return false;
 }
 

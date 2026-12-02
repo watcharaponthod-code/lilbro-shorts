@@ -327,7 +327,7 @@ class UploadLimit(Exception):
 
 
 # ---------------------------------------------------------------- upload queue (GitHub releases "q-*")
-REPO = os.environ.get("GITHUB_REPOSITORY", "watcharaphon-dotcom/lilbro-shorts")
+REPO = os.environ.get("GITHUB_REPOSITORY", "watcharaponthod-code/lilbro-shorts")
 
 
 def gh(*a, **k):
@@ -853,9 +853,11 @@ def main():
         if a.script:
             s = jload(a.script, None); fmt = {"id": s.get("format", "test")}; why = "manual"
         elif queued and not os.environ.get("FORCE_FORMAT", "").strip():
-            # scripts written by the Hermes agent (strong writer) go first; the free on-runner LLMs rarely pass the bar
+            # Reviewed Codex scripts go first; do not burn limited fallback LLM credits when the queue is empty.
             s = jload(queued[0], None); used_q = queued[0]
             fmt = next((f for f in formats if f["id"] == s.get("format")), {"id": s.get("format", "queued")}); why = "queued-script"
+        elif LOOK == "anime" and not os.environ.get("FORCE_FORMAT", "").strip():
+            raise QualityReject("script queue empty: Codex must replenish state/script_queue before rendering")
         else:
             pool = [f for f in formats if f.get("look") == "anime"] if LOOK == "anime" else [f for f in formats if f.get("look") != "anime"]
             fmt, why = pick_format(pool, hist)
@@ -899,8 +901,6 @@ def main():
             if c is None:
                 clips[i] = clips[i - 1] or clips[i + 1]
         final, T = assemble(s, clips, work)
-        if used_q and not a.no_upload:
-            used_q.unlink(missing_ok=True)      # consumed only once a video really exists (a failed run retries it)
         result["dur"] = T
         if not a.no_upload:
             try:
@@ -911,8 +911,10 @@ def main():
             print("UPLOADED", result["url"])
             hist.append({"id": vid, "t": time.time(), "format": fmt["id"], "title": s["title"], "why": why,
                          "cast": list((s.get("characters") or {}).keys())[:6]})
+            if used_q:
+                used_q.unlink(missing_ok=True)
     except QualityReject as e:
-        result["note"] = f"quality reject, nothing made: {e}"; print(result["note"])
+        result["error"] = f"quality reject, nothing made: {e}"; print(result["error"])
     except MetaQuota as e:          # the script stays first in the queue; no new clips until the pause ends
         mark_limited(str(e), hours=META_PAUSE_H); result["note"] = f"paused {META_PAUSE_H}h: {e}"; print(result["note"])
     except Exception as e:
