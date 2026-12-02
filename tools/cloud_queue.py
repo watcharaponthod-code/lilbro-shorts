@@ -120,6 +120,23 @@ def main():
             brief = next((b for b in briefs if b['title'] not in used_titles and b['format'] != previous), None)
             fmt = next(f for f in formats if f['id'] == brief['format']) if brief else random.choice([f for f in formats if f['id'] != previous])
             avoid = [{'title': h.get('title'), 'cast': h.get('cast', list(h.get('characters', {})))} for h in (history[-80:] + queued)]
+            if brief is None:
+                brief = cloud_json(f'''Plan ONE new surreal anime story, not the full script yet.
+Return JSON {{"id":"unique_slug","format":"{fmt['id']}","title":"In This World ...",
+"rule":"one exact rule and its one limitation","cast":["new names"],"beats":["six causal beats"],"visual_constraints":"locations and props"}}.
+Choose a small visible magical change to an everyday object or action. Avoid life-hour trading, time travel,
+rewinds, invisible numerical counters and vague memory exchange; they easily contradict themselves.
+Use 2-3 people, one practical obstacle, one fair clue in beat 2, and a reveal that uses that clue in beat 4-5.
+The resolution must require a human choice, not a new magical exception. Explain why the problem cannot be
+solved immediately. Beat 6 shows a concrete changed relationship. No surprise death or new final-scene character.
+Use exactly six distinct beats. Each can be narrated in 25-32 words and filmed with three quiet shots.
+Do not reuse these premises or cast: {json.dumps(avoid)}
+Example of the required planning detail (do not copy its story): {json.dumps(briefs[0] if briefs else {})}
+Editorial brief: {rules}''', f'{index}-plan')
+                if not isinstance(brief, dict) or len(brief.get('beats', [])) != 6 or not brief.get('rule'):
+                    raise ValueError('Cloud planner returned no complete six-beat rule-consistent blueprint')
+                brief['format'] = fmt['id']
+                (ROOT / 'work/cloud-writer' / f'{index}-blueprint.json').write_text(json.dumps(brief, indent=2), encoding='utf-8')
             prompt = f'''Write ONE finished, original Paper Crane Tales story as JSON. Follow this editorial brief exactly:
 {rules}
 Required format: {json.dumps(fmt)}
