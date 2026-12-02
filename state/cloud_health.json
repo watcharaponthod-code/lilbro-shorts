@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-12-02T08:44:20.201659+00:00",
+  "before": 2,
+  "added": [],
+  "rejected": [
+    {
+      "title": "In This World You Can Gift One Hour Of Life",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 6,
+          "clarity": 5,
+          "logic": 5,
+          "escalation": 4,
+          "payoff": 6,
+          "originality": 6,
+          "visual": 6
+        },
+        "weakest": "After the reveal there is no remaining obstacle: the quilt is finished effortlessly, the festival deadline and Mama's absence are never paid off, and Mrs. Sato delivers the central reveal as unearned exposition rather than something Tomomi discovers.",
+        "fixes": [
+          "Establish in scene 1 that Mama is gone and the festival is tonight, so the quilt has a specific deadline and emotional stake instead of a vague evening slipping away.",
+          "Remove or dim the golden hourglass light above Daichi's palm in scene 1, since his hour is already spent; showing it active contradicts the rule and makes the reveal feel like a retcon.",
+          "Make Tomomi earn the reveal: have her notice the date or age on the childhood drawing, or have Daichi's locket memory trigger it, instead of Mrs. Sato explaining it for her.",
+          "Give the final sewing a real cost or constraint, such as Tomomi's hands shaking, one last patch left, or Daichi's eyesight failing, so finishing the quilt requires effort rather than instantly resolving.",
+          "Add one closing visual beat tying the quilt to the festival or Mama, such as Tomomi placing it where Mama would have displayed it, instead of only smiling at a finished object."
+        ]
+      }
+    },
+    {
+      "title": "In This World Everyone Gets One 10 Second Rewind",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 6,
+          "clarity": 6,
+          "logic": 7,
+          "escalation": 5,
+          "payoff": 7,
+          "originality": 7,
+          "visual": 6
+        },
+        "weakest": "Scene 2 narration/visual mismatch and missing on-screen setup for Mom's spent rewind: Yuna says Keiko still holds her charm, but the video shows Chie talking about her own spent rewind, and Scene 3 then treats Mom's explanation as already given when it was never actually spoken.",
+        "fixes": [
+          "Rewrite Scene 2 say to have Chie say on-screen: 'I spent mine years ago, on ten seconds nobody else would remember,' while Keiko is shown still wearing her own charm, so Scene 3 follows directly.",
+          "Change Scene 2 third shot to a close-up of Keiko's intact charm instead of Chie's fading glow, matching the narration that Keiko saved hers.",
+          "Add one line in Scene 1 establishing that Chie's charm is already gone, so her spent rewind is visually set up before the cake falls.",
+          "Cut the Scene 4 line about reading handwriting aloud and replace it with Yuna finding a dated note in Chie's voice, then have Keiko confirm it in Scene 5, so the reveal is not carried by unreadable album text.",
+          "Give Yuna a sharper choice beat in Scene 6: show her hand moving toward the charm over the fallen cake, pausing, then pulling back, so not rewinding is an active decision rather than narration after the fact."
+        ]
+      }
+    }
+  ],
+  "queue_count": 2,
+  "hours_since_upload": 0.42,
+  "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
+}
