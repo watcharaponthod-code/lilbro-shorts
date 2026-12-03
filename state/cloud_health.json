@@ -1,34 +1,24 @@
 {
-  "checked_at": "2026-12-02T08:54:06.591683+00:00",
-  "before": 2,
-  "added": [
-    "In This World Unsent Letters Grow Roots"
-  ],
+  "checked_at": "2026-12-03T15:08:32.736984+00:00",
+  "before": 3,
+  "added": [],
   "rejected": [
     {
-      "title": "In This World Broken Promises Leave Red Threads",
-      "errors": [],
-      "review": {
-        "scores": {
-          "hook": 6,
-          "clarity": 8,
-          "logic": 8,
-          "escalation": 6,
-          "payoff": 7,
-          "originality": 7,
-          "visual": 8
-        },
-        "weakest": "Scene 5 payoff is undercut by explanatory narration that tells the ride and thread disappearance instead of letting the visual carry it, and several scenes use awkward second-person paraphrase rather than direct character speech",
-        "fixes": [
-          "Rewrite scene 1 hook as a concrete moment rather than a rule lecture, for example Ritsuko tugging the thread while packing before stating the rule briefly",
-          "Change scene 5 narration to minimal observation or silence, letting the close-up of the bare wrist and Grandma stopping and smiling deliver the fulfillment",
-          "Rewrite paraphrased lines like 'You say I should go pack' and 'You ask for a long visit' as direct dialogue: Grandma's actual packing suggestion and her actual request for a visit",
-          "Add one brief visual beat establishing the missed lessons in scene 1, such as a crossed-out lesson date on a calendar with no readable text, so the thread has a specific cause",
-          "Make scene 6 show Ritsuko's pause through a held breath and glance away rather than narrating that she checks plans, then give the exact weekend in her spoken promise"
-        ]
-      }
+      "title": "In This World Red Threads Bind Unkept Promises",
+      "errors": [
+        "Need a new cast, with fixed full appearances"
+      ],
+      "review": {}
+    },
+    {
+      "title": "In This World Forgotten Promises Leave Silver Feathers",
+      "errors": [
+        "Need a new cast, with fixed full appearances"
+      ],
+      "review": {}
     }
   ],
   "queue_count": 3,
-  "hours_since_upload": 0.56
+  "hours_since_upload": 30.84,
+  "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
