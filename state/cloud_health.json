@@ -1,24 +1,30 @@
 {
-  "checked_at": "2026-12-03T15:08:32.736984+00:00",
-  "before": 3,
+  "checked_at": "2026-12-04T09:45:11.930872+00:00",
+  "before": 2,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Red Threads Bind Unkept Promises",
-      "errors": [
-        "Need a new cast, with fixed full appearances"
-      ],
-      "review": {}
+      "title": "In This World Broken Promises Leave Red Threads",
+      "errors": [],
+      "review": {
+        "hook": 7,
+        "clarity": 7,
+        "logic": 5,
+        "escalation": 6,
+        "payoff": 6,
+        "originality": 7,
+        "visual": 7
+      }
     },
     {
-      "title": "In This World Forgotten Promises Leave Silver Feathers",
+      "title": "In This World A Borrowed Sketchbook Summons A Silver Teacup",
       "errors": [
         "Need a new cast, with fixed full appearances"
       ],
       "review": {}
     }
   ],
-  "queue_count": 3,
-  "hours_since_upload": 30.84,
+  "queue_count": 2,
+  "hours_since_upload": 12.78,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
