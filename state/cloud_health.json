@@ -1,30 +1,42 @@
 {
-  "checked_at": "2026-12-04T09:45:11.930872+00:00",
-  "before": 2,
+  "checked_at": "2026-12-04T20:58:29.998857+00:00",
+  "before": 1,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Broken Promises Leave Red Threads",
-      "errors": [],
-      "review": {
-        "hook": 7,
-        "clarity": 7,
-        "logic": 5,
-        "escalation": 6,
-        "payoff": 6,
-        "originality": 7,
-        "visual": 7
-      }
-    },
-    {
-      "title": "In This World A Borrowed Sketchbook Summons A Silver Teacup",
+      "title": "In This World Unspoken Apologies Become Paper Cranes",
       "errors": [
         "Need a new cast, with fixed full appearances"
       ],
       "review": {}
+    },
+    {
+      "title": "In This World Unspoken Grudges Become Feathers",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 4,
+          "clarity": 4,
+          "logic": 2,
+          "escalation": 3,
+          "payoff": 4,
+          "originality": 4,
+          "visual": 5
+        },
+        "weakest": "Ignores the immutable blueprint entirely: feather/grudge rule, Haruto/Aiko cast, and music-box plot replace the red-thread promise rule, Ritsuko/Grandma cast, and bicycle-lesson beats",
+        "fixes": [
+          "Replace the feather/grudge premise with the blueprint rule: an overdue promise leaves a thin red thread on Ritsuko's wrist pointing toward Grandma Yoshie, removed only by completing the promised action, with no thought-reading, forced movement, swelling, or sky-darkening",
+          "Replace Haruto/Aiko with Ritsuko and Grandma Yoshie and set the story on Ritsuko's last night before leaving for college, after months of postponing teaching Grandma to ride a bicycle",
+          "Follow the beats in order: bring a low sturdy bicycle to a flat empty park path, show bringing it does not remove the thread, show Grandma wobbling then planting both feet safely and putting her shoes back on the pedals to signal she still wants to learn",
+          "Show Ritsuko walking alongside holding the saddle, explaining looking ahead, then gradually releasing at Grandma's request, with no unsafe speed, traffic, or stunt",
+          "Make the payoff visual and rule-consistent: Grandma rides several steady meters alone, Ritsuko's thread quietly disappears, Grandma stops safely, plants both feet, and turns back smiling, with no exposition speech",
+          "Replace the music-box apology/melody resolution with the final promise beat: Grandma asks for a long visit, Ritsuko stops herself from answering automatically, checks her plans without showing readable text, and offers one specific keepable weekend",
+          "Enforce visual constraints throughout: two ordinary humans, one low bicycle, flat quiet park path with no traffic, trousers and flat shoes plus simple helmets for both during the lesson, and a thin simple red thread, closing on their unthreaded hands resting together on the handlebar"
+        ]
+      }
     }
   ],
-  "queue_count": 2,
-  "hours_since_upload": 12.78,
+  "queue_count": 1,
+  "hours_since_upload": 1.38,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
