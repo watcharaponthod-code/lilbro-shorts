@@ -1,22 +1,33 @@
 {
-  "checked_at": "2026-12-05T07:59:53.725693+00:00",
+  "checked_at": "2026-12-05T20:40:26.554844+00:00",
   "before": 1,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Unfinished Melodies Leave Floating Notes",
-      "errors": [
-        "Scene 1 needs all three shot timings",
-        "Scene 2 needs all three shot timings",
-        "Scene 3 needs all three shot timings",
-        "Scene 4 needs all three shot timings",
-        "Scene 5 needs all three shot timings",
-        "Scene 6 needs all three shot timings"
-      ],
-      "review": {}
+      "title": "In This World Broken Promises Leave Red Threads",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 7,
+          "clarity": 7,
+          "logic": 6,
+          "escalation": 6,
+          "payoff": 8,
+          "originality": 7,
+          "visual": 7
+        },
+        "weakest": "Scene 1 sets the lesson on early morning / late afternoon after an early-morning start, contradicting the blueprint's tonight-is-last-chance framing, and Scene 2 has Ritsuko hoping the thread stays unchanged, which muddles her motive to fulfill the promise",
+        "fixes": [
+          "Change Scene 1 to evening on Ritsuko's last night before leaving, with packing already visible, so tonight is clearly the final chance",
+          "Replace 'hoping the thread will stay unchanged' with Ritsuko knowing bringing the bicycle alone will not remove the thread because she has not yet taught Grandma to ride",
+          "Change Scene 6 from recalling October twelfth from memory to Ritsuko pausing, checking her train plans off-screen, then naming the specific keepable weekend",
+          "Keep the thread consistently thin and pointing toward Grandma in every wrist close-up, never wrapped, tangled, or shivering except for the single quiet disappearance in Scene 5",
+          "Remove Grandma's unused walking stick from the lesson scenes or show her setting it aside before mounting, so the prop does not imply a safety contradiction"
+        ]
+      }
     },
     {
-      "title": "In This World Forgotten Promise Cranes",
+      "title": "In This World Secrets Summon Paper Cranes",
       "errors": [
         "Need a new cast, with fixed full appearances"
       ],
@@ -24,6 +35,6 @@
     }
   ],
   "queue_count": 1,
-  "hours_since_upload": 12.37,
+  "hours_since_upload": 25.06,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
