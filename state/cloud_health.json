@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T20:40:26.554844+00:00",
+  "checked_at": "2026-12-06T07:46:49.732605+00:00",
   "before": 1,
   "added": [],
   "rejected": [
@@ -12,29 +12,47 @@
           "clarity": 7,
           "logic": 6,
           "escalation": 6,
-          "payoff": 8,
+          "payoff": 7,
           "originality": 7,
-          "visual": 7
+          "visual": 6
         },
-        "weakest": "Scene 1 sets the lesson on early morning / late afternoon after an early-morning start, contradicting the blueprint's tonight-is-last-chance framing, and Scene 2 has Ritsuko hoping the thread stays unchanged, which muddles her motive to fulfill the promise",
+        "weakest": "Final scene breaks visual logic and promise specificity: both characters are shown sitting on one low bicycle, and Ritsuko names only a precise Saturday weekend without actually naming it, so the new promise is not verifiably keepable",
         "fixes": [
-          "Change Scene 1 to evening on Ritsuko's last night before leaving, with packing already visible, so tonight is clearly the final chance",
-          "Replace 'hoping the thread will stay unchanged' with Ritsuko knowing bringing the bicycle alone will not remove the thread because she has not yet taught Grandma to ride",
-          "Change Scene 6 from recalling October twelfth from memory to Ritsuko pausing, checking her train plans off-screen, then naming the specific keepable weekend",
-          "Keep the thread consistently thin and pointing toward Grandma in every wrist close-up, never wrapped, tangled, or shivering except for the single quiet disappearance in Scene 5",
-          "Remove Grandma's unused walking stick from the lesson scenes or show her setting it aside before mounting, so the prop does not imply a safety contradiction"
+          "Replace 'both sitting on bike' with both standing beside the bicycle, hands resting together on the handlebar",
+          "Give the new promise a concrete, speakable date, e.g. 'the weekend of November 14th,' instead of 'a precise Saturday weekend'",
+          "Show Ritsuko pausing to recall her train plans in dialogue only, without showing readable plans or a screen",
+          "Keep Grandma standing with both feet planted when she stops, rather than implying she is seated with Ritsuko on the same bike"
         ]
       }
     },
     {
-      "title": "In This World Secrets Summon Paper Cranes",
-      "errors": [
-        "Need a new cast, with fixed full appearances"
-      ],
-      "review": {}
+      "title": "In This World A Paper Crane Demands Water",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 4,
+          "clarity": 4,
+          "logic": 2,
+          "escalation": 3,
+          "payoff": 3,
+          "originality": 4,
+          "visual": 4
+        },
+        "weakest": "complete blueprint violation: script replaces red-thread promise rule, Ritsuko/Grandma Yoshie, bicycle lesson, and thread-disappearance payoff with an unrelated paper-crane/water-fern story, so no beat, character, or magical rule from the immutable blueprint survives",
+        "fixes": [
+          "Discard Haruto, Mrs. Kiyomi, Miyu, paper crane, fern, and showcase entirely and restore Ritsuko and Grandma Yoshie",
+          "Restore the exact rule: overdue promise leaves thin red thread on promiser's wrist pointing toward disappointed person; completing promised action removes it; threads do not compel movement or reveal thoughts",
+          "Open on Ritsuko's wrist thread pointing toward Grandma the night before college departure, establishing last-summer bicycle-teaching promise and missed deadline",
+          "Make scene 2 fail correctly: bringing bicycle does not remove thread because promise was to teach riding, not to bring bicycle",
+          "Keep Grandma's wobble, safe foot-plant, and shoe-on-pedal-again cue as the reason Ritsuko stays instead of packing",
+          "Show gradual saddle release, steady solo ride of several meters, safe stop with both feet planted, and thread quietly disappearing with no exposition speech",
+          "End with Ritsuko checking real train plans and offering one specific keepable weekend for a long visit, then close on unthreaded hands together on handlebar",
+          "Remove crowd cheering, classroom showcase, glowing crane, and any compulsion magic; keep two humans, one low bicycle, flat quiet park path, trousers/flat shoes, simple helmets, thin non-glowing thread, and no readable screens or plans"
+        ]
+      }
     }
   ],
   "queue_count": 1,
-  "hours_since_upload": 25.06,
+  "hours_since_upload": 36.13,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
