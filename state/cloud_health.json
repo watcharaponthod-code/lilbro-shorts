@@ -1,45 +1,40 @@
 {
-  "checked_at": "2026-12-06T20:41:23.570990+00:00",
+  "checked_at": "2026-12-07T08:31:31.107845+00:00",
   "before": 1,
   "added": [],
   "rejected": [
+    {
+      "title": "In This World Lies Take Feathered Form",
+      "errors": [
+        "Need a new cast, with fixed full appearances"
+      ],
+      "review": {}
+    },
     {
       "title": "In This World Broken Promises Leave Red Threads",
       "errors": [],
       "review": {
         "scores": {
           "hook": 7,
-          "clarity": 6,
-          "logic": 6,
+          "clarity": 7,
+          "logic": 8,
           "escalation": 6,
-          "payoff": 7,
+          "payoff": 8,
           "originality": 7,
           "visual": 6
         },
-        "weakest": "Scene 3 contradicts the blueprint beat: Grandma plants feet on the pedals instead of trying, losing balance without falling, and planting both feet safely on the ground, so her offer to quit and Ritsuko's reason to stay lose their setup",
+        "weakest": "Helmet continuity breaks in scene 2 where Grandma holds her helmet after wearing it in scene 1, and scene 6 relies on off-screen train plans that cannot be shown without violating the no-readable-plans constraint",
         "fixes": [
-          "Rewrite Scene 3 so Grandma pedals briefly, wobbles without falling, plants both feet on the ground, then says Ritsuko should pack, followed by a shot of Grandma's shoes already back on the pedals showing she still wants to learn",
-          "Change Scene 5 so the thread quietly vanishes from Ritsuko's wrist instead of slipping off and falling on the grass, matching the stated rule that completing the action removes the thread",
-          "Remove the calendar page and folded train ticket close-ups, or make them clearly blank/unreadable, to obey the no readable plans/screens constraint and keep the October weekend as spoken dialogue only",
-          "Cut Scene 1 exposition about the rule haunting her and let the wrist close-up, taut thread, suitcase, and park meeting carry the setup visually",
-          "Make Scene 4 show Grandma explicitly asking for release before Ritsuko loosens her grip, preserving consent and cause-and-effect"
+          "Keep both helmets worn in every lesson shot, including scene 2, and remove the helmet-holding shot",
+          "Replace 'check my train plans' with a visible pause and a spoken check, such as Ritsuko pausing, thinking, then naming the specific weekend, with no plans or screen shown",
+          "Tighten scene 1 narration so the thread rule is shown through the wrist close-up rather than stated as a full rule in dialogue",
+          "Add one brief beat in scene 3 showing Ritsuko steadying the saddle before Grandma's first wobble so the support is established before the loss of balance",
+          "Make Grandma's renewed attempt clearer by showing her looking at the bicycle and resetting her posture before her feet return to the pedals"
         ]
       }
-    },
-    {
-      "title": "In This World Forgotten Plants Grow Leaves",
-      "errors": [
-        "Scene 1 needs all three shot timings",
-        "Scene 2 needs all three shot timings",
-        "Scene 3 needs all three shot timings",
-        "Scene 4 needs all three shot timings",
-        "Scene 5 needs all three shot timings",
-        "Scene 6 needs all three shot timings"
-      ],
-      "review": {}
     }
   ],
   "queue_count": 1,
-  "hours_since_upload": 49.02,
+  "hours_since_upload": 60.93,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
