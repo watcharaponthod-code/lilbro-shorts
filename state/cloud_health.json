@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-08T02:16:17.573232+00:00",
+  "checked_at": "2026-12-08T18:44:39.352939+00:00",
   "before": 1,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Overdue Promises Leave Red Threads",
+      "title": "In This World Broken Promises Leave Red Threads",
       "errors": [],
       "review": {
         "scores": {
@@ -14,32 +14,28 @@
           "escalation": 6,
           "payoff": 7,
           "originality": 7,
-          "visual": 5
+          "visual": 6
         },
-        "weakest": "Visual/logic contradiction in scene 3 plus rule violation in scene 1: the video shows Grandma's feet both planted firmly on the ground and already on the pedals at once, and the thread is described as glowing despite the blueprint requiring a thin, simple, non-glowing thread.",
+        "weakest": "Scene 1 misstates the magical rule as all promises create a thread, rather than only an unfulfilled promise after its deadline passes",
         "fixes": [
-          "Change scene 1 say/video from 'wrist glowing thin red thread' to 'thin simple red thread' with no glow, and keep the thread thin and unadorned in every shot.",
-          "Rewrite scene 3 video beat 2 to show one clear action in sequence: first both feet plant safely on the ground, then a separate shot of her feet returning to the pedals, not both at once.",
-          "In scene 6, remove 'check my train schedule' and any timetable glance; replace with Ritsuko pausing, thinking, then naming one specific weekend she has already decided she can keep, with no screen or timetable shown.",
-          "Fix the title to match the blueprint exactly: 'In This World Broken Promises Leave Red Threads'.",
-          "In scene 1, give Grandma a motivated reaction instead of generic surprise: show her already waiting beside the bicycle in her helmet, so her excitement is set up before the lesson."
+          "Rewrite Scene 1 narration to state the thread appears only after the promised deadline passes and disappears only when the promised action is completed",
+          "Remove 'checks train schedules' from Scene 6 narration and show Ritsuko pausing and thinking instead, keeping no readable plans or screens on screen",
+          "Split Scene 3 into two clear beats: Grandma plants both feet and tells Ritsuko to pack, then a separate shot shows her shoes returning to the pedals",
+          "Change Scene 6 ending from 'unthreaded wrists resting together' to 'unthreaded hands resting together on the handlebar' to match the blueprint",
+          "Make Scene 2 explicitly show the thread remains because bringing the bicycle is not teaching, rather than leaving the rule implied",
+          "Tighten Scene 1 visual to avoid repeating the thread close-up and medium shot of the same pointing action in one scene"
         ]
       }
     },
     {
-      "title": "In This World Broken Promises Leave Red Threads",
+      "title": "In This World Paper Cranes Mark Unreturned Borrowed Items",
       "errors": [
-        "Scene 1 needs all three shot timings",
-        "Scene 2 needs all three shot timings",
-        "Scene 3 needs all three shot timings",
-        "Scene 4 needs all three shot timings",
-        "Scene 5 needs all three shot timings",
-        "Scene 6 needs all three shot timings"
+        "Need a new cast, with fixed full appearances"
       ],
       "review": {}
     }
   ],
   "queue_count": 1,
-  "hours_since_upload": 78.65,
+  "hours_since_upload": 95.08,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
