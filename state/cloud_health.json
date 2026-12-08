@@ -1,40 +1,45 @@
 {
-  "checked_at": "2026-12-07T08:31:31.107845+00:00",
+  "checked_at": "2026-12-08T02:16:17.573232+00:00",
   "before": 1,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Lies Take Feathered Form",
-      "errors": [
-        "Need a new cast, with fixed full appearances"
-      ],
-      "review": {}
-    },
-    {
-      "title": "In This World Broken Promises Leave Red Threads",
+      "title": "In This World Overdue Promises Leave Red Threads",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 7,
-          "clarity": 7,
-          "logic": 8,
+          "hook": 6,
+          "clarity": 6,
+          "logic": 5,
           "escalation": 6,
-          "payoff": 8,
+          "payoff": 7,
           "originality": 7,
-          "visual": 6
+          "visual": 5
         },
-        "weakest": "Helmet continuity breaks in scene 2 where Grandma holds her helmet after wearing it in scene 1, and scene 6 relies on off-screen train plans that cannot be shown without violating the no-readable-plans constraint",
+        "weakest": "Visual/logic contradiction in scene 3 plus rule violation in scene 1: the video shows Grandma's feet both planted firmly on the ground and already on the pedals at once, and the thread is described as glowing despite the blueprint requiring a thin, simple, non-glowing thread.",
         "fixes": [
-          "Keep both helmets worn in every lesson shot, including scene 2, and remove the helmet-holding shot",
-          "Replace 'check my train plans' with a visible pause and a spoken check, such as Ritsuko pausing, thinking, then naming the specific weekend, with no plans or screen shown",
-          "Tighten scene 1 narration so the thread rule is shown through the wrist close-up rather than stated as a full rule in dialogue",
-          "Add one brief beat in scene 3 showing Ritsuko steadying the saddle before Grandma's first wobble so the support is established before the loss of balance",
-          "Make Grandma's renewed attempt clearer by showing her looking at the bicycle and resetting her posture before her feet return to the pedals"
+          "Change scene 1 say/video from 'wrist glowing thin red thread' to 'thin simple red thread' with no glow, and keep the thread thin and unadorned in every shot.",
+          "Rewrite scene 3 video beat 2 to show one clear action in sequence: first both feet plant safely on the ground, then a separate shot of her feet returning to the pedals, not both at once.",
+          "In scene 6, remove 'check my train schedule' and any timetable glance; replace with Ritsuko pausing, thinking, then naming one specific weekend she has already decided she can keep, with no screen or timetable shown.",
+          "Fix the title to match the blueprint exactly: 'In This World Broken Promises Leave Red Threads'.",
+          "In scene 1, give Grandma a motivated reaction instead of generic surprise: show her already waiting beside the bicycle in her helmet, so her excitement is set up before the lesson."
         ]
       }
+    },
+    {
+      "title": "In This World Broken Promises Leave Red Threads",
+      "errors": [
+        "Scene 1 needs all three shot timings",
+        "Scene 2 needs all three shot timings",
+        "Scene 3 needs all three shot timings",
+        "Scene 4 needs all three shot timings",
+        "Scene 5 needs all three shot timings",
+        "Scene 6 needs all three shot timings"
+      ],
+      "review": {}
     }
   ],
   "queue_count": 1,
-  "hours_since_upload": 60.93,
+  "hours_since_upload": 78.65,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
