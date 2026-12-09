@@ -1,34 +1,17 @@
 {
-  "checked_at": "2026-12-08T18:44:39.352939+00:00",
+  "checked_at": "2026-12-09T11:39:51.235531+00:00",
   "before": 1,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Broken Promises Leave Red Threads",
-      "errors": [],
-      "review": {
-        "scores": {
-          "hook": 6,
-          "clarity": 6,
-          "logic": 5,
-          "escalation": 6,
-          "payoff": 7,
-          "originality": 7,
-          "visual": 6
-        },
-        "weakest": "Scene 1 misstates the magical rule as all promises create a thread, rather than only an unfulfilled promise after its deadline passes",
-        "fixes": [
-          "Rewrite Scene 1 narration to state the thread appears only after the promised deadline passes and disappears only when the promised action is completed",
-          "Remove 'checks train schedules' from Scene 6 narration and show Ritsuko pausing and thinking instead, keeping no readable plans or screens on screen",
-          "Split Scene 3 into two clear beats: Grandma plants both feet and tells Ritsuko to pack, then a separate shot shows her shoes returning to the pedals",
-          "Change Scene 6 ending from 'unthreaded wrists resting together' to 'unthreaded hands resting together on the handlebar' to match the blueprint",
-          "Make Scene 2 explicitly show the thread remains because bringing the bicycle is not teaching, rather than leaving the rule implied",
-          "Tighten Scene 1 visual to avoid repeating the thread close-up and medium shot of the same pointing action in one scene"
-        ]
-      }
+      "title": "In This World Paper Cranes Carry Apologies",
+      "errors": [
+        "Need a new cast, with fixed full appearances"
+      ],
+      "review": {}
     },
     {
-      "title": "In This World Paper Cranes Mark Unreturned Borrowed Items",
+      "title": "In This World Broken Promises Ring A Silver Bell",
       "errors": [
         "Need a new cast, with fixed full appearances"
       ],
@@ -36,6 +19,6 @@
     }
   ],
   "queue_count": 1,
-  "hours_since_upload": 95.08,
+  "hours_since_upload": 111.99,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
