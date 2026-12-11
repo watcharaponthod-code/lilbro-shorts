@@ -1,55 +1,45 @@
 {
-  "checked_at": "2026-12-10T23:02:58.612740+00:00",
+  "checked_at": "2026-12-11T15:21:54.154272+00:00",
   "before": 1,
   "added": [],
   "rejected": [
     {
       "title": "In This World Broken Promises Leave Red Threads",
-      "errors": [],
-      "review": {
-        "scores": {
-          "hook": 7,
-          "clarity": 8,
-          "logic": 7,
-          "escalation": 6,
-          "payoff": 8,
-          "originality": 7,
-          "visual": 8
-        },
-        "weakest": "Scene 1 says the promise missed yesterday's deadline, contradicting the blueprint's last-summer promise postponed for months, which weakens the overdue weight and Ritsuko's guilt",
-        "fixes": [
-          "Change Scene 1 say to state the promise was made last summer and its deadline passed months ago, not yesterday, keeping tonight as the last chance before college",
-          "Show Grandma's quiet plea in Scene 3 video before Scene 4 references it, such as a close-up of her looking at Ritsuko and nodding toward the saddle, so the release is set up visually",
-          "In Scene 3, make the packing line a visible beat rather than only narrated, such as Grandma glancing at Ritsuko's packed bag by the bench before returning her shoes to the pedals",
-          "Tighten Scene 2 so the thread staying is tied to the unfulfilled teaching action, not only to the lesson not beginning, to keep the magical rule exact"
-        ]
-      }
+      "errors": [
+        "Scene 1 needs all three shot timings",
+        "Scene 2 needs all three shot timings",
+        "Scene 3 needs all three shot timings",
+        "Scene 4 needs all three shot timings",
+        "Scene 5 needs all three shot timings",
+        "Scene 6 needs all three shot timings"
+      ],
+      "review": {}
     },
     {
       "title": "In This World Broken Promises Leave Red Threads",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 5,
-          "clarity": 5,
-          "logic": 6,
-          "escalation": 4,
-          "payoff": 6,
-          "originality": 6,
-          "visual": 5
+          "hook": 6,
+          "clarity": 8,
+          "logic": 7,
+          "escalation": 6,
+          "payoff": 8,
+          "originality": 7,
+          "visual": 7
         },
-        "weakest": "Scene 1 never establishes last summer's promise, tomorrow's college departure, or that tonight is the last chance, and the packing-temptation beat is missing entirely, so the lesson starts without stakes or cause",
+        "weakest": "Scene 6 skips the setup for the specific weekend: Ritsuko states 'second weekend in November' with no beat showing her pausing, checking her plans, or resisting an automatic yes, so the careful promise lands as asserted rather than earned.",
         "fixes": [
-          "Rewrite scene 1 in the park at dusk, not the bedroom: Ritsuko says she promised last summer to teach Grandma to ride, she leaves for college tomorrow, and tonight is her last chance, while the thin thread visibly points from her wrist toward Grandma",
-          "Restore the missing beat as its own scene: Grandma wobbles, plants both feet safely, and tells Ritsuko to go pack; Ritsuko nearly agrees, then sees Grandma's shoes already back on the pedals, proving Grandma still wants to learn",
-          "Delete scene 6 as a duplicate ending and end on scene 5's unthreaded hands on the handlebar, keeping the thread's disappearance as the final visual payoff",
-          "Make scene 5's decision visual without readable text: Ritsuko pauses, touches her bag where her train plans are, then names one specific weekend she can keep instead of saying she checks what she knows",
-          "Fix scene 1 geography: do not have Grandma standing in Ritsuko's bedroom with a park window behind them; keep both characters together on the flat park path from the first shot"
+          "Add a 2-second beat in Scene 6 before the line: Ritsuko starts to say yes automatically, stops, glances at her backpack / pauses, then gives the specific weekend, keeping plans unreadable and off-screen.",
+          "Fix Scene 1 geography: do not have Grandma waiting outside Ritsuko's bedroom doorway and then cut to the park; keep the thread pointing toward the doorway, then show them together at the park, or establish Grandma is already at the park.",
+          "Tighten Scene 3 causality in the video order: show Grandma planting both feet, saying Ritsuko should pack, then a clear close-up of Grandma's shoes returning to the pedals before Ritsuko hesitates, so the visual proves she still wants to learn.",
+          "Make Scene 2's wobble motivated: Grandma should wobble while standing beside the bike or taking a first seated try, not while merely smiling, so the action matches the narration.",
+          "Strengthen escalation in Scene 4: add one visible micro-progression, such as Grandma's pedaling becoming steadier and her gaze lifting from the path to ahead, before Ritsuko releases the saddle, rather than a single gradual release."
         ]
       }
     }
   ],
   "queue_count": 1,
-  "hours_since_upload": 147.42,
+  "hours_since_upload": 163.74,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
