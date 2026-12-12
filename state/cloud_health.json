@@ -1,45 +1,44 @@
 {
-  "checked_at": "2026-12-11T15:21:54.154272+00:00",
+  "checked_at": "2026-12-12T09:44:28.237197+00:00",
   "before": 1,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Broken Promises Leave Red Threads",
-      "errors": [
-        "Scene 1 needs all three shot timings",
-        "Scene 2 needs all three shot timings",
-        "Scene 3 needs all three shot timings",
-        "Scene 4 needs all three shot timings",
-        "Scene 5 needs all three shot timings",
-        "Scene 6 needs all three shot timings"
-      ],
-      "review": {}
-    },
-    {
-      "title": "In This World Broken Promises Leave Red Threads",
+      "title": "In This World Forgotten Names Summon Paper Cranes",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 6,
-          "clarity": 8,
-          "logic": 7,
-          "escalation": 6,
-          "payoff": 8,
-          "originality": 7,
-          "visual": 7
+          "hook": 4,
+          "clarity": 3,
+          "logic": 2,
+          "escalation": 3,
+          "payoff": 3,
+          "originality": 4,
+          "visual": 3
         },
-        "weakest": "Scene 6 skips the setup for the specific weekend: Ritsuko states 'second weekend in November' with no beat showing her pausing, checking her plans, or resisting an automatic yes, so the careful promise lands as asserted rather than earned.",
+        "weakest": "Script completely ignores the immutable blueprint: wrong title, wrong magical rule, wrong cast, and wrong beats — it is a different paper-crane story, not the red-thread promise story",
         "fixes": [
-          "Add a 2-second beat in Scene 6 before the line: Ritsuko starts to say yes automatically, stops, glances at her backpack / pauses, then gives the specific weekend, keeping plans unreadable and off-screen.",
-          "Fix Scene 1 geography: do not have Grandma waiting outside Ritsuko's bedroom doorway and then cut to the park; keep the thread pointing toward the doorway, then show them together at the park, or establish Grandma is already at the park.",
-          "Tighten Scene 3 causality in the video order: show Grandma planting both feet, saying Ritsuko should pack, then a clear close-up of Grandma's shoes returning to the pedals before Ritsuko hesitates, so the visual proves she still wants to learn.",
-          "Make Scene 2's wobble motivated: Grandma should wobble while standing beside the bike or taking a first seated try, not while merely smiling, so the action matches the narration.",
-          "Strengthen escalation in Scene 4: add one visible micro-progression, such as Grandma's pedaling becoming steadier and her gaze lifting from the path to ahead, before Ritsuko releases the saddle, rather than a single gradual release."
+          "Replace the entire script with the blueprint story: Ritsuko, Grandma Yoshie, red thread from Ritsuko's wrist toward Grandma for the overdue bicycle-teaching promise",
+          "Remove the paper-crane rule, Haruto/Aiko, classroom/library/rooftop scenes, sunset-erasure threat, and spoken-name cure; none are set up by the blueprint",
+          "Open on the last night before Ritsuko leaves for college, showing the thin red thread on her wrist pointing toward Grandma",
+          "Show bringing the bicycle does NOT remove the thread; only Grandma actually riding fulfills the promise",
+          "Keep Grandma's wobble safe: she plants both feet, no fall, no traffic, no stunt, both in helmets, trousers and flat shoes",
+          "Make Grandma's renewed attempt visual: shoes back on pedals after she offers to let Ritsuko pack, causing Ritsuko to stay",
+          "Show gradual release of the saddle, then Grandma riding several steady meters alone, then the thread quietly disappearing with no exposition speech",
+          "End on the new promise beat: Ritsuko checks train plans off-screen, offers one specific keepable weekend, then close on their unthreaded hands together on the handlebar",
+          "Remove unreadable text, floating ink symbols, sand timer, glowing petals, and crowd/club scenes; keep one flat empty park path, one low bicycle, two humans"
         ]
       }
+    },
+    {
+      "title": "In This World Broken Promises Summon Paper Cranes",
+      "errors": [
+        "Need a new cast, with fixed full appearances"
+      ],
+      "review": {}
     }
   ],
   "queue_count": 1,
-  "hours_since_upload": 163.74,
+  "hours_since_upload": 182.1,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
