@@ -597,12 +597,22 @@ def quality_script(fmt, hist):
     raise QualityReject(f"no script reached the bar (best avg {best[0]:.1f}: {best[2].get('weakest', '')[:120]})")
 
 
+def shot_text(video):
+    """Writer models sometimes return the shots as {"[0-4s]": ...} or a list instead of one string."""
+    if isinstance(video, dict):
+        video = " ".join(f"[{str(k).strip(' []')}] {v}" for k, v in video.items())
+    elif isinstance(video, list):
+        video = " ".join(str(v) for v in video)
+    return video if isinstance(video, str) else ""
+
+
 def video_prompt(sc, chars=None):
+    video = shot_text(sc.get("video"))
     # every scene is generated in a separate chat, so repeat the exact look of each named character it shows
     chars = {str(k).strip(): v for k, v in (chars or {}).items() if str(k).strip()}
-    who = [f"{k}: {v}" for k, v in chars.items() if re.search(rf"\b{re.escape(k)}\b", sc["video"], re.I)]
+    who = [f"{k}: {v}" for k, v in chars.items() if re.search(rf"\b{re.escape(k)}\b", video, re.I)]
     looks = (" Characters (keep these exact looks): " + "; ".join(who) + ".") if who else ""
-    return (f"Create a 10-second vertical 9:16 video. {STYLE}{looks} {sc['video']} Animated on twos (12 fps) with the camera "
+    return (f"Create a 10-second vertical 9:16 video. {STYLE}{looks} {video} Animated on twos (12 fps) with the camera "
             f"cuts. No captions, no speech bubbles, no text except numbers or signs that are part of the story. AUDIO: no dialogue, no music.")
 
 

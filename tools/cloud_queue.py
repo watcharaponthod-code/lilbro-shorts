@@ -29,7 +29,9 @@ def validate(s, history, queued):
     names.update(n for h in history for n in h.get('cast', []))
     chars = s.get('characters', {})
     if not isinstance(chars, dict) or not chars or names.intersection(chars):
-        errors.append('Need a new cast, with fixed full appearances')
+        used = ', '.join(sorted(names.intersection(chars))) if isinstance(chars, dict) else ''
+        errors.append('Need a new cast, with fixed full appearances'
+                      + (f' (these names are already used: {used})' if used else ' (characters must be a name-to-appearance map)'))
     if s.get('music_mood') not in {'emotional', 'mystery', 'dramatic', 'epic', 'funny'}:
         errors.append('Invalid music_mood')
     if len(s.get('tags', [])) != 15:
@@ -45,7 +47,8 @@ def validate(s, history, queued):
         words = len(scene.get('say', '').split())
         if not 25 <= words <= 32:
             errors.append(f'Scene {i} narration has {words} words; must have 25-32')
-        if not all(t in scene.get('video', '') for t in ('[0-4s]', '[4-7s]', '[7-10s]')):
+        scene['video'] = make.shot_text(scene.get('video'))  # store one string, whatever shape the model returned
+        if not all(t in scene['video'] for t in ('[0-4s]', '[4-7s]', '[7-10s]')):
             errors.append(f'Scene {i} needs all three shot timings')
         if not isinstance(scene.get('sfx'), list):
             errors.append(f'Scene {i} needs an sfx array')
@@ -143,7 +146,8 @@ Required format: {json.dumps(fmt)}
 Immutable story blueprint (if present, follow its rule, title, cast and six beats; do not invent a different premise): {json.dumps(brief)}
 Already used stories/cast; invent a distinctly different premise and new names: {json.dumps(avoid)}
 Plan the magic rule, the constraint, and the final reveal before writing. Check cause/effect and word counts silently.
-Use six scenes, each say 25-32 words. Return the complete script JSON, not an outline.'''
+Use six scenes, each say 25-32 words. Each "video" is ONE string (not an object or list) containing [0-4s], [4-7s] and [7-10s].
+Return the complete script JSON, not an outline.'''
             script = cloud_json(prompt, f'{index}-draft')
             review = {}
             for attempt in range(3):
@@ -172,6 +176,7 @@ SCRIPT: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-review'
                 fixes = errors + review.get('fixes', [])
                 script = cloud_json(f'''Rewrite the full script JSON. Preserve the one core magic rule and fix these exact problems:
 {json.dumps(fixes)}. Every say must have 25-32 words; exactly six scenes.
+Each "video" is ONE string containing [0-4s], [4-7s] and [7-10s].
 Keep the same schema and obey this brief: {rules}
 IMMUTABLE BLUEPRINT: {json.dumps(brief)}. Do not change its rule, title, cast, or six-scene causal sequence.
 SCRIPT: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-rewrite')

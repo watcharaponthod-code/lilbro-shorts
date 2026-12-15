@@ -39,7 +39,7 @@ def main():
             for i, sc in enumerate(scenes, 1):
                 words = len(sc.get('say', '').split())
                 check(25 <= words <= 32, f'scene {i}: narration has {words} words, expected 25-32')
-                check(all(t in sc.get('video', '') for t in ['[0-4s]', '[4-7s]', '[7-10s]']), f'scene {i}: missing shot timing')
+                check(isinstance(sc.get('video'), str) and all(t in sc['video'] for t in ['[0-4s]', '[4-7s]', '[7-10s]']), f'scene {i}: missing shot timing')
                 check(isinstance(sc.get('sfx'), list), f'scene {i}: sfx must be a list')
         except (ValueError, TypeError, KeyError) as exc:
             errors.append(f'{path.name}: {exc}')

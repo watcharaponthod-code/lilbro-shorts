@@ -25,6 +25,15 @@ class CloudQueueTests(unittest.TestCase):
                             'video': '[0-4s] A room. [4-7s] A room. [7-10s] A room.', 'sfx': []}
                            for _ in range(6)]}
 
+    def test_accepts_shots_returned_as_an_object_and_stores_one_string(self):
+        module = self.module()
+        script = self.script()
+        for scene in script['scenes']:
+            scene['video'] = {'0-4s': 'A room.', '[4-7s]': 'A door.', '[7-10s]': 'A desk.'}
+        self.assertEqual(module.validate(script, [], []), [])
+        self.assertEqual(script['scenes'][0]['video'], '[0-4s] A room. [4-7s] A door. [7-10s] A desk.')
+        self.assertIn('A door.', module.make.video_prompt(script['scenes'][0], script['characters']))
+
     def test_rejects_duplicate_or_malformed_stories(self):
         module = self.module()
         script = self.script()
