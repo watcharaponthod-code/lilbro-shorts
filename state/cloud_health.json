@@ -1,15 +1,8 @@
 {
-  "checked_at": "2026-12-14T14:27:47.305897+00:00",
+  "checked_at": "2026-12-15T14:08:04.736715+00:00",
   "before": 1,
   "added": [],
   "rejected": [
-    {
-      "title": "In This World Lanterns Reveal Doubt",
-      "errors": [
-        "Need a new cast, with fixed full appearances"
-      ],
-      "review": {}
-    },
     {
       "title": "In This World Broken Promises Leave Red Threads",
       "errors": [
@@ -21,9 +14,16 @@
         "Scene 6 needs all three shot timings"
       ],
       "review": {}
+    },
+    {
+      "title": "In This World Red Threads of Unkept Promises",
+      "errors": [
+        "Need a new cast, with fixed full appearances"
+      ],
+      "review": {}
     }
   ],
   "queue_count": 1,
-  "hours_since_upload": 234.79,
+  "hours_since_upload": 258.47,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
