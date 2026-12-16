@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T08:41:10.451361+00:00",
+  "checked_at": "2026-12-16T21:13:05.031497+00:00",
   "before": 0,
   "added": [],
   "rejected": [
@@ -8,33 +8,33 @@
       "errors": [],
       "review": {
         "scores": {
-          "hook": 6,
-          "clarity": 7,
-          "logic": 6,
+          "hook": 5,
+          "clarity": 6,
+          "logic": 7,
           "escalation": 5,
-          "payoff": 7,
-          "originality": 7,
+          "payoff": 6,
+          "originality": 6,
           "visual": 6
         },
-        "weakest": "Scene 3 drops the cause for Grandma's renewed attempt: her line telling Ritsuko to go pack and Ritsuko nearly agreeing are never shown, so the pedal reset reads as narration rather than a motivated choice",
+        "weakest": "Scene 3 drops the causal turn: no wobble/lost balance, no Grandma telling Ritsuko to go pack, and no clear near-agreement before the pedal cue, so the decision to continue feels asserted rather than earned",
         "fixes": [
-          "In scene 3, show Grandma saying Ritsuko should go pack and Ritsuko pausing as if to agree before Grandma puts her shoes back on the pedals",
-          "In scene 6, show Ritsuko starting an automatic yes, stopping herself, then naming one specific keepable weekend instead of the vague first weekend after term ends",
-          "Remove the hand touching a schedule in scene 6 and replace it with Ritsuko pausing, thinking, then answering, keeping all plans off-screen",
-          "In scene 1, cut the explanatory clause about tomorrow and the promise from the say line and let the suitcase, thread, and Grandma in the doorway carry it",
-          "In scene 2, keep the thread visibly slack or unchanged rather than taut, since the rule says threads do not force movement"
+          "Rewrite Scene 3 say to include Grandma wobbling without falling, planting both feet, telling Ritsuko to go pack, Ritsuko almost agreeing, then noticing Grandma's shoes returning to the pedals",
+          "Trim Scene 1 say to show the overdue promise through image and one short line instead of explaining deadline, train, and thread in one exposition block",
+          "In Scene 5 remove 'its absence confirming fulfillment' and let the thread fading plus Grandma stopping and smiling carry the payoff with no explanatory narration",
+          "In Scene 6 make the specific weekend land as a checked choice in dialogue, e.g. Ritsuko pauses and names the weekend she can keep, rather than adding 'the 14th' as an unexplained date",
+          "In Scene 2 keep the thread visibly unchanged but avoid calling it 'taut', which implies pulling/force against the rule that threads do not force movement"
         ]
       }
     },
     {
-      "title": "In This World Unspoken Apologies Become Silver Feathers",
+      "title": "In This World Missed Appointments Spawn Silver Hourglasses",
       "errors": [
-        "Need a new cast, with fixed full appearances (these names are already used: Sora)"
+        "Need a new cast, with fixed full appearances (these names are already used: Mika, Sora)"
       ],
       "review": {}
     }
   ],
   "queue_count": 0,
-  "hours_since_upload": 2.3,
+  "hours_since_upload": 14.85,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
