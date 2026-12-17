@@ -1,0 +1,50 @@
+{
+ "format": "anime_object_memories",
+ "title": "In This World Suitcases Pack Themselves",
+ "description": "One bag. Two very different vacation plans. #anime #shorts #animestory #animecomedy",
+ "music_mood": "funny",
+ "tags": [
+  "anime",
+  "anime comedy",
+  "anime shorts",
+  "vacation",
+  "boss joke",
+  "funny animation",
+  "anime skit",
+  "english dub",
+  "comedy shorts",
+  "plot twist",
+  "anime argument",
+  "banter",
+  "anime argument",
+  "original anime",
+  "anime roast"
+ ],
+ "characters": {
+  "Kiyosei": "32-year-old man with tied dark hair in olive shirt",
+  "Norihane": "31-year-old woman with curly black bob in yellow jacket"
+ },
+ "scenes": [
+  {
+   "say": "Why the hell did you pack my boss?|I told the suitcase to grab everything stressing you out!|Zip it back up.",
+   "video": "[0-4s] In a bedroom Kiyosei points at an open suitcase containing a bewildered bald manager in a tie. [4-7s] Norihane shrugs as the manager offers a stack of paperwork. [7-10s] Kiyosei pushes the papers back in and the manager pulls the lid shut himself.",
+   "sfx": []
+  }
+ ],
+ "duration_seconds": 10,
+ "mode": "banter",
+ "quality": {
+  "avg": 7.86,
+  "scores": {
+   "hook": 9.0,
+   "clarity": 8.0,
+   "logic": 7.0,
+   "escalation": 7.0,
+   "payoff": 8.0,
+   "originality": 7.0,
+   "visual": 9.0
+  },
+  "reviewer": "cloud-editor",
+  "reviewed_at": "2026-12-17T16:41:10.751478+00:00"
+ }
+}
