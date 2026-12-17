@@ -6,11 +6,11 @@ Retro Japanese anime Shorts with surreal "In This World" stories, English Andrew
 
 All scheduled work runs on GitHub-hosted runners and the existing Cloudflare Worker. There is no local Codex process, Windows task, Hermes job or self-hosted runner for this channel. The local repository is only a development checkout. The PC can be switched off.
 
-- `cloud-maintenance` (`maintain.yml`): every six hours, write and independently review up to two new scripts per run, targeting a six-script reserve. Uses the existing Cloudflare /llm route; when unavailable, uses the existing Meta AI session from a GitHub-hosted runner. It never purchases more quota or transfers local Codex login credentials.
-- `short` (`short.yml`): hourly publishing check. Existing limits remain four uploads per rolling 24 hours, at least 300 minutes apart. Generate Meta AI clips, narrate, assemble and upload through Maton on GitHub-hosted runners.
+- `cloud-maintenance` (`maintain.yml`): every four hours, write and independently review up to three new scripts per run, targeting a twelve-script reserve. Uses the existing Cloudflare /llm route; when unavailable, uses the existing Meta AI session from a GitHub-hosted runner. It never purchases more quota or transfers local Codex login credentials.
+- `short` (`short.yml`): hourly publishing check. The target is up to ten uploads per rolling 24 hours, at least 105 minutes apart. Generate one Meta AI clip per 10-second Short, narrate, assemble and upload through Maton on GitHub-hosted runners.
 - `publish-reviewed`: manually publish an already inspected cloud render without generating it again.
 
-All workflows share one concurrency group to serialize queue/publication state changes. Cloud maintenance reports are in Actions job summaries and `state/cloud_health.json`; actual uploads are recorded with video IDs in `state/history.json`. No script enters the queue without schema validation and editorial review (all seven scores >=6, average >=7.5). An empty queue fails clearly. Rejected stories stay out of the queue; a refill with no accepted story or overdue uploads fails visibly. Each story uses an explicit rule and six-beat blueprint before drafting; the cloud planner creates new blueprints after the initial reviewed examples are used.
+All workflows share one concurrency group to serialize queue/publication state changes. Cloud maintenance reports are in Actions job summaries and `state/cloud_health.json`; actual uploads are recorded with video IDs in `state/history.json`. No script enters the queue without schema validation and editorial review (all seven scores >=6, average >=7.5). An empty queue fails clearly. Rejected stories stay out of the queue; a refill with no accepted story or overdue uploads fails visibly. Each new story uses a single setting and a visually explicit hook, consequence and payoff.
 
 Story rules: [WRITING.md](WRITING.md). Operations: [MAINTENANCE.md](MAINTENANCE.md).
 

@@ -39,14 +39,16 @@ def validate(s, history, queued):
     if not all(t in s.get('description', '') for t in ('#anime', '#shorts', '#animestory', '#retroanime')):
         errors.append('Missing required description hashtags')
     scenes = s.get('scenes', [])
-    if not isinstance(scenes, list) or len(scenes) != 6:
-        errors.append('Need exactly six scenes')
+    micro = s.get('duration_seconds') == 10
+    count, low, high = (1, 15, 22) if micro else (6, 25, 32)
+    if not isinstance(scenes, list) or len(scenes) != count:
+        return errors + [f'Need exactly {count} scenes']
     for i, scene in enumerate(scenes, 1):
         if not isinstance(scene, dict):
             errors.append(f'Scene {i} must be an object'); continue
         words = len(scene.get('say', '').split())
-        if not 25 <= words <= 32:
-            errors.append(f'Scene {i} narration has {words} words; must have 25-32')
+        if not low <= words <= high:
+            errors.append(f'Scene {i} narration has {words} words; must have {low}-{high}')
         scene['video'] = make.shot_text(scene.get('video'))  # store one string, whatever shape the model returned
         if not all(t in scene['video'] for t in ('[0-4s]', '[4-7s]', '[7-10s]')):
             errors.append(f'Scene {i} needs all three shot timings')
@@ -113,73 +115,54 @@ def main():
     queued = [make.jload(p, {}) for p in sorted(queue_dir.glob('*.json'))]
     report = {'checked_at': dt.datetime.now(dt.UTC).isoformat(), 'before': len(queued), 'added': [], 'rejected': []}
     formats = [f for f in make.jload(ROOT / 'state/formats.json', []) if f.get('look') == 'anime' and not f.get('style')]
-    briefs = make.jload(ROOT / 'state/story_briefs.json', [])
-    rules = (ROOT / 'WRITING.md').read_text(encoding='utf-8')
-    max_new = min(2, max(0, 6 - len(queued)))
+    max_new = min(3, max(0, 12 - len(queued)))
     try:
         for index in range(max_new):
-            previous = queued[-1].get('format') if queued else (history[-1].get('format') if history else None)
-            used_titles = {s.get('title') for s in history + queued}
-            brief = next((b for b in briefs if b['title'] not in used_titles and b['format'] != previous), None)
-            fmt = next(f for f in formats if f['id'] == brief['format']) if brief else random.choice([f for f in formats if f['id'] != previous])
-            avoid = [{'title': h.get('title'), 'cast': h.get('cast', list(h.get('characters', {})))} for h in (history[-80:] + queued)]
-            if brief is None:
-                brief = cloud_json(f'''Plan ONE new surreal anime story, not the full script yet.
-Return JSON {{"id":"unique_slug","format":"{fmt['id']}","title":"In This World ...",
-"rule":"one exact rule and its one limitation","cast":["new names"],"beats":["six causal beats"],"visual_constraints":"locations and props"}}.
-Choose a small visible magical change to an everyday object or action. Avoid life-hour trading, time travel,
-rewinds, invisible numerical counters and vague memory exchange; they easily contradict themselves.
-Use 2-3 people, one practical obstacle, one fair clue in beat 2, and a reveal that uses that clue in beat 4-5.
-The resolution must require a human choice, not a new magical exception. Explain why the problem cannot be
-solved immediately. Beat 6 shows a concrete changed relationship. No surprise death or new final-scene character.
-Use exactly six distinct beats. Each can be narrated in 25-32 words and filmed with three quiet shots.
-Do not reuse these premises or cast: {json.dumps(avoid)}
-Example of the required planning detail (do not copy its story): {json.dumps(briefs[0] if briefs else {})}
-Editorial brief: {rules}''', f'{index}-plan')
-                if not isinstance(brief, dict) or len(brief.get('beats', [])) != 6 or not brief.get('rule'):
-                    raise ValueError('Cloud planner returned no complete six-beat rule-consistent blueprint')
-                brief['format'] = fmt['id']
-                (ROOT / 'work/cloud-writer' / f'{index}-blueprint.json').write_text(json.dumps(brief, indent=2), encoding='utf-8')
-            prompt = f'''Write ONE finished, original Paper Crane Tales story as JSON. Follow this editorial brief exactly:
-{rules}
-Required format: {json.dumps(fmt)}
-Immutable story blueprint (if present, follow its rule, title, cast and six beats; do not invent a different premise): {json.dumps(brief)}
-Already used stories/cast; invent a distinctly different premise and new names: {json.dumps(avoid)}
-Plan the magic rule, the constraint, and the final reveal before writing. Check cause/effect and word counts silently.
-Use six scenes, each say 25-32 words. Each "video" is ONE string (not an object or list) containing [0-4s], [4-7s] and [7-10s].
-Return the complete script JSON, not an outline.'''
-            script = cloud_json(prompt, f'{index}-draft')
-            review = {}
+            previous = (queued or history or [{}])[-1].get('format')
+            fmt = random.choice([f for f in formats if f['id'] != previous])
+            titles = [item.get('title') for item in history + queued]
+            names = sorted({name for item in history + queued
+                            for name in (item.get('cast') or item.get('characters', {}))})
+            prompt = f'''Write one original 10-second Paper Crane Tales episode as JSON.
+Return format, title, description, music_mood, tags, characters, and scenes.
+Required format: {fmt['id']}. Title starts with In This World and fits in 60 characters.
+Use exactly one scene with keys say, video, sfx. Say is 15-22 spoken English words.
+Open with a concrete impossible event immediately. Show the small consequence and a visual payoff.
+One original premise, one location, one character or two at most. Use early-1990s hand-drawn
+Japanese TV anime, thin ink outlines, muted cel colors and watercolor scenery. No existing characters.
+Video is one string with [0-4s], [4-7s], [7-10s], each describing an observable action.
+Use sight and motion, no readable text. Make the ending image visually echo the opening where natural.
+Characters maps each name to age, hair, clothes and colors. Invent unusual unused names. Sfx is [].
+Music mood is emotional, mystery, dramatic, epic or funny. Exactly 15 relevant English tags.
+Description includes #anime #shorts #animestory #retroanime.
+Titles to avoid: {json.dumps(titles)}
+Names to avoid: {json.dumps(names)}'''
+            feedback = ''
             for attempt in range(3):
-                script['format'] = fmt['id']
+                script = cloud_json(prompt + feedback, f'{index}-{attempt}-draft')
+                if not isinstance(script, dict):
+                    feedback = '\nReturn the complete JSON object with exactly one scene.'
+                    continue
+                script.update(format=fmt['id'], duration_seconds=10)
                 errors = validate(script, history, queued)
+                review = {}
                 if not errors:
-                    review = cloud_json(f'''Independently edit this surreal retro-anime story for teens/adults, not a Roblox comedy.
-Score each criterion 1-10; 5 is average, 8 is strong. Criteria: {', '.join(CRITERIA)}.
-The quiet emotional payoff may be tender, surprising OR funny; a forced joke or escalating spectacle is not required.
-Check the actual magical rule stays consistent, every reveal is set up, characters and motives are introduced,
-each scene causes the next, visuals show the narrated action, and no scene requires unreadable text or a crowd.
-Do not reward generic morals, arbitrary magic exceptions or disconnected twists. Do not rubber-stamp the story.
+                    review = cloud_json(f'''Independently review this 10-second original Japanese retro-anime short.
+Score 1-10 for {', '.join(CRITERIA)}. Judge whether the hook is immediately visible,
+the rule and payoff read in three quick shots, and the English line fits 10 seconds.
+Do not reward complexity, repetition, or a twist that relies on unstated information.
 Return {{"scores":{{criterion:number for all seven criteria}},"weakest":"specific defect or none","fixes":["concrete changes"]}}.
-Immutable blueprint, if any: {json.dumps(brief)}
-SCRIPT: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-review', prefer_meta=True)
-                    print('editor scores', json.dumps(review.get('scores', {})), 'weakest:', str(review.get('weakest', ''))[:180])
+Script: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-review', prefer_meta=True)
                     name = dt.datetime.now(dt.UTC).strftime('%Y%m%d_%H%M%S') + f'_{index:02d}_{fmt["id"]}.json'
-                    if brief:
-                        script['story_brief'] = brief['id']
                     if save_accepted(script, review, history, queued, queue_dir / name):
-                        report['added'].append(script['title']); queued.append(script)
-                        print('QUEUED', script['title']); break
+                        report['added'].append(script['title'])
+                        queued.append(script)
+                        print('QUEUED', script['title'])
+                        break
                 if attempt == 2:
                     report['rejected'].append({'title': script.get('title'), 'errors': errors, 'review': review})
-                    print('REJECTED; no script queued'); break
-                fixes = errors + review.get('fixes', [])
-                script = cloud_json(f'''Rewrite the full script JSON. Preserve the one core magic rule and fix these exact problems:
-{json.dumps(fixes)}. Every say must have 25-32 words; exactly six scenes.
-Each "video" is ONE string containing [0-4s], [4-7s] and [7-10s].
-Keep the same schema and obey this brief: {rules}
-IMMUTABLE BLUEPRINT: {json.dumps(brief)}. Do not change its rule, title, cast, or six-scene causal sequence.
-SCRIPT: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-rewrite')
+                    print('REJECTED; no script queued')
+                feedback = '\nFix these issues in a fresh complete draft: ' + json.dumps(errors + review.get('fixes', []))
         report['queue_count'] = len(queued)
         latest = max((h.get('t', 0) for h in history if h.get('id')), default=0)
         report['hours_since_upload'] = round((time.time() - latest) / 3600, 2) if latest else None

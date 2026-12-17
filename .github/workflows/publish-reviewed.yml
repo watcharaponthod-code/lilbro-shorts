@@ -19,8 +19,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       LOOK: anime
-      DAILY_MAX: ${{ vars.DAILY_MAX || '4' }}
-      MIN_GAP_MIN: ${{ vars.MIN_GAP_MIN || '300' }}
+      DAILY_MAX: ${{ vars.DAILY_MAX || '10' }}
+      MIN_GAP_MIN: ${{ vars.MIN_GAP_MIN || '105' }}
       MATON_API_KEY: ${{ secrets.MATON_API_KEY }}
       MATON_YT_MONKEY_CONNECTION: ${{ secrets.MATON_YT_MONKEY_CONNECTION }}
       SOURCE_RUN: ${{ inputs.run_id }}

@@ -35,10 +35,12 @@ def main():
             check(not (set(characters) & names), 'reused cast name in queue')
             names.update(characters)
             scenes = s.get('scenes', [])
-            check(len(scenes) == 6, 'need six scenes')
+            micro = s.get('duration_seconds') == 10
+            count, low, high = (1, 15, 22) if micro else (6, 25, 32)
+            check(len(scenes) == count, f'need {count} scenes')
             for i, sc in enumerate(scenes, 1):
                 words = len(sc.get('say', '').split())
-                check(25 <= words <= 32, f'scene {i}: narration has {words} words, expected 25-32')
+                check(low <= words <= high, f'scene {i}: narration has {words} words, expected {low}-{high}')
                 check(isinstance(sc.get('video'), str) and all(t in sc['video'] for t in ['[0-4s]', '[4-7s]', '[7-10s]']), f'scene {i}: missing shot timing')
                 check(isinstance(sc.get('sfx'), list), f'scene {i}: sfx must be a list')
         except (ValueError, TypeError, KeyError) as exc:

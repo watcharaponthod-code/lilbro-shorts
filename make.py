@@ -714,9 +714,12 @@ def assemble(s, clips, work):
         full = min(dur(clip), 10.5)
         mp3 = work / f"vo{i}.mp3"; W = tts(sc["say"], mp3); vd = dur(mp3)
         base = float(os.environ.get("VO_SPEED", "1.15" if os.environ.get("TTS", "edge") == "cf" else "1.0"))   # Aura-2 zeus sped up ~15% (punchy, like the first channel voice)
-        tempo = min(1.3, max(base, vd / (full * 1.12)))   # narration drives the timing, like the reference shorts
+        micro = s.get("duration_seconds") == 10
+        if micro and (len(s["scenes"]) != 1 or full < 7.5 or vd > 12.6):
+            raise RuntimeError("A 10-second Short needs one source clip of at least 7.5 seconds and narration that fits")
+        tempo = min(1.3, max(base, vd / (9.75 if micro else full * 1.12)))
         sd = vd / tempo
-        seg_len = max(3.0, sd + 0.12)
+        seg_len = 10.0 if micro else max(3.0, sd + 0.12)
         cd = min(full, seg_len)
         stretch = max(1.0, seg_len / cd)              # slow the clip a little if the line runs past it
         segs.append((clip, cd, stretch))
@@ -826,7 +829,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
        "-map", "[vout]", "-map", f"{len(segs)}:a", "-t", T, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
        "-r", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final)
     sh(FF, "-v", "error", "-i", final, "-f", "null", "-")
-    print("final", final, dur(final))
+    actual = dur(final)
+    if s.get("duration_seconds") == 10 and abs(actual - 10) > 0.05:
+        raise RuntimeError(f"Expected a 10-second render, got {actual:.3f}s")
+    print("final", final, actual)
     return final, T
 
 
@@ -892,7 +898,8 @@ def main():
             (work / "prompts.json").write_text(json.dumps(prompts), encoding="utf-8")
             subprocess.run(["node.exe" if os.name == "nt" else "node", str(D / "gen_meta.mjs"), str(work / "prompts.json"), str(work / "clips")], check=False)
             clips = [work / "clips" / f"clip{i + 1}.mp4" for i in range(len(prompts))]
-            miss = [i for i, c in enumerate(clips) if not (c.exists() and dur(c) > 3)]
+            micro = s.get("duration_seconds") == 10
+            miss = [i for i, c in enumerate(clips) if not (c.exists() and dur(c) >= (7.5 if micro else 3.01))]
             if miss and jload(work / "clips" / "gen_result.json", {}).get("quota"):
                 raise MetaQuota(f"meta.ai video quota exhausted ({len(prompts) - len(miss)}/{len(prompts)} clips)")
             if miss and len(miss) <= len(prompts) // 2:          # one retry pass for the scenes that failed
@@ -905,9 +912,10 @@ def main():
         n = len(s["scenes"])
         if a.clips:
             clips = [Path(a.clips) / f"clip{i + 1}.mp4" for i in range(n)]
-        clips = [c if c.exists() and dur(c) > 3 else None for c in clips]
+        micro = s.get("duration_seconds") == 10
+        clips = [c if c.exists() and dur(c) >= (7.5 if micro else 3.01) else None for c in clips]
         got = sum(c is not None for c in clips); result["clips"] = got
-        if got < max(5, n - 2) or clips[0] is None or clips[-1] is None:
+        if got < (1 if micro else max(5, n - 2)) or clips[0] is None or clips[-1] is None:
             raise RuntimeError(f"only {got}/{n} clips")
         for i, c in enumerate(clips):                            # a missing middle scene reuses its neighbour's footage
             if c is None:
