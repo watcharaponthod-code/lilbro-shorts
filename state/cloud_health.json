@@ -1,10 +1,31 @@
 {
-  "checked_at": "2026-12-17T16:42:17.208475+00:00",
+  "checked_at": "2026-12-17T16:43:42.404038+00:00",
   "before": 0,
-  "added": [
-    "In This World Bad Dates Come With Receipts"
+  "added": [],
+  "rejected": [
+    {
+      "title": "In This World Pets Repeat Your Secrets",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 8,
+          "clarity": 9,
+          "logic": 7,
+          "escalation": 7,
+          "payoff": 7,
+          "originality": 6,
+          "visual": 8
+        },
+        "weakest": "Payoff is only a silent mimic after the dialogue, so the parrot never audibly proves she taught it 'cheapskate'",
+        "fixes": [
+          "On shot 3 have the parrot squawk 'Cheapskate!' in her exact cadence while doing the head tilt and wing point",
+          "Cut his third line to 'Exactly like that!' timed to the parrot, so accusation and proof land together",
+          "Hold her mouth-cover reaction for the final half-second as the visible consequence"
+        ]
+      }
+    }
   ],
-  "rejected": [],
-  "queue_count": 1,
-  "hours_since_upload": 0.01
+  "queue_count": 0,
+  "hours_since_upload": 0.01,
+  "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
