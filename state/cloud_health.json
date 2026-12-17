@@ -1,26 +1,26 @@
 {
-  "checked_at": "2026-12-17T16:46:22.867204+00:00",
+  "checked_at": "2026-12-17T16:46:41.683407+00:00",
   "before": 0,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Every Calendar Is in Trouble",
+      "title": "In This World Bragging Inflates Your Head",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 6,
+          "hook": 8,
           "clarity": 9,
-          "logic": 9,
-          "escalation": 6,
+          "logic": 8,
+          "escalation": 7,
           "payoff": 6,
-          "originality": 3,
-          "visual": 6
+          "originality": 5,
+          "visual": 8
         },
-        "weakest": "Payoff is a widely known dad-joke pun with no new visual twist, so it is predictable once the calendar is shown",
+        "weakest": "Payoff line 'Great. Now we're stuck' only states the visual and adds no joke turn",
         "fixes": [
-          "Open on Koutae already tearing off today's page as he says line one to make the hook visual",
-          "Show the final page marked 1 circled in red during Rikomi's line to set up the pun visually",
-          "Have Rikomi flip the calendar to face the wall and Koutae immediately peek around it, still proud, for a stronger final consequence"
+          "Replace third line with a specific consequence joke: 'Great. Your ego just pressed every floor.'",
+          "Make second brag more blatant: 'Please. Nobody's humbler or hotter than me.'",
+          "Show doors closing on cheeks then elevator alarm dinging for a final visual beat"
         ]
       }
     }
