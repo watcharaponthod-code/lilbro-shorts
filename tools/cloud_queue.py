@@ -115,12 +115,19 @@ def main():
     queued = [make.jload(p, {}) for p in sorted(queue_dir.glob('*.json'))]
     report = {'checked_at': dt.datetime.now(dt.UTC).isoformat(), 'before': len(queued), 'added': [], 'rejected': []}
     formats = [f for f in make.jload(ROOT / 'state/formats.json', []) if f.get('look') == 'anime' and not f.get('style')]
+    starters = make.jload(ROOT / 'state/micro_drafts.json', [])
+    used_starters = set()
     max_new = min(3, max(0, 12 - len(queued)))
     try:
         for index in range(max_new):
             previous = (queued or history or [{}])[-1].get('format')
             fmt = random.choice([f for f in formats if f['id'] != previous])
             titles = [item.get('title') for item in history + queued]
+            starter = next((s for s in starters if s['title'] not in titles and s['title'] not in used_starters
+                            and s['format'] != previous), None)
+            if starter:
+                used_starters.add(starter['title'])
+                fmt = next(f for f in formats if f['id'] == starter['format'])
             names = sorted({name for item in history + queued
                             for name in (item.get('cast') or item.get('characters', {}))})
             prompt = f'''Write one original 10-second Paper Crane Tales episode as JSON.
@@ -139,7 +146,7 @@ Titles to avoid: {json.dumps(titles)}
 Names to avoid: {json.dumps(names)}'''
             feedback = ''
             for attempt in range(3):
-                script = cloud_json(prompt + feedback, f'{index}-{attempt}-draft')
+                script = starter if attempt == 0 and starter else cloud_json(prompt + feedback, f'{index}-{attempt}-draft')
                 if not isinstance(script, dict):
                     feedback = '\nReturn the complete JSON object with exactly one scene.'
                     continue
@@ -148,7 +155,8 @@ Names to avoid: {json.dumps(names)}'''
                 review = {}
                 if not errors:
                     review = cloud_json(f'''Independently review this 10-second original Japanese retro-anime short.
-Score 1-10 for {', '.join(CRITERIA)}. Judge whether the hook is immediately visible,
+Score 1-10 for {', '.join(CRITERIA)}. For escalation, one visible consequence is sufficient at this length.
+Judge whether the hook is immediately visible,
 the rule and payoff read in three quick shots, and the English line fits 10 seconds.
 Do not reward complexity, repetition, or a twist that relies on unstated information.
 Return {{"scores":{{criterion:number for all seven criteria}},"weakest":"specific defect or none","fixes":["concrete changes"]}}.
