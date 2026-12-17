@@ -1,40 +1,57 @@
 {
-  "checked_at": "2026-12-16T21:13:05.031497+00:00",
+  "checked_at": "2026-12-17T06:05:02.936890+00:00",
   "before": 0,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Broken Promises Leave Red Threads",
+      "title": "In This World Nightingales Carry Unspoken Secrets",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 5,
-          "clarity": 6,
-          "logic": 7,
-          "escalation": 5,
-          "payoff": 6,
-          "originality": 6,
-          "visual": 6
+          "hook": 4,
+          "clarity": 4,
+          "logic": 2,
+          "escalation": 3,
+          "payoff": 3,
+          "originality": 5,
+          "visual": 4
         },
-        "weakest": "Scene 3 drops the causal turn: no wobble/lost balance, no Grandma telling Ritsuko to go pack, and no clear near-agreement before the pedal cue, so the decision to continue feels asserted rather than earned",
+        "weakest": "Script ignores immutable blueprint entirely: wrong title, rule, cast Ritsuko/Grandma Yoshie, and all six bicycle/red-thread beats replaced by Haruto/Aya nightingale secret; also birds reveal thoughts/location contrary to setup, note requires readable text, and hallway requires crowd",
         "fixes": [
-          "Rewrite Scene 3 say to include Grandma wobbling without falling, planting both feet, telling Ritsuko to go pack, Ritsuko almost agreeing, then noticing Grandma's shoes returning to the pedals",
-          "Trim Scene 1 say to show the overdue promise through image and one short line instead of explaining deadline, train, and thread in one exposition block",
-          "In Scene 5 remove 'its absence confirming fulfillment' and let the thread fading plus Grandma stopping and smiling carry the payoff with no explanatory narration",
-          "In Scene 6 make the specific weekend land as a checked choice in dialogue, e.g. Ritsuko pauses and names the weekend she can keep, rather than adding 'the 14th' as an unexplained date",
-          "In Scene 2 keep the thread visibly unchanged but avoid calling it 'taut', which implies pulling/force against the rule that threads do not force movement"
+          "Replace nightingale rule with exact red-thread rule: overdue promise thread on Ritsuko's wrist pointing to Grandma, removed only by completing promised action late",
+          "Use only Ritsuko and Grandma Yoshie; establish last-summer bicycle promise, months of postponement, college departure tomorrow, tonight last chance",
+          "Scene 2: low sturdy bicycle, flat empty park path, helmets/trousers/flat shoes, Ritsuko steadies saddle, thread remains because bringing bike is not teaching",
+          "Scene 3: Grandma wobbles, plants both feet safely, suggests packing, then puts shoes back on pedals showing she still wants to learn",
+          "Scene 4: Ritsuko walks holding saddle, teaches look ahead, releases gradually at Grandma's request, no traffic/speed/stunt",
+          "Scene 5: Grandma rides several steady meters alone, thread quietly disappears visually, stops safely and smiles back",
+          "Scene 6: Grandma requests long visit, Ritsuko checks plans without readable text/screen and offers one specific keepable weekend; close on unthreaded hands on handlebar"
         ]
       }
     },
     {
-      "title": "In This World Missed Appointments Spawn Silver Hourglasses",
-      "errors": [
-        "Need a new cast, with fixed full appearances (these names are already used: Mika, Sora)"
-      ],
-      "review": {}
+      "title": "In This World Red Threads Bind Missed Promises",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 6,
+          "clarity": 8,
+          "logic": 7,
+          "escalation": 6,
+          "payoff": 8,
+          "originality": 6,
+          "visual": 7
+        },
+        "weakest": "Scene 6 omits Grandma asking for a long visit, so Ritsuko checking plans and proposing October 25th has no introduced motive; scene 1 also never visually establishes Grandma or the months of postponement.",
+        "fixes": [
+          "In scene 1, replace the distant park silhouette with Grandma waiting by the bicycle or a brief visual of Ritsuko repeatedly postponing, keeping the thread pointing toward her.",
+          "In scene 6, add Grandma asking Ritsuko to promise a long visit after her first term before Ritsuko pauses and checks the unreadable notebook.",
+          "In scene 3, remove 'urging me to keep teaching' from narration and let Grandma silently returning her shoes to the pedals show her motive.",
+          "In scene 4, make Grandma explicitly request the release, verbally or with a clear nod, before Ritsuko lets go of the saddle."
+        ]
+      }
     }
   ],
   "queue_count": 0,
-  "hours_since_upload": 14.85,
+  "hours_since_upload": 23.75,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
