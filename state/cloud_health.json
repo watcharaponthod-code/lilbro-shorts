@@ -1,31 +1,31 @@
 {
-  "checked_at": "2026-12-17T16:46:06.174365+00:00",
+  "checked_at": "2026-12-17T16:46:22.867204+00:00",
   "before": 0,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Your Boss Wants Space",
+      "title": "In This World Every Calendar Is in Trouble",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 7,
+          "hook": 6,
           "clarity": 9,
-          "logic": 7,
-          "escalation": 7,
-          "payoff": 8,
-          "originality": 5,
-          "visual": 8
+          "logic": 9,
+          "escalation": 6,
+          "payoff": 6,
+          "originality": 3,
+          "visual": 6
         },
-        "weakest": "Originality: 'need more space' to astronaut is a familiar pun, and the helmet pulled from under the desk feels pre-planted rather than spontaneous.",
+        "weakest": "Payoff is a widely known dad-joke pun with no new visual twist, so it is predictable once the calendar is shown",
         "fixes": [
-          "Make the huge desk visibly absurd in shot 1, e.g. he slides the envelope across it and it stops halfway, so her rebuttal lands visually.",
-          "Have him already wearing a NASA-style mission patch or holding a training acceptance letter in shot 1 to set up the astronaut reveal.",
-          "Sharpen line 3 to 'I start astronaut training Monday.' for a more spontaneous, specific payoff."
+          "Open on Koutae already tearing off today's page as he says line one to make the hook visual",
+          "Show the final page marked 1 circled in red during Rikomi's line to set up the pun visually",
+          "Have Rikomi flip the calendar to face the wall and Koutae immediately peek around it, still proud, for a stronger final consequence"
         ]
       }
     }
   ],
   "queue_count": 0,
-  "hours_since_upload": 0.01,
+  "hours_since_upload": 0.02,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
