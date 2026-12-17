@@ -1,0 +1,35 @@
+{
+  "format": "anime_impossible_physics",
+  "title": "In This World Lost Things Fall Up",
+  "description": "One missing ring. One very patient cat. #anime #shorts #animestory #retroanime",
+  "music_mood": "funny",
+  "tags": [
+    "anime",
+    "retro anime",
+    "anime story",
+    "micro fiction",
+    "original animation",
+    "cel animation",
+    "90s anime",
+    "surreal fiction",
+    "magical realism",
+    "short story",
+    "visual storytelling",
+    "anime shorts",
+    "cat comedy",
+    "lost ring",
+    "reverse gravity"
+  ],
+  "characters": {
+    "Fumikae": "33-year-old Japanese woman with short auburn curls, green sweater and cream trousers"
+  },
+  "scenes": [
+    {
+      "say": "Everything I lose falls up. Keys, socks... wait, that's my wedding ring! Hey! Get your paw off that!",
+      "video": "[0-4s] In a compact tatami room a brass key falls upward past Fumikae and sticks to the ceiling. Her eyes follow it. [4-7s] Camera tilts up past a stray sock and a spoon stuck overhead. A small gold ring glints beside them. [7-10s] A white cat sitting upside down on the ceiling slides one paw over the gold ring and looks directly down at her.",
+      "sfx": []
+    }
+  ],
+  "duration_seconds": 10,
+  "mode": "native_dialogue"
+}

@@ -609,12 +609,49 @@ def shot_text(video):
     return video if isinstance(video, str) else ""
 
 
-def video_prompt(sc, chars=None):
+def verify_line(line, transcript):
+    from difflib import SequenceMatcher
+    def words(text):
+        return re.findall(r"[a-z0-9]+", text.lower().replace("’", "").replace("'", ""))
+    expected, heard = words(line), words(transcript)
+    ratio = SequenceMatcher(None, expected, heard, autojunk=False).ratio()
+    print(f"Native voice match {ratio:.0%}: {transcript}")
+    if not heard or ratio < 0.75 or not set(expected[-2:]).intersection(heard[-4:]):
+        raise QualityReject("Native speech incomplete or unrelated to reviewed line")
+
+
+def native_short(source, work, line):
+    probe = json.loads(subprocess.check_output([FP, "-v", "error", "-show_streams", "-show_format",
+                                                "-of", "json", str(source)]))
+    streams = probe["streams"]
+    video = next(s for s in streams if s["codec_type"] == "video")
+    seconds = float(probe["format"]["duration"])
+    print("Native source:", video["width"], video["height"], seconds, [s["codec_type"] for s in streams])
+    if abs(seconds - 10) > 0.05 or video["width"] >= video["height"]:
+        raise QualityReject("Need an original vertical ten-second video")
+    if not any(s["codec_type"] == "audio" for s in streams):
+        raise QualityReject("Missing native voice track")
+    from faster_whisper import WhisperModel
+    model = WhisperModel("tiny.en", device="cpu", compute_type="int8", cpu_threads=2)
+    segments, _ = model.transcribe(str(source), language="en", vad_filter=True, beam_size=3)
+    verify_line(line, " ".join(seg.text.strip() for seg in segments))
+    final = work / "final.mp4"
+    shutil.copyfile(source, final)
+    return final, seconds
+
+
+def video_prompt(sc, chars=None, native=False):
     video = shot_text(sc.get("video"))
     # every scene is generated in a separate chat, so repeat the exact look of each named character it shows
     chars = {str(k).strip(): v for k, v in (chars or {}).items() if str(k).strip()}
     who = [f"{k}: {v}" for k, v in chars.items() if re.search(rf"\b{re.escape(k)}\b", video, re.I)]
     looks = (" Characters (keep these exact looks): " + "; ".join(who) + ".") if who else ""
+    if native:
+        return (f"Generate one 10-second vertical 9:16 video WITH synchronized spoken English audio. "
+                f'The main character speaks ON CAMERA in fast, excited natural American English, lip synced, exactly: "{sc["say"]}" '
+                "Start mid-action. Show moving lips immediately. Rapid, urgent, one breath, punch the final reveal. No narrator. "
+                "Voice only. No music, sound effects, extra dialogue, titles or subtitles. "
+                f"Original retro 1990s Japanese TV anime, hand-inked cel animation, muted colors, watercolor backgrounds.{looks} {video}")
     return (f"Create a 10-second vertical 9:16 video. {STYLE}{looks} {video} Animated on twos (12 fps) with the camera "
             f"cuts. No captions, no speech bubbles, no text except numbers or signs that are part of the story. AUDIO: no dialogue, no music.")
 
@@ -892,12 +929,15 @@ def main():
         result.update(format=fmt["id"], why=why, title=s["title"], quality=s.get("quality"))
         print("format", fmt["id"], why, "|", s["title"])
         (work / "script.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
-        for i, sc in enumerate(s["scenes"]):                   # narration first: an Edge outage must not waste meta.ai clips
+        native = LOOK == "anime" and s.get("duration_seconds") == 10
+        if native and len(s["scenes"]) != 1:
+            raise QualityReject("One native clip requires one scene")
+        for i, sc in enumerate([] if native else s["scenes"]):
             tts(sc["say"], work / f"vo{i}.mp3")
         if a.clips:
             clips = [Path(a.clips) / f"clip{i + 1}.mp4" for i in range(5)]
         else:
-            prompts = [video_prompt(sc, s.get("characters")) for sc in s["scenes"]]
+            prompts = [video_prompt(sc, s.get("characters"), native=native) for sc in s["scenes"]]
             (work / "prompts.json").write_text(json.dumps(prompts), encoding="utf-8")
             subprocess.run(["node.exe" if os.name == "nt" else "node", str(D / "gen_meta.mjs"), str(work / "prompts.json"), str(work / "clips")], check=False)
             clips = [work / "clips" / f"clip{i + 1}.mp4" for i in range(len(prompts))]
@@ -923,7 +963,11 @@ def main():
         for i, c in enumerate(clips):                            # a missing middle scene reuses its neighbour's footage
             if c is None:
                 clips[i] = clips[i - 1] or clips[i + 1]
-        final, T = assemble(s, clips, work)
+        if native:
+            final, T = native_short(clips[0], work, s["scenes"][0]["say"])
+            result["audio"] = "native"
+        else:
+            final, T = assemble(s, clips, work)
         result["dur"] = T
         if not a.no_upload:
             try:

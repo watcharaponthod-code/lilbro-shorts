@@ -77,7 +77,7 @@ jobs:
           fi
       - name: make and upload one short
         if: steps.gate.outputs.go == 'true'
-        run: uv run -q --no-project --python 3.12 --with numpy --with requests --with "edge-tts>=7.3.1" python make.py ${{ inputs.test && '--no-upload' || '' }} ${{ inputs.script && format('--script {0}', inputs.script) || '' }}
+        run: uv run -q --no-project --python 3.12 --with numpy --with requests --with "edge-tts>=7.3.1" --with faster-whisper python make.py ${{ inputs.test && '--no-upload' || '' }} ${{ inputs.script && format('--script {0}', inputs.script) || '' }}
       - name: save learning state
         if: always()
         run: |
