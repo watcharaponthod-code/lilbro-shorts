@@ -1,25 +1,26 @@
 {
-  "checked_at": "2026-12-17T16:47:00.594383+00:00",
+  "checked_at": "2026-12-17T16:47:17.835991+00:00",
   "before": 0,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Snooze Buttons Age You",
+      "title": "In This World Mirrors Tell the Truth",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 8,
+          "hook": 6,
           "clarity": 9,
-          "logic": 4,
+          "logic": 8,
           "escalation": 7,
-          "payoff": 6,
+          "payoff": 8,
           "originality": 6,
           "visual": 8
         },
-        "weakest": "Ten years added to a 27-year-old does not make a white-haired grandpa with a long beard, so the visual contradicts the stated rule",
+        "weakest": "Hook is generic dialogue; the mirror rule is not visible until the final shot",
         "fixes": [
-          "Change line 1 to 'It costs you fifty years!' to match the grandpa visual",
-          "Or keep ten years and show only gray temples and crow's feet, changing payoff to 'Great. Hello, thirty-seven.'"
+          "Show reflection smirking behind him in shot 1 while he asks",
+          "Shorten line 1 to 'Be honest. Expensive?' for faster setup",
+          "Make her thumbs-up falter as reflection starts shaking in shot 2"
         ]
       }
     }
