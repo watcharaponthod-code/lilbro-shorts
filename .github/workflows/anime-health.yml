@@ -1,0 +1,40 @@
+name: anime-health
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '52 17 * * *'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: master, persist-credentials: false}
+      - name: Count actual uploads and check connected channel and remaining units
+        env:
+          MATON_API_KEY: ${{ secrets.MATON_API_KEY }}
+          MATON_YT_MONKEY_CONNECTION: ${{ secrets.MATON_YT_MONKEY_CONNECTION }}
+          DAILY_MAX: ${{ vars.DAILY_MAX || '10' }}
+        run: |
+          python3 - <<'PY'
+          import os, json, re, time, urllib.request, datetime as dt
+          from pathlib import Path
+          now = time.time()
+          zone = dt.timezone(dt.timedelta(hours=7))
+          today = dt.datetime.now(zone).date()
+          hist = json.loads(Path("state/history.json").read_text())
+          prev = {h["id"] for h in hist if h.get("id") and dt.datetime.fromtimestamp(h["t"], zone).date() == today - dt.timedelta(days=1)}
+          recent = {h["id"] for h in hist if h.get("id") and now-h["t"] < 86400}
+          print("Published IDs in previous Bangkok day:", len(prev), "rolling 24 hours:", len(recent), flush=True)
+          print("Scripts ready:", len(list(Path("state/script_queue").glob("*.json"))), flush=True)
+          req = urllib.request.Request("https://gateway.maton.ai/youtube/youtube/v3/channels?part=id&mine=true",
+             headers={"Authorization": "Bearer " + os.environ["MATON_API_KEY"], "Maton-Connection": os.environ["MATON_YT_MONKEY_CONNECTION"]})
+          with urllib.request.urlopen(req, timeout=40) as r:
+              assert json.load(r)["items"][0]["id"] == "UCczRwdCgEiEsXG-6Ji2mWew", "Unexpected channel"
+              print("Channel verified")
+              print("Rate limit fields:", re.findall(r"(?:^|[;, ])([qrt]=[0-9]+)", r.headers.get("ratelimit", "")))
+          if os.environ["GITHUB_EVENT_NAME"] == "schedule" and len(prev) < int(os.environ["DAILY_MAX"]):
+              raise SystemExit("Published count below daily target. Review queue, provider limits and last upload.")
+          PY
