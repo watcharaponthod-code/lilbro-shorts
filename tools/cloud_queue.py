@@ -169,13 +169,13 @@ def main():
 Return format, title, description, music_mood, tags, characters, and scenes.
 Theme: {fmt["id"].replace("_", " ")}. Adapt to a single visible event.
 Two original adults bickering in modern cinematic Japanese 2D anime, grounded lighting and facial acting.
-One location, one weird visible rule, one complete joke in 10 seconds. Start mid-conflict on frame one.
+One location, one absurd misunderstanding or impossible rule, one complete joke in 10 seconds. Start mid-conflict on frame one.
 Use a new problem, prop and reversal. No lore, setup narration, cliffhanger or CTA.
 Required format: {fmt['id']}. Title begins In This World, under 60 characters. Never spoil the punchline.
 characters must be a map of two unused names to age, outfit, hair and voice. First left, second right.
 Exactly one scene with keys say, video, sfx. say is ONE string: "accusation|defensive retort|killer comeback".
 Exactly two | separators. 18-22 total words of fast colloquial American English. Left, right, left.
-No speaker labels. Mild sarcasm and playful insults. No slurs. A physical reveal must prove the comeback.
+No speaker labels. Mild sarcasm and playful insults. No slurs. The last line must be funny on its own, even if a prop fails to move. A deadpan reaction can seal the joke.
 video is a string with [0-4s] immediate visual conflict, [4-7s] visible complication, [7-10s] punchline
 and reaction, same location. Both faces visible. No written words. sfx is []. music_mood is funny.
 Exactly 15 English tags. Description includes #anime #shorts #animestory #animecomedy.
