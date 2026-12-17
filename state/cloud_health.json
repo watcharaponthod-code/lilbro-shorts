@@ -1,10 +1,53 @@
 {
-  "checked_at": "2026-12-17T16:49:30.051411+00:00",
+  "checked_at": "2026-12-17T20:38:31.365951+00:00",
   "before": 0,
   "added": [
-    "In This World Phones Delete Bad Photos"
+    "In This World Dads Control the Thermostat"
   ],
-  "rejected": [],
+  "rejected": [
+    {
+      "title": "In This World Your Boss Wants Space",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 8,
+          "clarity": 9,
+          "logic": 7,
+          "escalation": 7,
+          "payoff": 8,
+          "originality": 5,
+          "visual": 8
+        },
+        "weakest": "Predictable space pun with contrived acceptance box appearing only to supply helmet",
+        "fixes": [
+          "Replace acceptance box with helmet visibly under desk from frame one",
+          "Make desk shove knock envelope into his face for clearer consequence",
+          "Sharpen final line to ' NASA gave me infinite space' for stronger payoff"
+        ]
+      }
+    },
+    {
+      "title": "In This World Every Calendar Is in Trouble",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 7,
+          "clarity": 9,
+          "logic": 8,
+          "escalation": 7,
+          "payoff": 8,
+          "originality": 4,
+          "visual": 8
+        },
+        "weakest": "Stock dad-joke pun is predictable as soon as the calendar is framed as in trouble",
+        "fixes": [
+          "Make Rikomi's guess more specific and wrong, e.g. 'What, it owes you money?' to delay the pun",
+          "Shorten final line to 'Its days are numbered.' for faster deadpan delivery",
+          "Have the slapped page show a large circled number so the visual payoff restates the joke without words"
+        ]
+      }
+    }
+  ],
   "queue_count": 1,
-  "hours_since_upload": 0.01
+  "hours_since_upload": 3.87
 }
