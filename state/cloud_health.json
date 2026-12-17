@@ -1,34 +1,53 @@
 {
-  "checked_at": "2026-12-17T16:05:52.198991+00:00",
-  "before": 0,
+  "checked_at": "2026-12-17T16:13:07.485010+00:00",
+  "before": 1,
   "added": [
-    "In This World Shadows Sweep Up Dust",
-    "In This World Humming Mends Broken Cups"
+    "In This World Sidewalk Cracks Keep Seeds"
   ],
   "rejected": [
     {
-      "title": "In This World a Paper Wave Lifts a Sandcastle",
+      "title": "In This World a Lantern Awaits the Petal's Light",
       "errors": [],
       "review": {
         "scores": {
           "hook": 5,
-          "clarity": 4,
-          "logic": 3,
-          "escalation": 5,
-          "payoff": 3,
-          "originality": 7,
-          "visual": 7
+          "clarity": 5,
+          "logic": 4,
+          "escalation": 7,
+          "payoff": 5,
+          "originality": 4,
+          "visual": 8
         },
-        "weakest": "Payoff contradicts line: sandcastle never becomes a soaring crane, only a crane silhouette appears in the wave",
+        "weakest": "Tiny paper crane is an unstated second payoff competing with the lantern igniting, so neither reads as the rule's result",
         "fixes": [
-          "0-2s open on paper wave already towering over castle for instant hook",
-          "Make castle visibly fold into paper crane in shot 2",
-          "Final shot crane detaches and soars up, matching 'soar'",
-          "Cut hand-brushing setup to give transformation time"
+          "Open on a petal already landing on the grey stone and blooming pink in frame one",
+          "Cut the crane; make the caught glowing petal drop into the lantern and ignite it",
+          "Shorten line to: 'Even a dim lantern waits for one petal of light.'"
+        ]
+      }
+    },
+    {
+      "title": "In This World A Fountain Writes Its Own Destiny",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 8,
+          "clarity": 5,
+          "logic": 4,
+          "escalation": 6,
+          "payoff": 4,
+          "originality": 6,
+          "visual": 8
+        },
+        "weakest": "No readable rule or payoff: the girl holding a crane, the town's wishes, and destiny are never causally linked to the eruption or spiral",
+        "fixes": [
+          "Open on Sorae dropping her single folded crane into the fountain, then erupt with identical cranes so cause and rule read instantly",
+          "Make the payoff specific: one crane returns and unfolds in her hands revealing her wish, instead of a generic spiral to the moon",
+          "Shorten the line to fit three shots clearly, e.g. 'She wished on one paper crane. The fountain answered with a thousand.'"
         ]
       }
     }
   ],
   "queue_count": 2,
-  "hours_since_upload": 33.67
+  "hours_since_upload": 0.09
 }

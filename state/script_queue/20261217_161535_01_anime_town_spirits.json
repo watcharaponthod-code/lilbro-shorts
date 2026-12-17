@@ -1,0 +1,48 @@
+{
+ "format": "anime_town_spirits",
+ "title": "In This World Sidewalk Cracks Keep Seeds",
+ "description": "An ordinary day follows a strange new rule. What would you do? #anime #shorts #animestory #retroanime",
+ "music_mood": "emotional",
+ "tags": [
+  "anime",
+  "retro anime",
+  "anime story",
+  "micro fiction",
+  "original animation",
+  "cel animation",
+  "90s anime",
+  "surreal fiction",
+  "magical realism",
+  "short story",
+  "visual storytelling",
+  "anime shorts",
+  "fantasy short",
+  "hand drawn anime",
+  "Paper Crane Tales"
+ ],
+ "characters": {
+  "Renshio": "A 29-year-old Japanese gardener with clipped black hair, a yellow raincoat, gray trousers and black boots"
+ },
+ "scenes": [
+  {
+   "say": "Rain makes every pavement crack grow a flower. Renshio steps around them until the cracked path becomes a garden.",
+   "video": "[0-4s] On an empty rain-dark sidewalk, Renshio in a yellow raincoat watches one raindrop fall into a thin crack. A single violet flower visibly opens. [4-7s] More drops reach the same crack farther along and more purple flowers open while he steps carefully around them. [7-10s] Wide low angle of Renshio walking beside a continuous line of violets, the same cracked sidewalk now a thin winding garden.",
+   "sfx": []
+  }
+ ],
+ "duration_seconds": 10,
+ "quality": {
+  "avg": 7.86,
+  "scores": {
+   "hook": 8.0,
+   "clarity": 9.0,
+   "logic": 9.0,
+   "escalation": 7.0,
+   "payoff": 6.0,
+   "originality": 7.0,
+   "visual": 9.0
+  },
+  "reviewer": "cloud-editor",
+  "reviewed_at": "2026-12-17T16:15:35.842412+00:00"
+ }
+}
