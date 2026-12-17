@@ -1,57 +1,30 @@
 {
-  "checked_at": "2026-12-17T06:05:02.936890+00:00",
+  "checked_at": "2026-12-17T13:24:31.899830+00:00",
   "before": 0,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Nightingales Carry Unspoken Secrets",
-      "errors": [],
-      "review": {
-        "scores": {
-          "hook": 4,
-          "clarity": 4,
-          "logic": 2,
-          "escalation": 3,
-          "payoff": 3,
-          "originality": 5,
-          "visual": 4
-        },
-        "weakest": "Script ignores immutable blueprint entirely: wrong title, rule, cast Ritsuko/Grandma Yoshie, and all six bicycle/red-thread beats replaced by Haruto/Aya nightingale secret; also birds reveal thoughts/location contrary to setup, note requires readable text, and hallway requires crowd",
-        "fixes": [
-          "Replace nightingale rule with exact red-thread rule: overdue promise thread on Ritsuko's wrist pointing to Grandma, removed only by completing promised action late",
-          "Use only Ritsuko and Grandma Yoshie; establish last-summer bicycle promise, months of postponement, college departure tomorrow, tonight last chance",
-          "Scene 2: low sturdy bicycle, flat empty park path, helmets/trousers/flat shoes, Ritsuko steadies saddle, thread remains because bringing bike is not teaching",
-          "Scene 3: Grandma wobbles, plants both feet safely, suggests packing, then puts shoes back on pedals showing she still wants to learn",
-          "Scene 4: Ritsuko walks holding saddle, teaches look ahead, releases gradually at Grandma's request, no traffic/speed/stunt",
-          "Scene 5: Grandma rides several steady meters alone, thread quietly disappears visually, stops safely and smiles back",
-          "Scene 6: Grandma requests long visit, Ritsuko checks plans without readable text/screen and offers one specific keepable weekend; close on unthreaded hands on handlebar"
-        ]
-      }
+      "title": "In This World Silver Leaves of Resentment",
+      "errors": [
+        "Need a new cast, with fixed full appearances (these names are already used: Haru)",
+        "Scene 1 needs all three shot timings",
+        "Scene 2 needs all three shot timings",
+        "Scene 3 needs all three shot timings",
+        "Scene 4 needs all three shot timings",
+        "Scene 5 needs all three shot timings",
+        "Scene 6 needs all three shot timings"
+      ],
+      "review": {}
     },
     {
-      "title": "In This World Red Threads Bind Missed Promises",
-      "errors": [],
-      "review": {
-        "scores": {
-          "hook": 6,
-          "clarity": 8,
-          "logic": 7,
-          "escalation": 6,
-          "payoff": 8,
-          "originality": 6,
-          "visual": 7
-        },
-        "weakest": "Scene 6 omits Grandma asking for a long visit, so Ritsuko checking plans and proposing October 25th has no introduced motive; scene 1 also never visually establishes Grandma or the months of postponement.",
-        "fixes": [
-          "In scene 1, replace the distant park silhouette with Grandma waiting by the bicycle or a brief visual of Ritsuko repeatedly postponing, keeping the thread pointing toward her.",
-          "In scene 6, add Grandma asking Ritsuko to promise a long visit after her first term before Ritsuko pauses and checks the unreadable notebook.",
-          "In scene 3, remove 'urging me to keep teaching' from narration and let Grandma silently returning her shoes to the pedals show her motive.",
-          "In scene 4, make Grandma explicitly request the release, verbally or with a clear nod, before Ritsuko lets go of the saddle."
-        ]
-      }
+      "title": "In This World Apologized Objects Release White Feathers",
+      "errors": [
+        "Need a new cast, with fixed full appearances (these names are already used: Kenji)"
+      ],
+      "review": {}
     }
   ],
   "queue_count": 0,
-  "hours_since_upload": 23.75,
+  "hours_since_upload": 31.03,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
