@@ -54,6 +54,8 @@ def main():
     record = {'id': video_id, 't': now, 'format': script['format'], 'title': script['title'],
               'why': 'codex-reviewed-artifact', 'source_run': args.run_id,
               'cast': list(script.get('characters', {}))}
+    if script.get("mode") == "banter":
+        record["dialogue"] = script["scenes"][0]["say"]
     hist.append(record)
     (make.STATE / 'history.json').write_text(json.dumps(hist[-500:], ensure_ascii=False, indent=1), encoding='utf-8')
     queued.unlink()
