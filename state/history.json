@@ -12,12 +12,8 @@
   ],
   "views": 467,
   "likes": 21,
-  "age_min": 50841,
+  "age_min": 51083,
   "checks": [
-   [
-    48777,
-    467
-   ],
    [
     49825,
     467
@@ -61,6 +57,10 @@
    [
     50841,
     467
+   ],
+   [
+    51083,
+    467
    ]
   ]
  },
@@ -77,12 +77,8 @@
   ],
   "views": 537,
   "likes": 5,
-  "age_min": 50690,
+  "age_min": 50932,
   "checks": [
-   [
-    48626,
-    537
-   ],
    [
     49675,
     537
@@ -126,6 +122,10 @@
    [
     50690,
     537
+   ],
+   [
+    50932,
+    537
    ]
   ]
  },
@@ -141,12 +141,8 @@
   ],
   "views": 248,
   "likes": 8,
-  "age_min": 50602,
+  "age_min": 50844,
   "checks": [
-   [
-    48538,
-    248
-   ],
    [
     49586,
     248
@@ -190,6 +186,10 @@
    [
     50602,
     248
+   ],
+   [
+    50844,
+    248
    ]
   ]
  },
@@ -205,12 +205,8 @@
   ],
   "views": 5,
   "likes": 1,
-  "age_min": 50593,
+  "age_min": 50834,
   "checks": [
-   [
-    48528,
-    5
-   ],
    [
     49577,
     5
@@ -254,6 +250,10 @@
    [
     50593,
     5
+   ],
+   [
+    50834,
+    5
    ]
   ]
  },
@@ -269,12 +269,8 @@
   ],
   "views": 8,
   "likes": 1,
-  "age_min": 50571,
+  "age_min": 50813,
   "checks": [
-   [
-    48507,
-    8
-   ],
    [
     49555,
     8
@@ -318,6 +314,10 @@
    [
     50571,
     8
+   ],
+   [
+    50813,
+    8
    ]
   ]
  },
@@ -334,12 +334,8 @@
   ],
   "views": 13,
   "likes": 1,
-  "age_min": 50565,
+  "age_min": 50807,
   "checks": [
-   [
-    48501,
-    13
-   ],
    [
     49550,
     13
@@ -383,6 +379,10 @@
    [
     50565,
     13
+   ],
+   [
+    50807,
+    13
    ]
   ]
  },
@@ -394,12 +394,8 @@
   "why": "queued-script+queued",
   "views": 1155,
   "likes": 28,
-  "age_min": 49432,
+  "age_min": 49674,
   "checks": [
-   [
-    47368,
-    1155
-   ],
    [
     48416,
     1155
@@ -443,6 +439,10 @@
    [
     49432,
     1155
+   ],
+   [
+    49674,
+    1155
    ]
   ]
  },
@@ -458,12 +458,8 @@
   ],
   "views": 286,
   "likes": 11,
-  "age_min": 49307,
+  "age_min": 49549,
   "checks": [
-   [
-    47243,
-    286
-   ],
    [
     48292,
     286
@@ -507,6 +503,10 @@
    [
     49307,
     286
+   ],
+   [
+    49549,
+    286
    ]
   ]
  },
@@ -523,12 +523,8 @@
   ],
   "views": 119,
   "likes": 5,
-  "age_min": 49179,
+  "age_min": 49421,
   "checks": [
-   [
-    47115,
-    119
-   ],
    [
     48164,
     119
@@ -572,6 +568,10 @@
    [
     49179,
     119
+   ],
+   [
+    49421,
+    119
    ]
   ]
  },
@@ -588,12 +588,8 @@
   ],
   "views": 3,
   "likes": 1,
-  "age_min": 48819,
+  "age_min": 49061,
   "checks": [
-   [
-    46755,
-    2
-   ],
    [
     47804,
     2
@@ -637,6 +633,10 @@
    [
     48819,
     3
+   ],
+   [
+    49061,
+    3
    ]
   ]
  },
@@ -653,12 +653,8 @@
   ],
   "views": 4,
   "likes": 1,
-  "age_min": 48696,
+  "age_min": 48938,
   "checks": [
-   [
-    46632,
-    3
-   ],
    [
     47681,
     3
@@ -702,6 +698,10 @@
    [
     48696,
     4
+   ],
+   [
+    48938,
+    4
    ]
   ]
  },
@@ -716,14 +716,10 @@
    "Kuro",
    "Hana"
   ],
-  "views": 2136,
+  "views": 2146,
   "likes": 34,
-  "age_min": 48347,
+  "age_min": 48589,
   "checks": [
-   [
-    46283,
-    2092
-   ],
    [
     47331,
     2119
@@ -767,6 +763,10 @@
    [
     48347,
     2136
+   ],
+   [
+    48589,
+    2146
    ]
   ]
  },
@@ -781,14 +781,10 @@
    "Kai",
    "Grandma Fumi"
   ],
-  "views": 54,
+  "views": 55,
   "likes": 2,
-  "age_min": 47965,
+  "age_min": 48206,
   "checks": [
-   [
-    45901,
-    54
-   ],
    [
     46949,
     54
@@ -832,6 +828,10 @@
    [
     47965,
     54
+   ],
+   [
+    48206,
+    55
    ]
   ]
  },
@@ -848,12 +848,8 @@
   ],
   "views": 16,
   "likes": 2,
-  "age_min": 47797,
+  "age_min": 48039,
   "checks": [
-   [
-    45733,
-    16
-   ],
    [
     46781,
     16
@@ -897,6 +893,10 @@
    [
     47797,
     16
+   ],
+   [
+    48039,
+    16
    ]
   ]
  },
@@ -912,12 +912,8 @@
   ],
   "views": 228,
   "likes": 8,
-  "age_min": 47677,
+  "age_min": 47919,
   "checks": [
-   [
-    45613,
-    228
-   ],
    [
     46662,
     228
@@ -961,6 +957,10 @@
    [
     47677,
     228
+   ],
+   [
+    47919,
+    228
    ]
   ]
  },
@@ -976,12 +976,8 @@
   ],
   "views": 2,
   "likes": 2,
-  "age_min": 47556,
+  "age_min": 47798,
   "checks": [
-   [
-    45492,
-    2
-   ],
    [
     46540,
     2
@@ -1025,6 +1021,10 @@
    [
     47556,
     2
+   ],
+   [
+    47798,
+    2
    ]
   ]
  },
@@ -1044,12 +1044,8 @@
   ],
   "views": 808,
   "likes": 15,
-  "age_min": 47422,
+  "age_min": 47664,
   "checks": [
-   [
-    45358,
-    808
-   ],
    [
     46406,
     808
@@ -1093,6 +1089,10 @@
    [
     47422,
     808
+   ],
+   [
+    47664,
+    808
    ]
   ]
  },
@@ -1109,12 +1109,8 @@
   ],
   "views": 4,
   "likes": 0,
-  "age_min": 47245,
+  "age_min": 47487,
   "checks": [
-   [
-    45181,
-    4
-   ],
    [
     46230,
     4
@@ -1158,6 +1154,10 @@
    [
     47245,
     4
+   ],
+   [
+    47487,
+    4
    ]
   ]
  },
@@ -1172,14 +1172,10 @@
    "Toshiko Koyama",
    "Mitsunobu Kojima"
   ],
-  "views": 6,
-  "likes": 0,
-  "age_min": 46986,
+  "views": 8,
+  "likes": 1,
+  "age_min": 47228,
   "checks": [
-   [
-    44922,
-    6
-   ],
    [
     45971,
     6
@@ -1223,6 +1219,10 @@
    [
     46986,
     6
+   ],
+   [
+    47228,
+    8
    ]
   ]
  },
@@ -1239,12 +1239,8 @@
   ],
   "views": 255,
   "likes": 2,
-  "age_min": 46839,
+  "age_min": 47080,
   "checks": [
-   [
-    44774,
-    255
-   ],
    [
     45823,
     255
@@ -1288,6 +1284,10 @@
    [
     46839,
     255
+   ],
+   [
+    47080,
+    255
    ]
   ]
  },
@@ -1304,12 +1304,8 @@
   ],
   "views": 128,
   "likes": 5,
-  "age_min": 46717,
+  "age_min": 46959,
   "checks": [
-   [
-    44653,
-    128
-   ],
    [
     45702,
     128
@@ -1353,6 +1349,10 @@
    [
     46717,
     128
+   ],
+   [
+    46959,
+    128
    ]
   ]
  },
@@ -1369,12 +1369,8 @@
   ],
   "views": 9,
   "likes": 1,
-  "age_min": 46598,
+  "age_min": 46840,
   "checks": [
-   [
-    44534,
-    9
-   ],
    [
     45583,
     9
@@ -1418,6 +1414,10 @@
    [
     46598,
     9
+   ],
+   [
+    46840,
+    9
    ]
   ]
  },
@@ -1435,12 +1435,8 @@
   ],
   "views": 272,
   "likes": 7,
-  "age_min": 43992,
+  "age_min": 44234,
   "checks": [
-   [
-    41928,
-    272
-   ],
    [
     42976,
     272
@@ -1484,6 +1480,10 @@
    [
     43992,
     272
+   ],
+   [
+    44234,
+    272
    ]
   ]
  },
@@ -1500,12 +1500,8 @@
   ],
   "views": 316,
   "likes": 23,
-  "age_min": 32316,
+  "age_min": 32558,
   "checks": [
-   [
-    30252,
-    316
-   ],
    [
     31300,
     316
@@ -1549,6 +1545,10 @@
    [
     32316,
     316
+   ],
+   [
+    32558,
+    316
    ]
   ]
  },
@@ -1565,12 +1565,8 @@
   ],
   "views": 200,
   "likes": 2,
-  "age_min": 31084,
+  "age_min": 31326,
   "checks": [
-   [
-    29020,
-    197
-   ],
    [
     30069,
     198
@@ -1614,6 +1610,10 @@
    [
     31084,
     200
+   ],
+   [
+    31326,
+    200
    ]
   ]
  },
@@ -1630,14 +1630,10 @@
    "Lena",
    "Benji"
   ],
-  "views": 199,
+  "views": 200,
   "likes": 5,
-  "age_min": 27554,
+  "age_min": 27796,
   "checks": [
-   [
-    25490,
-    199
-   ],
    [
     26538,
     199
@@ -1681,6 +1677,10 @@
    [
     27554,
     199
+   ],
+   [
+    27796,
+    200
    ]
   ]
  },
@@ -1698,12 +1698,8 @@
   ],
   "views": 1028,
   "likes": 36,
-  "age_min": 26384,
+  "age_min": 26626,
   "checks": [
-   [
-    24320,
-    1028
-   ],
    [
     25369,
     1028
@@ -1747,6 +1743,10 @@
    [
     26384,
     1028
+   ],
+   [
+    26626,
+    1028
    ]
   ]
  },
@@ -1765,12 +1765,8 @@
   ],
   "views": 677,
   "likes": 25,
-  "age_min": 22105,
+  "age_min": 22347,
   "checks": [
-   [
-    20041,
-    677
-   ],
    [
     21090,
     677
@@ -1814,6 +1810,10 @@
    [
     22105,
     677
+   ],
+   [
+    22347,
+    677
    ]
   ]
  },
@@ -1827,14 +1827,10 @@
    "Tsubasa",
    "Masafumi"
   ],
-  "views": 3,
+  "views": 4,
   "likes": 1,
-  "age_min": 19908,
+  "age_min": 20149,
   "checks": [
-   [
-    17843,
-    3
-   ],
    [
     18892,
     3
@@ -1878,6 +1874,10 @@
    [
     19908,
     3
+   ],
+   [
+    20149,
+    4
    ]
   ]
  },
@@ -1892,14 +1892,10 @@
    "Grandpa Noboru",
    "Mrs. Hase"
   ],
-  "views": 1143,
+  "views": 1144,
   "likes": 37,
-  "age_min": 18545,
+  "age_min": 18787,
   "checks": [
-   [
-    16481,
-    1143
-   ],
    [
     17530,
     1143
@@ -1943,6 +1939,10 @@
    [
     18545,
     1143
+   ],
+   [
+    18787,
+    1144
    ]
   ]
  },
@@ -1957,9 +1957,9 @@
    "Grandpa Eiji",
    "Mr. Okabe"
   ],
-  "views": 94,
-  "likes": 3,
-  "age_min": 2062,
+  "views": 110,
+  "likes": 4,
+  "age_min": 2303,
   "checks": [
    [
     1046,
@@ -2004,6 +2004,10 @@
    [
     2062,
     94
+   ],
+   [
+    2303,
+    110
    ]
   ]
  },
@@ -2016,9 +2020,9 @@
   "cast": [
    "DenshÅ«"
   ],
-  "views": 6,
-  "likes": 1,
-  "age_min": 39,
+  "views": 31,
+  "likes": 4,
+  "age_min": 280,
   "checks": [
    [
     27,
@@ -2047,6 +2051,10 @@
    [
     39,
     6
+   ],
+   [
+    280,
+    31
    ]
   ]
  },
@@ -2062,9 +2070,9 @@
    "Keitoji"
   ],
   "dialogue": "You ate my last slice, didn't you?|I swear I didn't touch your pizza!|Then why's your damn shadow still chewing?",
-  "views": 115,
-  "likes": 2,
-  "age_min": 19,
+  "views": 1262,
+  "likes": 10,
+  "age_min": 261,
   "checks": [
    [
     7,
@@ -2093,6 +2101,10 @@
    [
     19,
     115
+   ],
+   [
+    261,
+    1262
    ]
   ]
  },
@@ -2107,9 +2119,9 @@
    "Masakiho"
   ],
   "dialogue": "Seriously? You're letting me get soaked!|It's my umbrella. Buy your own!|Oh, look. It wants a divorce too.",
-  "views": 68,
-  "likes": 2,
-  "age_min": 11,
+  "views": 1261,
+  "likes": 19,
+  "age_min": 252,
   "checks": [
    [
     0,
@@ -2134,6 +2146,10 @@
    [
     11,
     68
+   ],
+   [
+    252,
+    1261
    ]
   ]
  },
@@ -2148,9 +2164,9 @@
    "Torajiki"
   ],
   "dialogue": "You're jealous of my new boyfriend!|I'm not jealous, idiot! It's the lighting!|Then why are your teeth green?",
-  "views": 6,
-  "likes": 2,
-  "age_min": 9,
+  "views": 612,
+  "likes": 30,
+  "age_min": 251,
   "checks": [
    [
     0,
@@ -2171,6 +2187,10 @@
    [
     9,
     6
+   ],
+   [
+    251,
+    612
    ]
   ]
  },
@@ -2185,9 +2205,9 @@
    "Norihane"
   ],
   "dialogue": "Why the hell did you pack my boss?|I told the suitcase to grab everything stressing you out!|Zip it back up.",
-  "views": 4,
-  "likes": 1,
-  "age_min": 8,
+  "views": 277,
+  "likes": 8,
+  "age_min": 249,
   "checks": [
    [
     0,
@@ -2204,6 +2224,10 @@
    [
     8,
     4
+   ],
+   [
+    249,
+    277
    ]
   ]
  },
@@ -2218,9 +2242,9 @@
    "Tetsusei"
   ],
   "dialogue": "You're charging me for breathing?|You said split everything fifty fifty!|Fine. Here's your half of the table.",
-  "views": 1,
-  "likes": 0,
-  "age_min": 6,
+  "views": 365,
+  "likes": 15,
+  "age_min": 248,
   "checks": [
    [
     1,
@@ -2233,6 +2257,10 @@
    [
     6,
     1
+   ],
+   [
+    248,
+    365
    ]
   ]
  },
@@ -2247,9 +2275,9 @@
    "Seijiroku"
   ],
   "dialogue": "Every time I walk in, you blush!|You're imagining things. I'm perfectly cool.|Dude, you just triggered the sprinklers.",
-  "views": 0,
-  "likes": 0,
-  "age_min": 4,
+  "views": 39,
+  "likes": 2,
+  "age_min": 246,
   "checks": [
    [
     3,
@@ -2258,6 +2286,10 @@
    [
     4,
     0
+   ],
+   [
+    246,
+    39
    ]
   ]
  },
@@ -2272,13 +2304,17 @@
    "Ryutakae"
   ],
   "dialogue": "Every excuse drops another brick. Stop talking!|My alarm broke! Traffic was terrible!|Congratulations. You built your own office.",
-  "views": 0,
-  "likes": 0,
-  "age_min": 0,
+  "views": 95,
+  "likes": 3,
+  "age_min": 242,
   "checks": [
    [
     0,
     0
+   ],
+   [
+    242,
+    95
    ]
   ]
  },
@@ -2292,6 +2328,27 @@
    "Sakuhane",
    "Kenjiroha"
   ],
-  "dialogue": "Your camera deletes ugly photos automatically?|Yeah, why? Did it delete one of yours?|It deleted our entire wedding."
+  "dialogue": "Your camera deletes ugly photos automatically?|Yeah, why? Did it delete one of yours?|It deleted our entire wedding.",
+  "views": 249,
+  "likes": 8,
+  "age_min": 241,
+  "checks": [
+   [
+    241,
+    249
+   ]
+  ]
+ },
+ {
+  "id": "6aOWR_9rLkA",
+  "t": 1797540775.642571,
+  "format": "anime_impossible_physics",
+  "title": "In This World Dads Control the Thermostat",
+  "why": "queued-script",
+  "cast": [
+   "Tomikazuha",
+   "Hiyorie"
+  ],
+  "dialogue": "If you're so cold, go stand in the corner.|How would that help?|Because it's literally ninety degrees in there."
  }
 ]
