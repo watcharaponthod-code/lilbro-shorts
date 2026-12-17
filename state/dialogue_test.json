@@ -1,35 +1,36 @@
 {
-  "format": "anime_impossible_physics",
-  "title": "In This World Lost Things Fall Up",
-  "description": "One missing ring. One very patient cat. #anime #shorts #animestory #retroanime",
+  "format": "anime_feelings_visible",
+  "title": "In This World Your Shadow Snitches",
+  "description": "Your roommate swears he never touched your food. His shadow disagrees. #anime #shorts #animestory #animecomedy",
   "music_mood": "funny",
   "tags": [
     "anime",
-    "retro anime",
-    "anime story",
-    "micro fiction",
-    "original animation",
-    "cel animation",
-    "90s anime",
-    "surreal fiction",
-    "magical realism",
-    "short story",
-    "visual storytelling",
+    "anime comedy",
     "anime shorts",
-    "cat comedy",
-    "lost ring",
-    "reverse gravity"
+    "shadow comedy",
+    "roommates",
+    "funny animation",
+    "anime skit",
+    "english dub",
+    "comedy shorts",
+    "plot twist",
+    "anime argument",
+    "food thief",
+    "original anime",
+    "short story",
+    "anime roast"
   ],
   "characters": {
-    "Fumikae": "33-year-old Japanese woman with short auburn curls, green sweater and cream trousers"
+    "Narusei": "24-year-old woman, sharp black bob, olive hoodie, low female voice",
+    "Keitoji": "25-year-old man, tousled brown hair, white T-shirt, bright male voice"
   },
   "scenes": [
     {
-      "say": "Everything I lose falls up. Keys, socks... wait, that's my wedding ring! Hey! Get your paw off that!",
-      "video": "[0-4s] In a compact tatami room a brass key falls upward past Fumikae and sticks to the ceiling. Her eyes follow it. [4-7s] Camera tilts up past a stray sock and a spoon stuck overhead. A small gold ring glints beside them. [7-10s] A white cat sitting upside down on the ceiling slides one paw over the gold ring and looks directly down at her.",
+      "say": "You ate my last slice, didn't you?|I swear I didn't touch your pizza!|Then why's your damn shadow still chewing?",
+      "video": "[0-4s] In a sunlit apartment kitchen Narusei thrusts an empty pizza box toward Keitoji. [4-7s] He raises his empty hands in denial. [7-10s] She points behind him. His crisp shadow on the wall takes a huge bite from a triangular pizza slice while his hands stay up. He freezes.",
       "sfx": []
     }
   ],
   "duration_seconds": 10,
-  "mode": "native_dialogue"
+  "mode": "banter"
 }

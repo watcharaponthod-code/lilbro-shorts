@@ -647,11 +647,18 @@ def video_prompt(sc, chars=None, native=False):
     who = [f"{k}: {v}" for k, v in chars.items() if re.search(rf"\b{re.escape(k)}\b", video, re.I)]
     looks = (" Characters (keep these exact looks): " + "; ".join(who) + ".") if who else ""
     if native:
-        return (f"Generate one 10-second vertical 9:16 video WITH synchronized spoken English audio. "
-                f'The main character speaks ON CAMERA in fast, excited natural American English, lip synced, exactly: "{sc["say"]}" '
-                "Start mid-action. Show moving lips immediately. Rapid, urgent, one breath, punch the final reveal. No narrator. "
-                "Voice only. No music, sound effects, extra dialogue, titles or subtitles. "
-                f"Original retro 1990s Japanese TV anime, hand-inked cel animation, muted colors, watercolor backgrounds.{looks} {video}")
+        cast = list(chars)
+        beats = sc["say"].split("|")
+        if len(cast) != 2 or len(beats) != 3:
+            raise QualityReject("Expected two characters trading three lines")
+        return (f"Create a 10 second 9:16 portrait anime video WITH spoken English audio. "
+                "Modern cinematic Japanese 2D animation. Grounded facial anatomy, confident ink lines, "
+                "subtle cel shadows, detailed lived-in setting, natural window light, believable weight. "
+                "Keep faces, outfits and screen positions consistent. No text, subtitles, music, effects or narrator. "
+                f"Left {cast[0]}: {chars[cast[0]]}. Right {cast[1]}: {chars[cast[1]]}. "
+                "Two distinct voices, fast irritated American English banter. Lip-sync ONLY the speaker. "
+                f'Left snaps: "{beats[0].strip()}" Right fires back: "{beats[1].strip()}" '
+                f'Left retorts: "{beats[2].strip()}" End on a silent reaction. {video}')
     return (f"Create a 10-second vertical 9:16 video. {STYLE}{looks} {video} Animated on twos (12 fps) with the camera "
             f"cuts. No captions, no speech bubbles, no text except numbers or signs that are part of the story. AUDIO: no dialogue, no music.")
 
