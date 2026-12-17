@@ -1,0 +1,50 @@
+{
+ "format": "anime_feelings_visible",
+ "title": "In This World Crushes Set Off Fire Alarms",
+ "description": "He picked the worst possible place to deny it. #anime #shorts #animestory #animecomedy",
+ "music_mood": "funny",
+ "tags": [
+  "anime",
+  "anime comedy",
+  "anime shorts",
+  "anime crush",
+  "awkward flirting",
+  "funny animation",
+  "anime skit",
+  "english dub",
+  "comedy shorts",
+  "plot twist",
+  "anime argument",
+  "banter",
+  "anime argument",
+  "original anime",
+  "anime roast"
+ ],
+ "characters": {
+  "Akitsuha": "24-year-old woman in a green jacket with brown pixie cut",
+  "Seijiroku": "25-year-old man in navy polo with dark curls"
+ },
+ "scenes": [
+  {
+   "say": "Every time I walk in, you blush!|You're imagining things. I'm perfectly cool.|Dude, you just triggered the sprinklers.",
+   "video": "[0-4s] In a cafe Akitsuha points to Seijiroku whose cheeks glow fiery red. [4-7s] His ears release twin jets of steam straight up to the sprinkler. [7-10s] Water sprays down, flattening his hair. She raises one eyebrow.",
+   "sfx": []
+  }
+ ],
+ "duration_seconds": 10,
+ "mode": "banter",
+ "quality": {
+  "avg": 7.71,
+  "scores": {
+   "hook": 8.0,
+   "clarity": 9.0,
+   "logic": 7.0,
+   "escalation": 8.0,
+   "payoff": 7.0,
+   "originality": 6.0,
+   "visual": 9.0
+  },
+  "reviewer": "cloud-editor",
+  "reviewed_at": "2026-12-17T16:44:39.299379+00:00"
+ }
+}

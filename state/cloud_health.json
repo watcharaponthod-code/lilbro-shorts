@@ -1,31 +1,10 @@
 {
-  "checked_at": "2026-12-17T16:44:03.326934+00:00",
+  "checked_at": "2026-12-17T16:44:22.083621+00:00",
   "before": 0,
-  "added": [],
-  "rejected": [
-    {
-      "title": "In This World Fridges Lock Out Liars",
-      "errors": [],
-      "review": {
-        "scores": {
-          "hook": 7,
-          "clarity": 8,
-          "logic": 8,
-          "escalation": 6,
-          "payoff": 7,
-          "originality": 5,
-          "visual": 7
-        },
-        "weakest": "Payoff is fully predictable from line 2; confession costs him nothing and empty stand adds no new information",
-        "fixes": [
-          "Make confession specific and worse: 'Fine! I ate your birthday cake and blamed your cat!'",
-          "Have fridge open only halfway until he adds the second lie, creating visible escalation",
-          "End on her instantly taking his labeled leftovers from open fridge as revenge"
-        ]
-      }
-    }
+  "added": [
+    "In This World Crushes Set Off Fire Alarms"
   ],
-  "queue_count": 0,
-  "hours_since_upload": 0.01,
-  "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
+  "rejected": [],
+  "queue_count": 1,
+  "hours_since_upload": 0.02
 }
