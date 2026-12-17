@@ -1,26 +1,26 @@
 {
-  "checked_at": "2026-12-17T16:45:47.111368+00:00",
+  "checked_at": "2026-12-17T16:46:06.174365+00:00",
   "before": 0,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Dads Control the Thermostat",
+      "title": "In This World Your Boss Wants Space",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 6,
+          "hook": 7,
           "clarity": 9,
-          "logic": 8,
-          "escalation": 5,
-          "payoff": 7,
-          "originality": 3,
-          "visual": 6
+          "logic": 7,
+          "escalation": 7,
+          "payoff": 8,
+          "originality": 5,
+          "visual": 8
         },
-        "weakest": "Originality and escalation: classic corner/90-degrees dad joke with no visible consequence beyond an unimpressed stare",
+        "weakest": "Originality: 'need more space' to astronaut is a familiar pun, and the helmet pulled from under the desk feels pre-planted rather than spontaneous.",
         "fixes": [
-          "Open on Hiyorie already shivering with visible breath while Tomikazuha guards the thermostat, making the conflict instant",
-          "Have her reluctantly step into the corner on line two so the setup becomes physical",
-          "On 'ninety degrees,' show a corner thermometer hitting 90 and her instantly sweating while he stays smug in his cardigan"
+          "Make the huge desk visibly absurd in shot 1, e.g. he slides the envelope across it and it stops halfway, so her rebuttal lands visually.",
+          "Have him already wearing a NASA-style mission patch or holding a training acceptance letter in shot 1 to set up the astronaut reveal.",
+          "Sharpen line 3 to 'I start astronaut training Monday.' for a more spontaneous, specific payoff."
         ]
       }
     }
