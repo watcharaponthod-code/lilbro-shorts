@@ -182,7 +182,8 @@ Exactly 15 English tags. Description includes #anime #shorts #animestory #animec
 Titles to avoid: {json.dumps(titles)}
 Names to avoid: {json.dumps(names)}'''
             feedback = ''
-            for attempt in range(3):
+            tries = 1 if starter and os.getenv("FAST_REVIEW") and attempts[starter["title"]] == 1 else 3
+            for attempt in range(tries):
                 script = starter if attempt == 0 and starter else cloud_json(prompt + feedback, f'{index}-{attempt}-draft')
                 if not isinstance(script, dict):
                     feedback = '\nReturn the complete JSON object with exactly one scene.'
@@ -210,7 +211,7 @@ Script: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-review'
                         queued.append(script)
                         print('QUEUED', script['title'])
                         break
-                if attempt == 2:
+                if attempt == tries - 1:
                     report['rejected'].append({'title': script.get('title'), 'errors': errors, 'review': review})
                     print('REJECTED; no script queued')
                 feedback = '\nRevise this draft: ' + json.dumps(script) + '\nFix: ' + json.dumps([errors, review.get('weakest'), review.get('fixes')])

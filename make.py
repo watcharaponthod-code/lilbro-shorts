@@ -232,6 +232,8 @@ def refresh_stats(hist):
 
 
 def upload(final, s):
+    if os.environ.get("GITHUB_WORKFLOW") == "anime-dec17" and time.time() >= 1797526800:
+        raise RuntimeError("Bangkok daily batch deadline reached")
     # English-only metadata: the channel targets a worldwide audience, so no Thai (or any other) localization is ever set
     en = lambda x: re.sub(r"\s+", " ", re.sub(r"[^\x00-\u024F\u2010-\u2027]+", "", str(x))).strip()
     desc = re.sub(r"#\s+(?=\w)", "#", en(s.get("description", "")))
@@ -910,7 +912,7 @@ def main():
     STATE.mkdir(exist_ok=True)
     hist = jload(STATE / "history.json", [])
     formats = jload(STATE / "formats.json", [])
-    stamp = dt.datetime.utcnow().strftime("%Y%m%d-%H%M")
+    stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%d-%H%M%S")
     work = D / "work" / stamp
     work.mkdir(parents=True, exist_ok=True)
     result = {"t": time.time(), "stamp": stamp, "production": not a.no_upload}

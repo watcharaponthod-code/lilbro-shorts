@@ -1,0 +1,74 @@
+name: anime-dec17
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency:
+  group: short
+  cancel-in-progress: false
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 34
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      META_COOKIES: ${{ secrets.META_COOKIES }}
+      MATON_API_KEY: ${{ secrets.MATON_API_KEY }}
+      MATON_YT_MONKEY_CONNECTION: ${{ secrets.MATON_YT_MONKEY_CONNECTION }}
+      FONTS_DIR: ${{ github.workspace }}/assets/fonts
+      META_MAX_MIN: "5"
+      FORCE_FORMAT: ${{ inputs.format }}
+      LOOK: ${{ inputs.look || vars.LOOK || 'anime' }}
+      DAILY_MAX: "10"
+      MIN_GAP_MIN: "0"
+      WORKER_URL: ${{ secrets.WORKER_URL }}
+      ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: master}  # read state after acquiring shared concurrency lock
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: astral-sh/setup-uv@v5
+      - name: Run remaining December 17 Bangkok slots
+        run: |
+          set -euo pipefail
+          export PYTHONUNBUFFERED=1
+          deadline=$(date -u -d '2026-12-17 17:00:00' +%s)
+          (( $(date +%s) < deadline )) || exit 1
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          npm ci --silent
+          git config user.name shorts-bot
+          git config user.email bot@users.noreply.github.com
+          persist() {
+            git add state
+            if git diff --cached --quiet; then return 0; fi
+            git commit -qm "December 17 anime batch receipt $(date -u +%FT%TZ)"
+            for i in 1 2 3; do
+              git pull --rebase && git push && return 0
+              sleep 3
+            done
+            exit 1
+          }
+          runner=(uv run -q --no-project --python 3.12 --with numpy --with requests --with faster-whisper python)
+          count() { jq '[.[]|select(.id and .t >= 1797440400 and .t < 1797526800)|.id]|unique|length' state/history.json; }
+          for slot in {1..16}; do
+            echo "Actual published IDs: $(count)"
+            if (( $(count) >= 10 )); then break; fi
+            if (( $(date +%s) >= deadline-55 )); then break; fi
+            if ! compgen -G 'state/script_queue/*.json' >/dev/null; then
+              EMERGENCY_REFILL=1 FAST_REVIEW=1 "${runner[@]}" tools/cloud_queue.py || { persist; continue; }
+              persist
+            fi
+            python3 tools/validate_queue.py
+            if (( $(date +%s) >= deadline-55 )); then break; fi
+            before=$(count)
+            "${runner[@]}" make.py || {
+              persist
+              if tail -1 state/runs.jsonl | grep -q 'quality reject'; then continue; fi
+              exit 1
+            }
+            persist
+            if (( $(count) <= before )); then break; fi
+          done
+          echo "Published $(count) videos today" >> "$GITHUB_STEP_SUMMARY"
+          (( $(count) == 10 ))
