@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import make
 
-FIELDS = ('format', 'title', 'description', 'music_mood', 'tags', 'characters', 'scenes')
+FIELDS = ('format', 'title', 'description', 'music_mood', 'tags', 'characters', 'scenes', 'duration_seconds')
 
 
 def find_script(script, queue, history):
@@ -44,8 +44,11 @@ def main():
     if not any(s['codec_type'] == 'audio' for s in streams):
         raise ValueError('Reviewed render has no audio stream')
     duration = float(probe['format']['duration'])
-    if not (45 <= duration <= 150 and video['width'] < video['height']):
-        raise ValueError('Reviewed render must be a 45-150 second portrait Short')
+    micro = script.get('duration_seconds') == 10
+    duration_ok = abs(duration - 10) <= 0.05 if micro else 45 <= duration <= 150
+    if not duration_ok or video['width'] >= video['height']:
+        expected = '10' if micro else '45-150'
+        raise ValueError(f'Reviewed render must be a {expected} second portrait Short')
     video_id = make.upload(final, script)
     now = time.time()
     record = {'id': video_id, 't': now, 'format': script['format'], 'title': script['title'],
