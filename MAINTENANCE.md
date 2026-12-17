@@ -16,3 +16,7 @@ Five former Hermes jobs remain paused: anime-script-writer, anime-shorts-review-
 ## Commands
 
 Set process-only GH_TOKEN from `gh auth token -u watcharaponthod-code`, without printing it. `gh workflow run maintain.yml -R watcharaponthod-code/lilbro-shorts` tests cloud refill. `gh workflow run short.yml -R watcharaponthod-code/lilbro-shorts -f test=true` renders without uploading. Validate queue and unit tests before pushing code changes. Publication from inspected artifacts uses publish-reviewed.yml with a successful source run ID and matching queued script; duplicate titles are refused.
+
+## Modern anime dialogue
+One ten-second vertical Meta clip per story, English banter A|B|A. The original MP4 is copied unchanged after a duration, aspect ratio and native speech check. No external voice, music, or captions. The former narration backlog is archived under state/archive_narration. Drafts still need independent editorial review.
+Measure each new cohort at 24-30 and 72-78 hours after publication when statistics are available. Compare median views, likes per thousand views and, separately in Studio, stayed-to-watch and average percentage viewed. First week: alternate everyday disputes, surreal betrayals and visual reversals. Keep the duration fixed. After at least ten measured episodes per group, give the strongest group half of future slots while testing fresh premises. Never recycle a punchline. Monitor actual published IDs separately from successful Actions runs.

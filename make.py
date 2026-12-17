@@ -316,7 +316,9 @@ def stop_reason():
     if lim.get("until", 0) > time.time():
         return f"YouTube upload limit, paused {round((lim['until'] - time.time()) / 3600, 1)}h more ({lim.get('reason', '')[:80]})"
     left, reset = maton_budget()
-    if left is not None and left < 2 * UPLOAD_COST + 20:
+    if left is not None:
+        print(f"Maton remaining {left} units, resets in {reset}s")
+    if left is not None and left < UPLOAD_COST + 20:
         return f"Maton quota low: {left} units left, resets in {round(reset / 3600, 1)}h"
     return None
 
@@ -359,14 +361,19 @@ def drain_queue(hist):
         gh("release", "download", tag, "-D", str(d), "--clobber")
         m = jload(d / "queue_meta.json", None)
         if not m or not (d / "final.mp4").exists():
-            gh("release", "delete", tag, "--yes", "--cleanup-tag"); continue
+            raise RuntimeError("Could not retrieve queued video " + tag)
+        if any(h.get("title") == m["script"]["title"] for h in hist):
+            print("Already published, skipping", tag)
+            continue
         try:
             vid = upload(d / "final.mp4", m["script"])
         except UploadLimit as e:
             mark_limited(str(e)); print("still limited; queue:", tag); return True
         print("UPLOADED from queue", vid, m["script"]["title"])
         hist.append({"id": vid, "t": time.time(), "format": m["script"]["format"], "title": m["script"]["title"],
-                     "why": m.get("why", "") + "+queued"})
+                     "why": m.get("why", "") + "+queued",
+                     "cast": list(m["script"].get("characters", {})),
+                     "dialogue": m["script"]["scenes"][0]["say"]})
         gh("release", "delete", tag, "--yes", "--cleanup-tag")
         return True        # one upload per run is enough; keeps the hourly pace
     return False
@@ -937,6 +944,10 @@ def main():
         print("format", fmt["id"], why, "|", s["title"])
         (work / "script.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
         native = LOOK == "anime" and s.get("duration_seconds") == 10
+        if native and not a.no_upload and (s.get("mode") != "banter" or not used_q):
+            raise QualityReject("Only reviewed modern dialogue can be published")
+        if native and any(h.get("title") == s["title"] for h in hist):
+            raise QualityReject("Already published")
         if native and len(s["scenes"]) != 1:
             raise QualityReject("One native clip requires one scene")
         for i, sc in enumerate([] if native else s["scenes"]):
@@ -945,6 +956,11 @@ def main():
             clips = [Path(a.clips) / f"clip{i + 1}.mp4" for i in range(5)]
         else:
             prompts = [video_prompt(sc, s.get("characters"), native=native) for sc in s["scenes"]]
+            if native:
+                log = STATE / "meta_attempts.json"
+                attempts = [t for t in jload(log, []) if time.time() - t < 86400]
+                print("Meta requests tracked in past 24h:", len(attempts))
+                log.write_text(json.dumps(attempts + [time.time()]), encoding="utf-8")
             (work / "prompts.json").write_text(json.dumps(prompts), encoding="utf-8")
             subprocess.run(["node.exe" if os.name == "nt" else "node", str(D / "gen_meta.mjs"), str(work / "prompts.json"), str(work / "clips")], check=False)
             clips = [work / "clips" / f"clip{i + 1}.mp4" for i in range(len(prompts))]
@@ -988,9 +1004,16 @@ def main():
             print("UPLOADED", result["url"])
             hist.append({"id": vid, "t": time.time(), "format": fmt["id"], "title": s["title"], "why": why,
                          "cast": list((s.get("characters") or {}).keys())[:6]})
+            if native:
+                hist[-1]["dialogue"] = s["scenes"][0]["say"]
             if used_q:
                 used_q.unlink(missing_ok=True)
     except QualityReject as e:
+        if not a.no_upload and locals().get("used_q") and locals().get("native"):
+            # A failed render must not block every subsequent story.
+            failed = STATE / "script_failed" / used_q.name
+            failed.parent.mkdir(exist_ok=True)
+            used_q.rename(failed)
         result["error"] = f"quality reject, nothing made: {e}"; print(result["error"])
     except MetaQuota as e:          # the script stays first in the queue; no new clips until the pause ends
         mark_limited(str(e), hours=META_PAUSE_H); result["note"] = f"paused {META_PAUSE_H}h: {e}"; print(result["note"])

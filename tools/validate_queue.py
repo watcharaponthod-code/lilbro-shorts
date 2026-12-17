@@ -29,7 +29,7 @@ def main():
             previous_format = s.get('format')
             check(s.get('music_mood') in {'funny', 'mystery', 'dramatic', 'emotional', 'epic'}, 'invalid music mood')
             check(len(s.get('tags', [])) == 15, 'need exactly 15 tags')
-            check(all(t in s.get('description', '') for t in ['#anime', '#shorts', '#animestory', '#retroanime']), 'missing hashtags')
+            check(all(t in s.get('description', '') for t in ['#anime', '#shorts', '#animestory', '#animecomedy' if s.get('mode') == 'banter' else '#retroanime']), 'missing hashtags')
             characters = s.get('characters', {})
             check(bool(characters), 'characters required')
             check(not (set(characters) & names), 'reused cast name in queue')
@@ -39,7 +39,7 @@ def main():
             count, low, high = (1, 15, 22) if micro else (6, 25, 32)
             check(len(scenes) == count, f'need {count} scenes')
             for i, sc in enumerate(scenes, 1):
-                words = len(sc.get('say', '').split())
+                words = len(sc.get('say', '').replace('|', ' ').split())
                 check(low <= words <= high, f'scene {i}: narration has {words} words, expected {low}-{high}')
                 check(isinstance(sc.get('video'), str) and all(t in sc['video'] for t in ['[0-4s]', '[4-7s]', '[7-10s]']), f'scene {i}: missing shot timing')
                 check(isinstance(sc.get('sfx'), list), f'scene {i}: sfx must be a list')

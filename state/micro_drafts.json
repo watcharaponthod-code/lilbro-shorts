@@ -1,503 +1,362 @@
 [
   {
     "format": "anime_feelings_visible",
-    "title": "In This World Scarves Hug You When Someone Misses You",
-    "description": "Who is holding the other end? #anime #shorts #animestory #retroanime",
-    "music_mood": "emotional",
-    "tags": [
-      "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
-      "anime shorts",
-      "father and daughter",
-      "family reunion",
-      "magic scarf"
-    ],
-    "characters": {
-      "Yuzune": "27-year-old Japanese woman, cropped black hair, tan trench coat, long red scarf, navy jeans"
-    },
-    "scenes": [
-      {
-        "say": "My scarf hugs me when someone misses me. Today it dragged me down the platform. Dad?",
-        "video": "[0-4s] On a small train platform a loose red scarf wraps itself snugly around startled Yuzune. Its free end pulls taut to the right. [4-7s] She follows the tug down the platform. Camera follows the bright scarf around a pillar. [7-10s] Her silver-haired father in a brown jacket stands there with open arms. She runs into his hug and the scarf wraps around both of them.",
-        "sfx": []
-      }
-    ],
-    "duration_seconds": 10
-  },
-  {
-    "format": "anime_object_memories",
-    "title": "In This World Shoes Wait for Their Walking Partner",
-    "description": "One pair of boots refuses to leave alone. #anime #shorts #animestory #retroanime",
-    "music_mood": "emotional",
-    "tags": [
-      "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
-      "anime shorts",
-      "rain boots",
-      "parenthood",
-      "living shoes"
-    ],
-    "characters": {
-      "Soutaroha": "65-year-old Japanese man with silver crew cut, brown cardigan, white shirt, tan slacks"
-    },
-    "scenes": [
-      {
-        "say": "My boots wouldn't leave the house. Then I put my son's little rain boots next to them.",
-        "video": "[0-4s] In a Japanese entryway two large brown boots shuffle backwards away from Soutaroha as he reaches for them. [4-7s] He sets two tiny yellow rain boots beside them. All four instantly turn toward the door. [7-10s] Low tracking shot as big boots take one slow step and tiny yellow boots scamper two steps to catch up. The big pair pauses for them.",
-        "sfx": []
-      }
-    ],
-    "duration_seconds": 10
-  },
-  {
-    "format": "anime_impossible_physics",
-    "title": "In This World Lost Things Fall Up",
-    "description": "One missing ring. One very patient cat. #anime #shorts #animestory #retroanime",
+    "title": "In This World Your Shadow Snitches",
+    "description": "Your roommate swears he never touched your food. His shadow disagrees. #anime #shorts #animestory #animecomedy",
     "music_mood": "funny",
     "tags": [
       "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
+      "anime comedy",
       "anime shorts",
-      "cat comedy",
-      "lost ring",
-      "reverse gravity"
+      "shadow comedy",
+      "roommates",
+      "funny animation",
+      "anime skit",
+      "english dub",
+      "comedy shorts",
+      "plot twist",
+      "anime argument",
+      "food thief",
+      "original anime",
+      "short story",
+      "anime roast"
     ],
     "characters": {
-      "Fumikae": "33-year-old Japanese woman with short auburn curls, green sweater and cream trousers"
+      "Narusei": "24-year-old woman, sharp black bob, olive hoodie, low female voice",
+      "Keitoji": "25-year-old man, tousled brown hair, white T-shirt, bright male voice"
     },
     "scenes": [
       {
-        "say": "Lost things fall up in my apartment. I finally found my wedding ring. The cat found it first.",
-        "video": "[0-4s] In a compact tatami room a brass key falls upward past Fumikae and sticks to the ceiling. Her eyes follow it. [4-7s] Camera tilts up past a stray sock and a spoon stuck overhead. A small gold ring glints beside them. [7-10s] A white cat sitting upside down on the ceiling slides one paw over the gold ring and looks directly down at her.",
+        "say": "You ate my last slice, didn't you?|I swear I didn't touch your pizza!|Then why's your damn shadow still chewing?",
+        "video": "[0-4s] In a sunlit apartment kitchen Narusei thrusts an empty pizza box toward Keitoji. [4-7s] He raises his empty hands in denial. [7-10s] She points behind him. His crisp shadow on the wall takes a huge bite from a triangular pizza slice while his hands stay up. He freezes.",
         "sfx": []
       }
     ],
-    "duration_seconds": 10
+    "duration_seconds": 10,
+    "mode": "banter"
+  },
+  {
+    "format": "anime_object_memories",
+    "title": "In This World Umbrellas Pick Sides",
+    "description": "Even the umbrella has had enough. #anime #shorts #animestory #animecomedy",
+    "music_mood": "funny",
+    "tags": [
+      "anime",
+      "anime comedy",
+      "anime shorts",
+      "umbrella",
+      "couple comedy",
+      "funny animation",
+      "anime skit",
+      "english dub",
+      "comedy shorts",
+      "plot twist",
+      "anime argument",
+      "banter",
+      "anime argument",
+      "original anime",
+      "anime roast"
+    ],
+    "characters": {
+      "Otohae": "25-year-old woman with a dark ponytail and yellow raincoat",
+      "Masakiho": "26-year-old man in a navy jacket with messy black hair"
+    },
+    "scenes": [
+      {
+        "say": "Seriously? You're letting me get soaked!|It's my umbrella. Buy your own!|Oh, look. It wants a divorce too.",
+        "video": "[0-4s] Rainy crosswalk. Otohae is soaked while Masakiho smugly holds a red umbrella over himself. [4-7s] He pulls it closer. Its handle bends away from his hand. [7-10s] The umbrella hops over to shelter her alone. He gets drenched, she grins.",
+        "sfx": []
+      }
+    ],
+    "duration_seconds": 10,
+    "mode": "banter"
+  },
+  {
+    "format": "anime_impossible_physics",
+    "title": "In This World Lies Shrink Your Chair",
+    "description": "A meeting about credit goes downhill. #anime #shorts #animestory #animecomedy",
+    "music_mood": "funny",
+    "tags": [
+      "anime",
+      "anime comedy",
+      "anime shorts",
+      "office comedy",
+      "workplace",
+      "funny animation",
+      "anime skit",
+      "english dub",
+      "comedy shorts",
+      "plot twist",
+      "anime argument",
+      "banter",
+      "anime argument",
+      "original anime",
+      "anime roast"
+    ],
+    "characters": {
+      "Toshinariho": "28-year-old man with a buzz cut and gray suit",
+      "Reimika": "29-year-old woman in a burgundy blazer with short black hair"
+    },
+    "scenes": [
+      {
+        "say": "Did you seriously tell the boss you did everything?|Yeah, I carried this entire team!|Your chair calls bullshit.",
+        "video": "[0-4s] Daylit office. Toshinariho drops a heavy report onto the desk. Reimika sits tall in a swivel chair. [4-7s] As she boasts her chair sinks a foot. [7-10s] Chair collapses to floor level. Only her angry eyes peek over the desktop.",
+        "sfx": []
+      }
+    ],
+    "duration_seconds": 10,
+    "mode": "banter"
   },
   {
     "format": "anime_echoes_messages",
-    "title": "In This World Mirrors Show Who Is Thinking of You",
-    "description": "She waved at the mirror. Someone else waved back. #anime #shorts #animestory #retroanime",
-    "music_mood": "emotional",
+    "title": "In This World Elevators Hear Your Thoughts",
+    "description": "One awkward ride with your ex. #anime #shorts #animestory #animecomedy",
+    "music_mood": "funny",
     "tags": [
       "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
+      "anime comedy",
       "anime shorts",
-      "magic mirror",
-      "family bond",
-      "morning routine"
+      "ex boyfriend",
+      "elevator comedy",
+      "funny animation",
+      "anime skit",
+      "english dub",
+      "comedy shorts",
+      "plot twist",
+      "anime argument",
+      "banter",
+      "anime argument",
+      "original anime",
+      "anime roast"
     ],
     "characters": {
-      "Ritsume": "31-year-old Japanese woman with straight dark bob, pale blue pajamas and green slippers"
+      "Shionae": "25-year-old woman in beige coat with black bob",
+      "Gakutoji": "26-year-old man in blue denim jacket with auburn hair"
     },
     "scenes": [
       {
-        "say": "My mirror shows whoever's thinking of me. Every morning at six, Grandma and I make a pinky promise.",
-        "video": "[0-4s] In a quiet bathroom Ritsume lifts a toothbrush. The mirror shows an elderly woman with silver hair and lilac sleeves instead, lifting an empty hand. [4-7s] The elderly woman waves her little finger. Ritsume sets the brush down and smiles. [7-10s] Close on both pinkies touching from opposite sides of the glass. The two women share the exact same crooked smile.",
+        "say": "Quit thinking about your ex!|How the hell would you know what I'm thinking?|We're back on her floor. Again.",
+        "video": "[0-4s] Inside a descending elevator Shionae glares at Gakutoji. The down arrow flips upward. [4-7s] He protests as the doors slide open. [7-10s] Same hallway with a distinctive pink heart mat and his portrait torn in half. He ducks behind her.",
         "sfx": []
       }
     ],
-    "duration_seconds": 10
+    "duration_seconds": 10,
+    "mode": "banter"
   },
   {
     "format": "anime_time_rules",
-    "title": "In This World Time Stops When You Hold Your Breath",
-    "description": "How long can you hold a sneeze? #anime #shorts #animestory #retroanime",
+    "title": "In This World Coffee Rewinds Time",
+    "description": "He only needed to undo one sentence. #anime #shorts #animestory #animecomedy",
     "music_mood": "funny",
     "tags": [
       "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
+      "anime comedy",
       "anime shorts",
-      "time freeze",
-      "cake fail",
-      "anime comedy"
+      "haircut fail",
+      "coffee",
+      "funny animation",
+      "anime skit",
+      "english dub",
+      "comedy shorts",
+      "plot twist",
+      "anime argument",
+      "banter",
+      "anime argument",
+      "original anime",
+      "anime roast"
     ],
     "characters": {
-      "Kazunoriha": "24-year-old Japanese waiter, black side part, white shirt, russet waistcoat and black slacks"
+      "Junpeika": "30-year-old man with round glasses and a green sweater",
+      "Natsueko": "28-year-old woman with a dark braid and lilac sweatshirt"
     },
     "scenes": [
       {
-        "say": "I held my breath to freeze the falling cake. Then I felt that feather on my nose.",
-        "video": "[0-4s] A strawberry cake slips off a silver tray. Kazunoriha puffs his cheeks and the cake freezes in midair above a tiled cafe floor. [4-7s] He reaches both palms under it. A loose white feather already resting on his nose bends as his nostrils twitch. [7-10s] He sneezes into the cake as time resumes. White cream covers his face. A single strawberry balances on his nose.",
+        "say": "Your haircut looks like a damn mushroom.|Drink the coffee. You get one do-over.|Right. A really expensive mushroom.",
+        "video": "[0-4s] In a cafe Junpeika stares at Natsueko and her perfectly round bowl cut with a long braid behind. [4-7s] She pushes a cup toward him. He gulps and the cup slides backwards to its original position. [7-10s] He leans in with a confident grin. She snatches the cup away.",
         "sfx": []
       }
     ],
-    "duration_seconds": 10
+    "duration_seconds": 10,
+    "mode": "banter"
   },
   {
     "format": "anime_broken_mends",
-    "title": "In This World Apologies Fix Broken Things",
-    "description": "The one thing he could never repair alone. #anime #shorts #animestory #retroanime",
-    "music_mood": "emotional",
-    "tags": [
-      "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
-      "anime shorts",
-      "second chances",
-      "wedding photo",
-      "forgiveness"
-    ],
-    "characters": {
-      "Genkichiha": "48-year-old Japanese man with graying black hair, wire glasses, navy cardigan and cream shirt"
-    },
-    "scenes": [
-      {
-        "say": "Every apology repairs a crack. I said sorry a hundred times. The last crack needed her voice.",
-        "video": "[0-4s] Genkichiha murmurs over a wedding photo under cracked glass in a wooden frame. Cracks in the glass zip shut leaving one line between the couple. [4-7s] He keeps speaking. The line stays. A woman in a rose sweater leans into view beside him and quietly mouths sorry. [7-10s] The final line disappears, joining the wedding couple. The now smooth glass reflects the same two older faces leaning together.",
-        "sfx": []
-      }
-    ],
-    "duration_seconds": 10
-  },
-  {
-    "format": "anime_impossible_physics",
-    "title": "In This World Shadows Sweep Up Dust",
-    "description": "A quiet errand turns wonderfully strange. What would you do? #anime #shorts #animestory #retroanime",
-    "music_mood": "mystery",
-    "tags": [
-      "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
-      "anime shorts",
-      "fantasy short",
-      "hand drawn anime",
-      "Paper Crane Tales"
-    ],
-    "characters": {
-      "DenshÅ«": "20-year-old Japanese shopkeeper with tousled black hair, a rust apron over a cream shirt, brown trousers and canvas shoes"
-    },
-    "scenes": [
-      {
-        "say": "When Denshu sweeps at sunset, only his shadow touches the dust. Tonight, he angles the lamp and sweeps beneath the locked door.",
-        "video": "In a closed Japanese station kiosk, at dusk, Denshu in a rust apron holds a straw broom beside fine gray dust. [0-4s] A low amber table lamp throws the broom shadow across the tiles. As Denshu moves the broom above the tiles, only its dark shadow pushes a visible pile. [4-7s] The locked sliding door blocks the broom. Denshu lowers and tilts the lamp until the shadow slides beneath the narrow gap. [7-10s] Only the broom shadow slips through, sweeping the dust out beneath the door while the real broom stays inside, clearly above the tiles.",
-        "sfx": []
-      }
-    ]
-  },
-  {
-    "format": "anime_broken_mends",
-    "title": "In This World Humming Mends Broken Cups",
-    "description": "A quiet errand turns wonderfully strange. What would you do? #anime #shorts #animestory #retroanime",
+    "title": "In This World Tears Fix Broken Screens",
+    "description": "A brutally efficient phone repair. #anime #shorts #animestory #animecomedy",
     "music_mood": "funny",
     "tags": [
       "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
+      "anime comedy",
       "anime shorts",
-      "fantasy short",
-      "hand drawn anime",
-      "Paper Crane Tales"
+      "phone repair",
+      "broken laptop",
+      "funny animation",
+      "anime skit",
+      "english dub",
+      "comedy shorts",
+      "plot twist",
+      "anime argument",
+      "banter",
+      "anime argument",
+      "original anime",
+      "anime roast"
     ],
     "characters": {
-      "Kosuzu": "42-year-old Japanese woman with a chestnut bob, dusty-blue cardigan, white shirt, charcoal skirt and small copper hair clip"
+      "Harusane": "23-year-old man with bleached fringe and a red hoodie",
+      "Emikaho": "24-year-old woman with chin-length dark hair and black jacket"
     },
     "scenes": [
       {
-        "say": "Kosuzu hums and her cracked cup seals. When the kettle whistles, she stops, and tea escapes through the crack again.",
-        "video": "A quiet Japanese kitchen with morning light, one pale green teacup and one kettle. [0-4s] Close on Kosuzu in a dusty-blue cardigan holding the cracked cup. She hums with closed lips and a clear black crack closes as she pours tea. [4-7s] The kettle lid rattles and Kosuzu stops humming to turn toward it. [7-10s] The same crack opens and sends a thin stream of tea into the saucer. Kosuzu turns back and closes her lips to hum again.",
+        "say": "Why the hell are you crying on my phone?|Tears fix cracked screens, genius!|Great. Here's my laptop.",
+        "video": "[0-4s] At a repair counter Harusane holds a cracked phone under Emikaho\u2019s face as one tear falls. [4-7s] The cracks vanish on contact. She rolls her eyes. [7-10s] He slides a huge smashed laptop under her chin. She stares at him in disbelief.",
         "sfx": []
       }
-    ]
+    ],
+    "duration_seconds": 10,
+    "mode": "banter"
   },
   {
     "format": "anime_feelings_visible",
-    "title": "In This World Blushing Lights Umbrellas",
-    "description": "A quiet errand turns wonderfully strange. What would you do? #anime #shorts #animestory #retroanime",
-    "music_mood": "emotional",
+    "title": "In This World Jealousy Turns You Green",
+    "description": "Apparently the lighting has a favorite. #anime #shorts #animestory #animecomedy",
+    "music_mood": "funny",
     "tags": [
       "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
+      "anime comedy",
       "anime shorts",
-      "fantasy short",
-      "hand drawn anime",
-      "Paper Crane Tales"
+      "jealousy",
+      "dating comedy",
+      "funny animation",
+      "anime skit",
+      "english dub",
+      "comedy shorts",
+      "plot twist",
+      "anime argument",
+      "banter",
+      "anime argument",
+      "original anime",
+      "anime roast"
     ],
     "characters": {
-      "Kohakune": "26-year-old Japanese courier, short brown hair, moss raincoat, navy trousers and a tan shoulder bag"
+      "Minariko": "24-year-old woman with lilac pixie cut and cream shirt",
+      "Torajiki": "26-year-old man with curly dark hair, denim vest"
     },
     "scenes": [
       {
-        "say": "Kohakune blushes and her umbrella glows. In the dark stairwell she hugs an awkward thank-you note, and the steps light up.",
-        "video": "A Japanese apartment stairwell at blue hour. A dark umbrella and a plain folded envelope. [0-4s] Kohakune in a moss raincoat blushes, and the canopy of her umbrella glows orange for an instant. [4-7s] In the dark stairwell below, she presses a folded cream envelope to her chest and blushes visibly again. [7-10s] The umbrella glows steadily like an orange lantern, revealing the previously invisible steps. She takes one clear step up toward home.",
+        "say": "You're jealous of my new boyfriend!|I'm not jealous, idiot! It's the lighting!|Then why are your teeth green?",
+        "video": "[0-4s] In a bright cafe Minariko points at Torajiki whose cheeks turn vivid green. [4-7s] He points up at the white ceiling lamp while his entire face turns green. [7-10s] He grits bright green teeth. She laughs and he clamps his mouth shut.",
         "sfx": []
       }
-    ]
-  },
-  {
-    "format": "anime_town_spirits",
-    "title": "In This World Sidewalk Cracks Keep Seeds",
-    "description": "An ordinary day follows a strange new rule. What would you do? #anime #shorts #animestory #retroanime",
-    "music_mood": "emotional",
-    "tags": [
-      "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
-      "anime shorts",
-      "fantasy short",
-      "hand drawn anime",
-      "Paper Crane Tales"
     ],
-    "characters": {
-      "Renshio": "A 29-year-old Japanese gardener with clipped black hair, a yellow raincoat, gray trousers and black boots"
-    },
-    "scenes": [
-      {
-        "say": "Rain makes every pavement crack grow a flower. Renshio steps around them until the cracked path becomes a garden.",
-        "video": "[0-4s] On an empty rain-dark sidewalk, Renshio in a yellow raincoat watches one raindrop fall into a thin crack. A single violet flower visibly opens. [4-7s] More drops reach the same crack farther along and more purple flowers open while he steps carefully around them. [7-10s] Wide low angle of Renshio walking beside a continuous line of violets, the same cracked sidewalk now a thin winding garden.",
-        "sfx": []
-      }
-    ]
+    "duration_seconds": 10,
+    "mode": "banter"
   },
   {
     "format": "anime_object_memories",
-    "title": "In This World Kettles Keep Their First Whistle",
-    "description": "An ordinary day follows a strange new rule. What would you do? #anime #shorts #animestory #retroanime",
-    "music_mood": "emotional",
+    "title": "In This World Suitcases Pack Themselves",
+    "description": "One bag. Two very different vacation plans. #anime #shorts #animestory #animecomedy",
+    "music_mood": "funny",
     "tags": [
       "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
+      "anime comedy",
       "anime shorts",
-      "fantasy short",
-      "hand drawn anime",
-      "Paper Crane Tales"
+      "vacation",
+      "boss joke",
+      "funny animation",
+      "anime skit",
+      "english dub",
+      "comedy shorts",
+      "plot twist",
+      "anime argument",
+      "banter",
+      "anime argument",
+      "original anime",
+      "anime roast"
     ],
     "characters": {
-      "Sumireka": "A 59-year-old Japanese woman with silver braids, burgundy blouse, gray apron and flat black shoes"
+      "Kiyosei": "32-year-old man with tied dark hair in olive shirt",
+      "Norihane": "31-year-old woman with curly black bob in yellow jacket"
     },
     "scenes": [
       {
-        "say": "Her new kettle whistles. The old one answers from the shelf, and Sumireka puts two teacups out again.",
-        "video": "[0-4s] In a quiet tiled kitchen Sumireka in gray apron listens as the new red kettle whistles and releases a white jet. [4-7s] An old brass kettle sitting empty on the shelf whistles back with a tiny puff, and she turns in surprise. [7-10s] Sumireka puts a second blue cup beside her own, glancing warmly at the brass kettle in the same kitchen.",
+        "say": "Why the hell did you pack my boss?|I told the suitcase to grab everything stressing you out!|Zip it back up.",
+        "video": "[0-4s] In a bedroom Kiyosei points at an open suitcase containing a bewildered bald manager in a tie. [4-7s] Norihane shrugs as the manager offers a stack of paperwork. [7-10s] Kiyosei pushes the papers back in and the manager pulls the lid shut himself.",
         "sfx": []
       }
-    ]
+    ],
+    "duration_seconds": 10,
+    "mode": "banter"
   },
   {
     "format": "anime_impossible_physics",
-    "title": "In This World Closed Umbrellas Collect Rain",
-    "description": "An ordinary day follows a strange new rule. What would you do? #anime #shorts #animestory #retroanime",
-    "music_mood": "emotional",
+    "title": "In This World Bad Dates Come With Receipts",
+    "description": "He asked to split everything. #anime #shorts #animestory #animecomedy",
+    "music_mood": "funny",
     "tags": [
       "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
+      "anime comedy",
       "anime shorts",
-      "fantasy short",
-      "hand drawn anime",
-      "Paper Crane Tales"
+      "bad date",
+      "restaurant comedy",
+      "funny animation",
+      "anime skit",
+      "english dub",
+      "comedy shorts",
+      "plot twist",
+      "anime argument",
+      "banter",
+      "anime argument",
+      "original anime",
+      "anime roast"
     ],
     "characters": {
-      "Isohane": "A 24-year-old Japanese bike courier with dark cropped hair, deep green jacket, slate jeans and a tan messenger bag"
+      "Ayuhira": "27-year-old woman with red braid and blue dress",
+      "Tetsusei": "28-year-old man with undercut and cream jacket"
     },
     "scenes": [
       {
-        "say": "A closed umbrella catches rain. Isohane opens his over a thirsty fern, and all yesterdayâ€™s rain pours out.",
-        "video": "[0-4s] On one narrow apartment balcony, Isohane in a deep green jacket holds the folded navy umbrella up. Raindrops visibly funnel into its folded tip. [4-7s] In the same balcony under clear sky, Isohane aims the still-folded navy umbrella down over a wilted fern and opens it. [7-10s] A small waterfall pours from inside the open umbrella into the pot. The same fern uncurls into a crisp green shape.",
+        "say": "You're charging me for breathing?|You said split everything fifty fifty!|Fine. Here's your half of the table.",
+        "video": "[0-4s] In a diner Ayuhira slaps a long receipt onto a wooden table. [4-7s] Tetsusei folds his arms smugly. A seam runs down the middle of the table. [7-10s] The two halves slide apart and his plate tips onto his lap. She continues eating.",
         "sfx": []
       }
-    ]
-  },
-  {
-    "format": "anime_broken_mends",
-    "title": "In This World Moonlight Returns Lost Buttons",
-    "description": "An ordinary day follows a strange new rule. What would you do? #anime #shorts #animestory #retroanime",
-    "music_mood": "emotional",
-    "tags": [
-      "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
-      "anime shorts",
-      "fantasy short",
-      "hand drawn anime",
-      "Paper Crane Tales"
     ],
-    "characters": {
-      "Nobukiri": "A 38-year-old Japanese tailor with wavy shoulder-length hair, beige shirt, ink-blue pants and round spectacles"
-    },
-    "scenes": [
-      {
-        "say": "Moonlight gives lost buttons back. Nobukiri sets his coat by the window, and three buttons roll home across the sill.",
-        "video": "[0-4s] In a dim tailoring room Nobukiri shows a dark coat with three empty button positions near a moonlit wooden window. One bronze button rolls along the moonbeam. [4-7s] Two more matching buttons roll along the sill toward the empty button positions as he holds up the coat. [7-10s] The three bronze buttons settle in a clean vertical line on the coat. Nobukiri fastens the middle one with a small relieved smile.",
-        "sfx": []
-      }
-    ]
+    "duration_seconds": 10,
+    "mode": "banter"
   },
   {
     "format": "anime_echoes_messages",
-    "title": "In This World Laughter Bounces Like Marbles",
-    "description": "An ordinary day follows a strange new rule. What would you do? #anime #shorts #animestory #retroanime",
-    "music_mood": "emotional",
+    "title": "In This World Pets Repeat Your Secrets",
+    "description": "The witness has feathers. #anime #shorts #animestory #animecomedy",
+    "music_mood": "funny",
     "tags": [
       "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
+      "anime comedy",
       "anime shorts",
-      "fantasy short",
-      "hand drawn anime",
-      "Paper Crane Tales"
+      "parrot",
+      "pet comedy",
+      "funny animation",
+      "anime skit",
+      "english dub",
+      "comedy shorts",
+      "plot twist",
+      "anime argument",
+      "banter",
+      "anime argument",
+      "original anime",
+      "anime roast"
     ],
     "characters": {
-      "Otsuruha": "A 32-year-old Japanese repairer with a short side part, blue work shirt, brown overalls and orange canvas sneakers"
+      "Hidefumiya": "29-year-old man in orange hoodie and short black hair",
+      "Takikaze": "28-year-old woman with silver hair and glasses"
     },
     "scenes": [
       {
-        "say": "Otsuruha laughs and a marble drops from his mouth. It rolls downhill laughing, and he laughs before it stops.",
-        "video": "[0-4s] In a small sloped workshop Otsuruha in a blue shirt laughs and a single round amber glass marble drops from his open mouth to the floor. [4-7s] Otsuruha quiets as the marble bounces downhill, its little vibrations visibly accompanying his laughter. [7-10s] In the same workshop Otsuruha hears the marble, laughs again, and another identical marble starts to drop, echoing the first image.",
+        "say": "Who taught my parrot to call me cheap?|Probably your ex, you cheapskate!|That's exactly how he says it!",
+        "video": "[0-4s] In a sunny apartment Hidefumiya points at a green parrot on a perch. [4-7s] Takikaze tilts her head and points her finger at him. [7-10s] The parrot silently mimics her exact head tilt and points its wing. She covers her mouth.",
         "sfx": []
       }
-    ]
-  },
-  {
-    "format": "anime_feelings_visible",
-    "title": "In This World Sighs Push Paper Boats",
-    "description": "An ordinary day follows a strange new rule. What would you do? #anime #shorts #animestory #retroanime",
-    "music_mood": "emotional",
-    "tags": [
-      "anime",
-      "retro anime",
-      "anime story",
-      "micro fiction",
-      "original animation",
-      "cel animation",
-      "90s anime",
-      "surreal fiction",
-      "magical realism",
-      "short story",
-      "visual storytelling",
-      "anime shorts",
-      "fantasy short",
-      "hand drawn anime",
-      "Paper Crane Tales"
     ],
-    "characters": {
-      "Mitsuori": "A 35-year-old Japanese bookbinder with long dark hair tied in a loose braid, brown jacket, light blue shirt and gray skirt"
-    },
-    "scenes": [
-      {
-        "say": "Mitsuori sighs and her paper boat moves. She sends one last sigh, and the boat nudges her lost key ashore.",
-        "video": "[0-4s] At a quiet courtyard pond Mitsuori in a brown jacket sighs slowly; a visible ripple pushes her little yellow paper boat. A brass key floats on a cork keyring nearby. [4-7s] She lines up the boat behind the key and sighs again. Ripples clearly steer the same boat into the floating cork. [7-10s] The bow nudges the floating cork and key to the stone rim where her outstretched hand scoops it up.",
-        "sfx": []
-      }
-    ]
+    "duration_seconds": 10,
+    "mode": "banter"
   }
 ]

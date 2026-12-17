@@ -1,5 +1,7 @@
 """Bounded script writing + editorial review, executed only on GitHub-hosted runners."""
 import datetime as dt
+import re
+from difflib import SequenceMatcher
 import json
 import os
 import random
@@ -16,6 +18,20 @@ import make
 ROOT = Path(__file__).resolve().parents[1]
 CRITERIA = ('hook', 'clarity', 'logic', 'escalation', 'payoff', 'originality', 'visual')
 CF_AVAILABLE = True
+
+
+def repeated(line, items):
+    def clean(text):
+        return re.findall(r"[a-z0-9]+", text.lower())
+    for item in items:
+        prev = item.get("dialogue") or (item.get("scenes") or [{}])[0].get("say", "")
+        if not prev:
+            continue
+        if SequenceMatcher(None, clean(line), clean(prev)).ratio() >= 0.72:
+            return True
+        if "|" in prev and clean(prev.split("|")[-1]) == clean(line.split("|")[-1]):
+            return True
+    return False
 
 
 def validate(s, history, queued):
@@ -36,7 +52,9 @@ def validate(s, history, queued):
         errors.append('Invalid music_mood')
     if len(s.get('tags', [])) != 15:
         errors.append('Need exactly 15 tags')
-    if not all(t in s.get('description', '') for t in ('#anime', '#shorts', '#animestory', '#retroanime')):
+    banter = s.get('mode') == 'banter'
+    style_tag = '#animecomedy' if banter else '#retroanime'
+    if not all(t in s.get('description', '') for t in ('#anime', '#shorts', '#animestory', style_tag)):
         errors.append('Missing required description hashtags')
     scenes = s.get('scenes', [])
     micro = s.get('duration_seconds') == 10
@@ -46,7 +64,14 @@ def validate(s, history, queued):
     for i, scene in enumerate(scenes, 1):
         if not isinstance(scene, dict):
             errors.append(f'Scene {i} must be an object'); continue
-        words = len(scene.get('say', '').split())
+        line = scene.get('say', '')
+        if banter:
+            turns = line.split('|')
+            if len(chars) != 2 or len(turns) != 3 or any(not t.strip() for t in turns):
+                errors.append('Need two speakers and three nonempty turns separated by |')
+            if repeated(line, history + queued):
+                errors.append('Repeated dialogue: change the premise and punchline')
+        words = len(line.replace('|', ' ').split())
         if not low <= words <= high:
             errors.append(f'Scene {i} narration has {words} words; must have {low}-{high}')
         scene['video'] = make.shot_text(scene.get('video'))  # store one string, whatever shape the model returned
@@ -116,7 +141,7 @@ def main():
     report = {'checked_at': dt.datetime.now(dt.UTC).isoformat(), 'before': len(queued), 'added': [], 'rejected': []}
     formats = [f for f in make.jload(ROOT / 'state/formats.json', []) if f.get('look') == 'anime' and not f.get('style')]
     starters = make.jload(ROOT / 'state/micro_drafts.json', [])
-    used_starters = set()
+    used_starters = {make.jload(p, {}).get('title') for p in (ROOT / 'state/script_failed').glob('*.json')}
     # Rotate rejected drafts out of the front of the line across runs.
     attempts_path = ROOT / 'state/draft_attempts.json'
     attempts = make.jload(attempts_path, {})
@@ -140,21 +165,17 @@ def main():
             prompt = f'''Write one original 10-second Paper Crane Tales episode as JSON.
 Return format, title, description, music_mood, tags, characters, and scenes.
 Theme: {fmt["id"].replace("_", " ")}. Adapt to a single visible event.
-A strong channel pattern is ordinary objects revealing who misses someone, or an involuntary
-reaction that gives away a secret. Invent a fresh rule. Never repeat the listed stories.
-Start in motion on frame one. Give the viewer a question before the middle shot.
-Use natural conversational English, no proper name in the narration. End on a concrete reveal
-that changes what the first image meant. Make the last spoken word land on that reveal.
-Required format: {fmt['id']}. Title starts with In This World and fits in 60 characters.
-Use exactly one scene with keys say, video, sfx. Say is 15-22 spoken English words.
-Open with a concrete impossible event immediately. Show the small consequence and a visual payoff.
-One original premise, one location, one character or two at most. Use early-1990s hand-drawn
-Japanese TV anime, thin ink outlines, muted cel colors and watercolor scenery. No existing characters.
-Video is one string with [0-4s], [4-7s], [7-10s], each describing an observable action.
-Use sight and motion, no readable text. Make the ending image visually echo the opening where natural.
-Characters maps each name to age, hair, clothes and colors. Invent unusual unused names. Sfx is [].
-Music mood is emotional, mystery, dramatic, epic or funny. Exactly 15 relevant English tags.
-Description includes #anime #shorts #animestory #retroanime.
+Two original adults bickering in modern cinematic Japanese 2D anime, grounded lighting and facial acting.
+One location, one weird visible rule, one complete joke in 10 seconds. Start mid-conflict on frame one.
+Use a new problem, prop and reversal. No lore, setup narration, cliffhanger or CTA.
+Required format: {fmt['id']}. Title begins In This World, under 60 characters. Never spoil the punchline.
+characters must be a map of two unused names to age, outfit, hair and voice. First left, second right.
+Exactly one scene with keys say, video, sfx. say is ONE string: "accusation|defensive retort|killer comeback".
+Exactly two | separators. 18-22 total words of fast colloquial American English. Left, right, left.
+No speaker labels. Mild sarcasm and playful insults. No slurs. A physical reveal must prove the comeback.
+video is a string with [0-4s] immediate visual conflict, [4-7s] visible complication, [7-10s] punchline
+and reaction, same location. Both faces visible. No written words. sfx is []. music_mood is funny.
+Exactly 15 English tags. Description includes #anime #shorts #animestory #animecomedy.
 Titles to avoid: {json.dumps(titles)}
 Names to avoid: {json.dumps(names)}'''
             feedback = ''
@@ -165,14 +186,14 @@ Names to avoid: {json.dumps(names)}'''
                     continue
                 if script is starter:
                     print('Reviewing original draft:', script['title'])
-                script.update(format=fmt['id'], duration_seconds=10)
+                script.update(format=fmt['id'], duration_seconds=10, mode='banter')
                 errors = validate(script, history, queued)
                 review = {}
                 if not errors:
-                    review = cloud_json(f'''Independently review this 10-second original Japanese retro-anime short.
+                    review = cloud_json(f'''Independently review this 10-second modern anime comedy. Two adults argue in fast English. The three lines separated by | alternate left/right/left.
 Score 1-10 for {', '.join(CRITERIA)}. For escalation, one visible consequence is sufficient at this length.
 Judge whether the hook is immediately visible,
-the rule and payoff read in three quick shots, and the English line fits 10 seconds.
+the rule and payoff read in three quick shots, and the dialogue sounds spontaneous and the entire joke lands before ten seconds. Reject unresolved endings.
 Do not reward complexity, repetition, or a twist that relies on unstated information.
 Return {{"scores":{{criterion:number for all seven criteria}},"weakest":"specific defect or none","fixes":["concrete changes"]}}.
 Script: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-review', prefer_meta=True)

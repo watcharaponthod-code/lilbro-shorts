@@ -17,7 +17,7 @@ on:
         type: string
         default: ""
       look:
-        description: "visual style: anime (retro 90s TV anime, human characters)"
+        description: "visual style: anime (modern 2D anime, two speakers)"
         type: string
         default: ""
 permissions:
@@ -77,7 +77,16 @@ jobs:
           fi
       - name: make and upload one short
         if: steps.gate.outputs.go == 'true'
-        run: uv run -q --no-project --python 3.12 --with numpy --with requests --with "edge-tts>=7.3.1" --with faster-whisper python make.py ${{ inputs.test && '--no-upload' || '' }} ${{ inputs.script && format('--script {0}', inputs.script) || '' }}
+        env:
+          TEST_SCRIPT: ${{ inputs.script }}
+          RENDER_ONLY: ${{ inputs.test }}
+        run: |
+          args=()
+          if [[ "$RENDER_ONLY" == "true" ]]; then
+            args+=(--no-upload)
+            if [[ -n "$TEST_SCRIPT" ]]; then args+=(--script "$TEST_SCRIPT"); fi
+          fi
+          uv run -q --no-project --python 3.12 --with numpy --with requests --with faster-whisper python make.py "${args[@]}"
       - name: save learning state
         if: always()
         run: |
@@ -100,7 +109,7 @@ jobs:
             work/*/final.mp4
             work/*/script.json
             work/*/clips/gen_result.json
-            work/*/clips/fail_*.html
+            work/*/clips/clip1.mp4
             work/*/clips/fail_*.png
             work/*/clips/fail_*.json
           retention-days: 3
