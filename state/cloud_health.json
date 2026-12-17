@@ -1,26 +1,26 @@
 {
-  "checked_at": "2026-12-17T16:43:42.404038+00:00",
+  "checked_at": "2026-12-17T16:44:03.326934+00:00",
   "before": 0,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Pets Repeat Your Secrets",
+      "title": "In This World Fridges Lock Out Liars",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 8,
-          "clarity": 9,
-          "logic": 7,
-          "escalation": 7,
+          "hook": 7,
+          "clarity": 8,
+          "logic": 8,
+          "escalation": 6,
           "payoff": 7,
-          "originality": 6,
-          "visual": 8
+          "originality": 5,
+          "visual": 7
         },
-        "weakest": "Payoff is only a silent mimic after the dialogue, so the parrot never audibly proves she taught it 'cheapskate'",
+        "weakest": "Payoff is fully predictable from line 2; confession costs him nothing and empty stand adds no new information",
         "fixes": [
-          "On shot 3 have the parrot squawk 'Cheapskate!' in her exact cadence while doing the head tilt and wing point",
-          "Cut his third line to 'Exactly like that!' timed to the parrot, so accusation and proof land together",
-          "Hold her mouth-cover reaction for the final half-second as the visible consequence"
+          "Make confession specific and worse: 'Fine! I ate your birthday cake and blamed your cat!'",
+          "Have fridge open only halfway until he adds the second lie, creating visible escalation",
+          "End on her instantly taking his labeled leftovers from open fridge as revenge"
         ]
       }
     }
