@@ -640,7 +640,11 @@ def native_short(source, work, line):
         raise QualityReject("Missing native voice track")
     from faster_whisper import WhisperModel
     model = WhisperModel("tiny.en", device="cpu", compute_type="int8", cpu_threads=2)
-    segments, _ = model.transcribe(str(source), language="en", vad_filter=True, beam_size=3)
+    # Decode only for inspection. Upload bytes are never re-encoded.
+    pcm = subprocess.check_output([FF, "-v", "error", "-i", str(source), "-vn",
+                                   "-ac", "1", "-ar", "16000", "-f", "f32le", "pipe:1"])
+    samples = np.frombuffer(pcm, dtype="<f4").copy()
+    segments, _ = model.transcribe(samples, language="en", vad_filter=True, beam_size=3)
     verify_line(line, " ".join(seg.text.strip() for seg in segments))
     final = work / "final.mp4"
     shutil.copyfile(source, final)
@@ -909,7 +913,7 @@ def main():
     stamp = dt.datetime.utcnow().strftime("%Y%m%d-%H%M")
     work = D / "work" / stamp
     work.mkdir(parents=True, exist_ok=True)
-    result = {"t": time.time(), "stamp": stamp}
+    result = {"t": time.time(), "stamp": stamp, "production": not a.no_upload}
     try:
         if not a.no_upload:
             why_stop = stop_reason()
@@ -1024,7 +1028,7 @@ def main():
         if not a.no_upload and result.get("error"):   # meta.ai / LLM out of quota usually fails twice in a row: pause instead of burning runs
             prev = [json.loads(l) for l in (STATE / "runs.jsonl").read_text(encoding="utf-8").splitlines()[-1:] if l.strip()] \
                 if (STATE / "runs.jsonl").exists() else []
-            if prev and prev[-1].get("error") and result.get("error") and "edge tts" not in result["error"]:   # TTS outages are short: retry next tick, never pause
+            if prev and prev[-1].get("error") and prev[-1].get("production", True) and result.get("error") and "edge tts" not in result["error"]:   # TTS outages are short: retry next tick, never pause
                 mark_limited("2 failed runs in a row: " + result["error"])
     finally:
         (STATE / "history.json").write_text(json.dumps(hist[-500:], ensure_ascii=False, indent=1), encoding="utf-8")
