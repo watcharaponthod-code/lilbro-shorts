@@ -226,6 +226,9 @@ def refresh_stats(hist):
             h["views"] = v; h["likes"] = int(st[h["id"]].get("likeCount", 0)); h["age_min"] = round(age)
             h.setdefault("checks", []).append([round(age), v])
             h["checks"] = h["checks"][-12:]
+            for hour in (24, 72):
+                if hour * 60 <= age < (hour + 6) * 60:
+                    h.setdefault(f"snapshot_{hour}h", {"age_min": round(age), "views": v, "likes": h["likes"]})
 
 
 def upload(final, s):

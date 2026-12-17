@@ -1,7 +1,7 @@
 name: cloud-maintenance
 on:
   schedule:
-    - cron: "23 */4 * * *"
+    - cron: "23 */2 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,6 +20,7 @@ jobs:
       META_COOKIES: ${{ secrets.META_COOKIES }}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: master}  # read state after acquiring shared concurrency lock
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm}
       - uses: astral-sh/setup-uv@v5

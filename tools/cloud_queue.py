@@ -117,7 +117,12 @@ def main():
     formats = [f for f in make.jload(ROOT / 'state/formats.json', []) if f.get('look') == 'anime' and not f.get('style')]
     starters = make.jload(ROOT / 'state/micro_drafts.json', [])
     used_starters = set()
-    max_new = min(3, max(0, 12 - len(queued)))
+    # Rotate rejected drafts out of the front of the line across runs.
+    attempts_path = ROOT / 'state/draft_attempts.json'
+    attempts = make.jload(attempts_path, {})
+    starters.sort(key=lambda s: attempts.get(s['title'], 0))
+    emergency = os.getenv("EMERGENCY_REFILL") == "1"
+    max_new = min(1 if emergency else 3, max(0, 12 - len(queued)))
     try:
         for index in range(max_new):
             previous = (queued or history or [{}])[-1].get('format')
@@ -126,12 +131,20 @@ def main():
             starter = next((s for s in starters if s['title'] not in titles and s['title'] not in used_starters
                             and s['format'] != previous), None)
             if starter:
+                attempts[starter['title']] = attempts.get(starter['title'], 0) + 1
+                attempts_path.write_text(json.dumps(attempts, indent=2) + '\n', encoding='utf-8')
                 used_starters.add(starter['title'])
                 fmt = next(f for f in formats if f['id'] == starter['format'])
             names = sorted({name for item in history + queued
                             for name in (item.get('cast') or item.get('characters', {}))})
             prompt = f'''Write one original 10-second Paper Crane Tales episode as JSON.
 Return format, title, description, music_mood, tags, characters, and scenes.
+Theme: {fmt["id"].replace("_", " ")}. Adapt to a single visible event.
+A strong channel pattern is ordinary objects revealing who misses someone, or an involuntary
+reaction that gives away a secret. Invent a fresh rule. Never repeat the listed stories.
+Start in motion on frame one. Give the viewer a question before the middle shot.
+Use natural conversational English, no proper name in the narration. End on a concrete reveal
+that changes what the first image meant. Make the last spoken word land on that reveal.
 Required format: {fmt['id']}. Title starts with In This World and fits in 60 characters.
 Use exactly one scene with keys say, video, sfx. Say is 15-22 spoken English words.
 Open with a concrete impossible event immediately. Show the small consequence and a visual payoff.
@@ -150,6 +163,8 @@ Names to avoid: {json.dumps(names)}'''
                 if not isinstance(script, dict):
                     feedback = '\nReturn the complete JSON object with exactly one scene.'
                     continue
+                if script is starter:
+                    print('Reviewing original draft:', script['title'])
                 script.update(format=fmt['id'], duration_seconds=10)
                 errors = validate(script, history, queued)
                 review = {}
@@ -170,11 +185,11 @@ Script: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-review'
                 if attempt == 2:
                     report['rejected'].append({'title': script.get('title'), 'errors': errors, 'review': review})
                     print('REJECTED; no script queued')
-                feedback = '\nFix these issues in a fresh complete draft: ' + json.dumps(errors + review.get('fixes', []))
+                feedback = '\nRevise this draft: ' + json.dumps(script) + '\nFix: ' + json.dumps([errors, review.get('weakest'), review.get('fixes')])
         report['queue_count'] = len(queued)
         latest = max((h.get('t', 0) for h in history if h.get('id')), default=0)
         report['hours_since_upload'] = round((time.time() - latest) / 3600, 2) if latest else None
-        if (max_new and not report['added']) or not queued or (latest and time.time() - latest > 36 * 3600):
+        if (max_new and not report['added']) or not queued or (not emergency and latest and time.time() - latest > 36 * 3600):
             raise RuntimeError('Cloud maintenance needs attention; see state/cloud_health.json')
     except Exception as exc:
         report['error'] = f'{type(exc).__name__}: {str(exc)[:250]}'

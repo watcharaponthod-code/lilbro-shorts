@@ -1,7 +1,7 @@
 name: short
 on:
   schedule:
-    - cron: "7 * * * *"    # hourly tick; repository variables enforce the current daily cap and spacing
+    - cron: "7,37 * * * *"    # half-hour tick; repository variables enforce the current daily cap and spacing
   workflow_dispatch:
     inputs:
       test:
@@ -45,13 +45,14 @@ jobs:
       ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: master}  # read state after acquiring shared concurrency lock
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - uses: astral-sh/setup-uv@v5
       - name: gate (daily cap / spacing)
         id: gate
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "go=true" >> $GITHUB_OUTPUT; echo "manual: go"; else
+          if [ "${{ inputs.test }}" = "true" ]; then echo "go=true" >> $GITHUB_OUTPUT; echo "render test: go"; else
           uv run -q --no-project --python 3.12 --with numpy --with requests python make.py --gate; fi
       - name: tools
         if: steps.gate.outputs.go == 'true'
@@ -65,6 +66,15 @@ jobs:
           command -v ffmpeg
           mkdir -p ~/.fonts && cp assets/fonts/*.ttf ~/.fonts/ && fc-cache -f >/dev/null
           npm ci --silent
+      - name: Recover empty anime queue before publishing
+        if: steps.gate.outputs.go == 'true' && env.LOOK == 'anime' && !inputs.test
+        env:
+          EMERGENCY_REFILL: "1"
+        run: |
+          if ! compgen -G 'state/script_queue/*.json' >/dev/null; then
+            uv run -q --no-project --python 3.12 --with numpy --with requests python tools/cloud_queue.py
+            python3 tools/validate_queue.py
+          fi
       - name: make and upload one short
         if: steps.gate.outputs.go == 'true'
         run: uv run -q --no-project --python 3.12 --with numpy --with requests --with "edge-tts>=7.3.1" python make.py ${{ inputs.test && '--no-upload' || '' }} ${{ inputs.script && format('--script {0}', inputs.script) || '' }}
