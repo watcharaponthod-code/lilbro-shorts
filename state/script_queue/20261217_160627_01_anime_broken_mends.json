@@ -1,0 +1,48 @@
+{
+ "format": "anime_broken_mends",
+ "title": "In This World Humming Mends Broken Cups",
+ "description": "A quiet errand turns wonderfully strange. What would you do? #anime #shorts #animestory #retroanime",
+ "music_mood": "funny",
+ "tags": [
+  "anime",
+  "retro anime",
+  "anime story",
+  "micro fiction",
+  "original animation",
+  "cel animation",
+  "90s anime",
+  "surreal fiction",
+  "magical realism",
+  "short story",
+  "visual storytelling",
+  "anime shorts",
+  "fantasy short",
+  "hand drawn anime",
+  "Paper Crane Tales"
+ ],
+ "characters": {
+  "Kosuzu": "42-year-old Japanese woman with a chestnut bob, dusty-blue cardigan, white shirt, charcoal skirt and small copper hair clip"
+ },
+ "scenes": [
+  {
+   "say": "Kosuzu hums and her cracked cup seals. When the kettle whistles, she stops, and tea escapes through the crack again.",
+   "video": "A quiet Japanese kitchen with morning light, one pale green teacup and one kettle. [0-4s] Close on Kosuzu in a dusty-blue cardigan holding the cracked cup. She hums with closed lips and a clear black crack closes as she pours tea. [4-7s] The kettle lid rattles and Kosuzu stops humming to turn toward it. [7-10s] The same crack opens and sends a thin stream of tea into the saucer. Kosuzu turns back and closes her lips to hum again.",
+   "sfx": []
+  }
+ ],
+ "duration_seconds": 10,
+ "quality": {
+  "avg": 7.86,
+  "scores": {
+   "hook": 8.0,
+   "clarity": 9.0,
+   "logic": 9.0,
+   "escalation": 7.0,
+   "payoff": 7.0,
+   "originality": 7.0,
+   "visual": 8.0
+  },
+  "reviewer": "cloud-editor",
+  "reviewed_at": "2026-12-17T16:06:27.471444+00:00"
+ }
+}

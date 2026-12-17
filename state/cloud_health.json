@@ -1,51 +1,34 @@
 {
-  "checked_at": "2026-12-17T15:56:33.384627+00:00",
+  "checked_at": "2026-12-17T16:05:52.198991+00:00",
   "before": 0,
-  "added": [],
+  "added": [
+    "In This World Shadows Sweep Up Dust",
+    "In This World Humming Mends Broken Cups"
+  ],
   "rejected": [
     {
-      "title": null,
-      "errors": [
-        "Title must begin In This World and be at most 60 characters",
-        "Need a new cast, with fixed full appearances (characters must be a name-to-appearance map)",
-        "Invalid music_mood",
-        "Need exactly 15 tags",
-        "Missing required description hashtags",
-        "Need exactly 1 scenes"
-      ],
-      "review": {}
-    },
-    {
-      "title": "In This World a Flaming Crane Paints Silver on a Pond",
-      "errors": [
-        "Scene 1 narration has 13 words; must have 15-22"
-      ],
-      "review": {}
-    },
-    {
-      "title": "In This World A Paper Crane Draws Down The Moon",
+      "title": "In This World a Paper Wave Lifts a Sandcastle",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 7,
+          "hook": 5,
           "clarity": 4,
           "logic": 3,
-          "escalation": 3,
-          "payoff": 4,
-          "originality": 6,
-          "visual": 8
+          "escalation": 5,
+          "payoff": 3,
+          "originality": 7,
+          "visual": 7
         },
-        "weakest": "No readable rule or cost: crane pulls moon down, then reflected moon rises as sunrise for unstated reasons, so payoff is just prettier glow",
+        "weakest": "Payoff contradicts line: sandcastle never becomes a soaring crane, only a crane silhouette appears in the wave",
         "fixes": [
-          "Shot 1: show thread tied to moon's reflection, not real moon, to establish rule instantly",
-          "Shot 2: escalate cost: crane's paper wings soak and tear as it drags reflection closer",
-          "Shot 3: payoff: crane dissolves, reflection becomes real sunrise while sky stays night",
-          "Cut line to: 'The paper crane pulled the moon's reflection up, and the pond mistook it for dawn.'"
+          "0-2s open on paper wave already towering over castle for instant hook",
+          "Make castle visibly fold into paper crane in shot 2",
+          "Final shot crane detaches and soars up, matching 'soar'",
+          "Cut hand-brushing setup to give transformation time"
         ]
       }
     }
   ],
-  "queue_count": 0,
-  "hours_since_upload": 33.58,
-  "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
+  "queue_count": 2,
+  "hours_since_upload": 33.67
 }
