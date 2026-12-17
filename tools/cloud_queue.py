@@ -36,25 +36,25 @@ def repeated(line, items):
 
 def validate(s, history, queued):
     errors = []
-    title = s.get('title', '')
+    title = s.get('title') if isinstance(s.get('title'), str) else ''
     if not isinstance(title, str) or not title.startswith('In This World') or len(title) > 60:
         errors.append('Title must begin In This World and be at most 60 characters')
     if any(h.get('title', '').casefold() == title.casefold() for h in history + queued):
         errors.append('Duplicate title')
     names = set().union(*(set(q.get('characters', {})) for q in queued)) if queued else set()
     names.update(n for h in history for n in h.get('cast', []))
-    chars = s.get('characters', {})
+    chars = s.get('characters') if isinstance(s.get('characters'), dict) else {}
     if not isinstance(chars, dict) or not chars or names.intersection(chars):
         used = ', '.join(sorted(names.intersection(chars))) if isinstance(chars, dict) else ''
         errors.append('Need a new cast, with fixed full appearances'
                       + (f' (these names are already used: {used})' if used else ' (characters must be a name-to-appearance map)'))
     if s.get('music_mood') not in {'emotional', 'mystery', 'dramatic', 'epic', 'funny'}:
         errors.append('Invalid music_mood')
-    if len(s.get('tags', [])) != 15:
+    if not isinstance(s.get('tags'), list) or len(s['tags']) != 15 or not all(isinstance(t, str) for t in s['tags']):
         errors.append('Need exactly 15 tags')
     banter = s.get('mode') == 'banter'
     style_tag = '#animecomedy' if banter else '#retroanime'
-    if not all(t in s.get('description', '') for t in ('#anime', '#shorts', '#animestory', style_tag)):
+    if not isinstance(s.get('description'), str) or not all(t in s.get('description', '') for t in ('#anime', '#shorts', '#animestory', style_tag)):
         errors.append('Missing required description hashtags')
     scenes = s.get('scenes', [])
     micro = s.get('duration_seconds') == 10
@@ -65,6 +65,9 @@ def validate(s, history, queued):
         if not isinstance(scene, dict):
             errors.append(f'Scene {i} must be an object'); continue
         line = scene.get('say', '')
+        if not isinstance(line, str):
+            errors.append('say must be a single string')
+            continue
         if banter:
             turns = line.split('|')
             if len(chars) != 2 or len(turns) != 3 or any(not t.strip() for t in turns):
@@ -186,6 +189,8 @@ Names to avoid: {json.dumps(names)}'''
                     continue
                 if script is starter:
                     print('Reviewing original draft:', script['title'])
+                if not isinstance(script.get('music_mood'), str):
+                    script['music_mood'] = 'funny'
                 script.update(format=fmt['id'], duration_seconds=10, mode='banter')
                 errors = validate(script, history, queued)
                 review = {}
@@ -198,6 +203,8 @@ Do not reward complexity, repetition, or a twist that relies on unstated informa
 Return {{"scores":{{criterion:number for all seven criteria}},"weakest":"specific defect or none","fixes":["concrete changes"]}}.
 Script: {json.dumps(script, ensure_ascii=False)}''', f'{index}-{attempt}-review', prefer_meta=True)
                     name = dt.datetime.now(dt.UTC).strftime('%Y%m%d_%H%M%S') + f'_{index:02d}_{fmt["id"]}.json'
+                    if not isinstance(review, dict):
+                        review = {}
                     if save_accepted(script, review, history, queued, queue_dir / name):
                         report['added'].append(script['title'])
                         queued.append(script)

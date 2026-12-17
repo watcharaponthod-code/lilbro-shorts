@@ -26,3 +26,27 @@ class BanterTests(unittest.TestCase):
         make.verify_line(line, line.replace("|", " "))
         with self.assertRaises(make.QualityReject):
             make.verify_line(line, line.rsplit("|", 1)[0])
+
+    def test_malformed_provider_reply(self):
+        draft = self.drafts[0]
+        draft.update(tags=None, characters=None, title=None, description=None)
+        draft["scenes"][0]["say"] = ["a", "b"]
+        self.assertTrue(validate(draft, [], []))
+
+    def test_native_copy(self):
+        import tempfile
+        from unittest.mock import patch, Mock
+        from types import SimpleNamespace
+        probe = {"format": {"duration": "10"}, "streams": [
+            {"codec_type": "video", "width": 720, "height": 1280}, {"codec_type": "audio"}]}
+        line = self.drafts[0]["scenes"][0]["say"]
+        model = Mock()
+        model.transcribe.return_value = ([SimpleNamespace(text=line.replace("|", " "))], None)
+        with tempfile.TemporaryDirectory() as tmp, patch.dict("sys.modules", {
+                "faster_whisper": SimpleNamespace(WhisperModel=lambda *a, **kw: model)
+        }), patch.object(make.subprocess, "check_output", side_effect=[json.dumps(probe), bytes(64)]):
+            source = Path(tmp) / "input.mp4"
+            source.write_bytes(b"original audio and video")
+            final, duration = make.native_short(source, Path(tmp), line)
+            self.assertEqual(duration, 10)
+            self.assertEqual(final.read_bytes(), source.read_bytes())
