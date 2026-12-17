@@ -1,53 +1,34 @@
 {
-  "checked_at": "2026-12-17T16:18:01.181898+00:00",
-  "before": 2,
+  "checked_at": "2026-12-17T16:24:22.546513+00:00",
+  "before": 0,
   "added": [
-    "In This World Shoes Wait for Their Walking Partner"
+    "In This World Your Shadow Snitches",
+    "In This World Umbrellas Pick Sides"
   ],
   "rejected": [
     {
-      "title": "In This World Paper Cranes Rise When Someone Thinks of You",
+      "title": "In This World The Gadget Turns Into A Crane",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 7,
+          "hook": 6,
           "clarity": 5,
           "logic": 4,
-          "escalation": 5,
-          "payoff": 5,
-          "originality": 6,
-          "visual": 8
-        },
-        "weakest": "Crane direction reverses the rule: it starts near Yume and lands with Raku, so who is thinking of whom is unclear, and the line ends with ungrammatical 'him?'",
-        "fixes": [
-          "Start crane in Raku's hands on opposite rooftop, fly it to Yume so sender and receiver read instantly",
-          "Replace line with: 'When a paper crane climbs the sky, someone is thinking of you.'",
-          "End on crane landing in Yume's open hands as she looks across and sees Raku smiling, removing matching crane and broth droplet"
-        ]
-      }
-    },
-    {
-      "title": "In This World Paper Cranes Seek the Ones Who Miss You",
-      "errors": [],
-      "review": {
-        "scores": {
-          "hook": 7,
-          "clarity": 4,
-          "logic": 3,
           "escalation": 6,
           "payoff": 5,
           "originality": 6,
-          "visual": 8
+          "visual": 7
         },
-        "weakest": "Rule contradiction: title says cranes seek who misses you, line says things rise when I miss someone, so payoff proves opposite",
+        "weakest": "Daichi slams a cracked smartphone but Mako's earbuds transform, so the gadget, manual claim, and crane payoff do not connect; line three also announces the transformation instead of letting it surprise.",
         "fixes": [
-          "Change line to: 'Paper cranes fly to whoever misses you most. It never chose me.'",
-          "Remove sketch unfolding and photo; land crane on empty chair beside second untouched tea cup",
-          "Start frame 0 with crane already trembling/lifting toward chair for instant hook"
+          "Make one object throughout: Daichi slams the tangled earbuds Mako claimed she fixed.",
+          "Change line two to claim she followed the manual exactly, setting up the impossible result.",
+          "Replace line three with a spontaneous reaction after the crane forms, such as 'That was step four?'",
+          "End on the crane stealing or nesting in Daichi's hair while Mako smugly says nothing, resolving the argument visually."
         ]
       }
     }
   ],
-  "queue_count": 3,
-  "hours_since_upload": 0.19
+  "queue_count": 2,
+  "hours_since_upload": 0.26
 }
