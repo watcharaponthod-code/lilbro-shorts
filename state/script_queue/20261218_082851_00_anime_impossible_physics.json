@@ -1,0 +1,50 @@
+{
+ "format": "anime_impossible_physics",
+ "title": "In This World Lies Shrink Your Chair",
+ "description": "A meeting about credit goes downhill. #anime #shorts #animestory #animecomedy",
+ "music_mood": "funny",
+ "tags": [
+  "anime",
+  "anime comedy",
+  "anime shorts",
+  "office comedy",
+  "workplace",
+  "funny animation",
+  "anime skit",
+  "english dub",
+  "comedy shorts",
+  "plot twist",
+  "anime argument",
+  "banter",
+  "anime argument",
+  "original anime",
+  "anime roast"
+ ],
+ "characters": {
+  "Toshinariho": "28-year-old man with a buzz cut and gray suit",
+  "Reimika": "29-year-old woman in a burgundy blazer with short black hair"
+ },
+ "scenes": [
+  {
+   "say": "Did you seriously tell the boss you did everything?|Yeah, I carried this entire team!|Your chair calls bullshit.",
+   "video": "[0-4s] Daylit office. Toshinariho drops a heavy report onto the desk. Reimika sits tall in a swivel chair. [4-7s] As she boasts her chair sinks a foot. [7-10s] Chair collapses to floor level. Only her angry eyes peek over the desktop.",
+   "sfx": []
+  }
+ ],
+ "duration_seconds": 10,
+ "mode": "banter",
+ "quality": {
+  "avg": 8.43,
+  "scores": {
+   "hook": 8.0,
+   "clarity": 9.0,
+   "logic": 9.0,
+   "escalation": 8.0,
+   "payoff": 9.0,
+   "originality": 7.0,
+   "visual": 9.0
+  },
+  "reviewer": "cloud-editor",
+  "reviewed_at": "2026-12-18T08:28:51.710528+00:00"
+ }
+}

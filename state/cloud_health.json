@@ -1,39 +1,12 @@
 {
-  "checked_at": "2026-12-18T01:33:14.719263+00:00",
-  "before": 0,
+  "checked_at": "2026-12-18T08:28:32.104211+00:00",
+  "before": 1,
   "added": [
-    "In This World Tears Fix Broken Screens"
+    "In This World Lies Shrink Your Chair",
+    "In This World Pets Repeat Your Secrets",
+    "In This World Bragging Inflates Your Head"
   ],
-  "rejected": [
-    {
-      "title": "In This World The Pen Has a Grudge",
-      "errors": [],
-      "review": {
-        "scores": {
-          "hook": 6,
-          "clarity": 5,
-          "logic": 4,
-          "escalation": 6,
-          "payoff": 4,
-          "originality": 5,
-          "visual": 6
-        },
-        "weakest": "Payoff mismatch: 'now it writes you' promises writing, but visual is only a glitter burst",
-        "fixes": [
-          "Make the pen scribble 'CHEATER' across Tsubu's shirt in shot 3",
-          "Or change line 3 to 'Fine, it's cursed—now it explodes on you!' to match glitter",
-          "Show pen glowing before line 3 so curse is set up, not invented"
-        ]
-      }
-    },
-    {
-      "title": "In This World Time Stamps My Lunch",
-      "errors": [
-        "Need a new cast, with fixed full appearances (these names are already used: Mika)"
-      ],
-      "review": {}
-    }
-  ],
-  "queue_count": 1,
-  "hours_since_upload": 4.73
+  "rejected": [],
+  "queue_count": 4,
+  "hours_since_upload": 11.61
 }
