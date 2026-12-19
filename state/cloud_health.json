@@ -1,73 +1,75 @@
 {
-  "checked_at": "2026-12-19T08:05:30.897142+00:00",
-  "before": 1,
+  "checked_at": "2026-12-19T14:20:11.312295+00:00",
+  "before": 0,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Paper Cranes Reverse Lunch",
-      "errors": [],
-      "review": {
-        "scores": {
-          "hook": 5,
-          "clarity": 3,
-          "logic": 3,
-          "escalation": 6,
-          "payoff": 4,
-          "originality": 6,
-          "visual": 6
-        },
-        "weakest": "The paper crane rule is never stated, so the sandwich vanishing reads as random magic instead of a payoff.",
-        "fixes": [
-          "Open on Tetsuo biting Miyako's labeled sandwich while Miyako points at the crane: 'Touch a crane, lunch rewinds!'",
-          "Make line 2 trigger it visibly: Tetsuo taps the crane, the bite marks un-eat in reverse, then the whole sandwich zips back into Miyako's lunchbox.",
-          "End resolved: Miyako grabs the restored sandwich and bites it; Tetsuo holds only crumbs and says nothing, letting the visual land."
-        ]
-      }
-    },
-    {
-      "title": "In This World Ramen Revolt",
+      "title": "In This World Coffee Wars Inflate Ego",
       "errors": [],
       "review": {
         "scores": {
           "hook": 7,
           "clarity": 4,
-          "logic": 4,
-          "escalation": 6,
-          "payoff": 5,
+          "logic": 3,
+          "escalation": 5,
+          "payoff": 3,
           "originality": 5,
           "visual": 7
         },
-        "weakest": "Third line is ungrammatical and the noodle spray is not caused by the stated auto-serve rule",
+        "weakest": "Payoff relies on an unstated literal ego balloon; 'sip your ego' does not cause the burst or coffee splash, so the final visual reads as random instead of a resolved joke.",
         "fixes": [
-          "Change third line to 'Even the noodles have better taste than you!'",
-          "Make auto-serve rule clear: packet flies to whoever skipped lunch",
-          "Set up spray in shot 2 with packet shaking and steam venting toward Kiyoshi"
+          "Replace ego balloon with Renji grabbing Yumei's miniature sample coffee and drinking it in one gulp.",
+          "Change third line to a clear win: 'Fine. Your tiny coffee is mine now.'",
+          "Make splash consequence direct: he squeezes the tiny cup, it pops, coffee hits his own suit while Yumei deadpans."
         ]
       }
     },
     {
-      "title": "In This World The Mug Has a Memory",
+      "title": "In This World A Crane Can Sue",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 6,
+          "clarity": 4,
+          "logic": 4,
+          "escalation": 7,
+          "payoff": 4,
+          "originality": 6,
+          "visual": 7
+        },
+        "weakest": "Payoff line about a restraining order has no visual setup and does not match the crane crashing onto Haruto's suddenly appearing hat",
+        "fixes": [
+          "Make line 1 name the crane as the stolen idea: 'You stole my living crane idea again?'",
+          "Replace the restraining order line with a payoff matching the crash, e.g. 'Great, now it's claiming your head.'",
+          "Remove the unestablished hat; have the crane flatten Haruto's hair or knock his tie over his face",
+          "Show the crane move in shot 1 so the living-crane rule is immediately visible"
+        ]
+      }
+    },
+    {
+      "title": "In This World The Mug Claims Time",
       "errors": [],
       "review": {
         "scores": {
           "hook": 6,
           "clarity": 4,
           "logic": 3,
-          "escalation": 7,
-          "payoff": 5,
-          "originality": 6,
-          "visual": 8
+          "escalation": 5,
+          "payoff": 4,
+          "originality": 5,
+          "visual": 6
         },
-        "weakest": "Rule is never stated in dialogue or visuals, so coffee erupting onto Takumi reads as random, not as the unspillable mug choosing him; title/description carry unstated information",
+        "weakest": "Payoff contradicts stated rule: mug supposedly only freezes itself, then Mirei's smile freezes with no setup, and 'silenced your brag' lands after she already finished bragging",
         "fixes": [
-          "Line 1 state rule visibly: 'That's my unspillable mug, it never spills on me' while Yuna holds it steady",
-          "Make line 2 cause consequence: Yuna tosses it to Takumi saying 'Then catch, caffeine hands' so transfer triggers spill",
-          "Line 3 land after spill as payoff: 'Told you. It only spills on thieves' with mug landing upright and dry beside soaked Takumi"
+          "Make rule visual in shot 1: mug stops mid-air steam/coffee while clock and people move",
+          "Change line 2 to state one clear rule: 'It freezes the coffee, not time!'",
+          "Payoff must use that rule: Sorae flips frozen coffee puck onto her papers, line 3: 'Great. Now your deadline's frozen too.'",
+          "Remove smile-freezing and solidifying mug; keep only frozen coffee as the visible consequence"
         ]
       }
     }
   ],
-  "queue_count": 1,
-  "hours_since_upload": 1.23,
+  "queue_count": 0,
+  "hours_since_upload": 1.26,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
