@@ -1,32 +1,53 @@
 {
-  "checked_at": "2026-12-19T21:11:03.505785+00:00",
+  "checked_at": "2026-12-19T23:10:49.061302+00:00",
   "before": 0,
-  "added": [],
+  "added": [
+    "In This World Mirrors Tell the Truth"
+  ],
   "rejected": [
     {
-      "title": "In This World Donut Drama Turns Origami",
+      "title": "In This World The Ramen Clock Rewinds",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 5,
-          "clarity": 4,
-          "logic": 3,
-          "escalation": 4,
-          "payoff": 3,
-          "originality": 5,
-          "visual": 6
+          "hook": 7,
+          "clarity": 6,
+          "logic": 4,
+          "escalation": 7,
+          "payoff": 6,
+          "originality": 6,
+          "visual": 7
         },
-        "weakest": "Paper crane levitating and vanishing the donut is an unstated rule with no setup or payoff, leaving the donut argument unresolved",
+        "weakest": "Rewind rule is inconsistent and dialogue mismatches visual: broth stays spilled, then Mikoto is drenched while Sorae claims broth is on his shirt",
         "fixes": [
-          "Remove the crane or establish it in shot 1 visibly stealing donuts",
-          "Make line 3 react to the visible consequence instead of a generic insult",
-          "End with a clear winner: crane gives donut to Sorae or Tsubu is caught holding it",
-          "Fix hook contradiction: show empty box, not Sorae slamming a half-eaten donut she claims he hogged"
+          "State one clear rule: hourglass rewinds food only, not spills",
+          "Make Sorae visibly broth-soaked in final shot to match his line, not Mikoto",
+          "Show broth splash onto Sorae in shot 1 before the rewind so payoff is set up"
+        ]
+      }
+    },
+    {
+      "title": "In This World The Door Takes Your Words Literally",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 6,
+          "clarity": 6,
+          "logic": 5,
+          "escalation": 6,
+          "payoff": 7,
+          "originality": 6,
+          "visual": 7
+        },
+        "weakest": "Dialogue/video mismatch: Miyako tells Rintaro to say 'let go' but video has her saying it, and 'hold on' freezing is not set up before it happens",
+        "fixes": [
+          "Make line 1 show door already frozen on Rintaro's hand: 'Your 'hold on' froze the door, idiot!'",
+          "Align speaker: Miyako herself says 'let go' in line 3 to trigger slam",
+          "Replace 'watch this' with direct trigger word for instant payoff"
         ]
       }
     }
   ],
-  "queue_count": 0,
-  "hours_since_upload": 8.05,
-  "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
+  "queue_count": 1,
+  "hours_since_upload": 10.08
 }
