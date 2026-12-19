@@ -1,73 +1,53 @@
 {
-  "checked_at": "2026-12-18T20:39:12.013769+00:00",
-  "before": 3,
-  "added": [],
+  "checked_at": "2026-12-19T01:25:32.801451+00:00",
+  "before": 1,
+  "added": [
+    "In This World Fridges Lock Out Liars"
+  ],
   "rejected": [
     {
-      "title": "In This World A Mug's Curse Gets a Snarky Reply",
+      "title": "In This World A Pen Becomes A Crane",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 7,
+          "hook": 8,
           "clarity": 5,
           "logic": 4,
-          "escalation": 7,
-          "payoff": 6,
+          "escalation": 6,
+          "payoff": 4,
           "originality": 6,
-          "visual": 7
+          "visual": 8
         },
-        "weakest": "Cursed crane rule is unstated: no setup for why it makes the mug drip onto Takeshi",
+        "weakest": "Payoff line claims coffee writes but crane only lands in it, so joke does not resolve visually",
         "fixes": [
-          "Show crane pecking mug in shot 1 so blame is visible",
-          "Change line 2 to state rule: 'It curses whoever blames it!'",
-          "Make coffee arc clearly from mug crack to his shirt in final shot"
+          "Change final line to match action: 'Great, now it drinks my coffee too.'",
+          "Make crane dip beak and draw ink line on napkin before landing in coffee",
+          "Have Rinzo lift coffee and crane shakes ink onto his shirt for clear consequence"
         ]
       }
     },
     {
-      "title": "In This World a Paper Crane Wins a Bet",
+      "title": "In This World The Timer Eats Snacks",
       "errors": [],
       "review": {
         "scores": {
           "hook": 6,
           "clarity": 5,
-          "logic": 5,
-          "escalation": 7,
-          "payoff": 7,
-          "originality": 6,
-          "visual": 8
-        },
-        "weakest": "Line 2 calls the inflatable crane a 'sad balloon' and the bet in the title is never stated, so the win reads as random",
-        "fixes": [
-          "Change line 2 to 'At least mine's not a sad paper napkin.' to match the visual insult",
-          "Make line 1 state the bet: 'Your paper crane can't beat my real crane!'",
-          "Show Mikael over-pumping deliberately to win, so the burst is caused by her escalation"
-        ]
-      }
-    },
-    {
-      "title": "In This World the Paper Crane Remembers My Mistake",
-      "errors": [],
-      "review": {
-        "scores": {
-          "hook": 7,
-          "clarity": 6,
-          "logic": 5,
+          "logic": 4,
           "escalation": 6,
-          "payoff": 6,
-          "originality": 7,
+          "payoff": 4,
+          "originality": 6,
           "visual": 7
         },
-        "weakest": "Payoff relies on reading a tiny 'Excuse filed' note and the memory-keeping rule is never shown, so the filing joke is unstated",
+        "weakest": "Payoff mismatch: line says timer ate your ego but visual shows sandwich vanishing, so joke does not land",
         "fixes": [
-          "Show the crane replaying Mirei's excuse in her voice before it sticks to her sleeve",
-          "Replace the written note with the crane stamping her sleeve and dragging her hand back to the torn wing",
-          "Make line 3 react to that visible stamp instead of explaining the filing metaphor"
+          "Change third line to 'Timer ate your sandwich' to match vanishing visual",
+          "Make first line state rule visually: 'That timer freezes time on my sandwich?'",
+          "Show timer chewing/biting sandwich in shot 2 to set up eating payoff"
         ]
       }
     }
   ],
-  "queue_count": 3,
-  "hours_since_upload": 2.86,
-  "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
+  "queue_count": 2,
+  "hours_since_upload": 0.26
 }
