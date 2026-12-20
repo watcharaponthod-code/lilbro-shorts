@@ -1,53 +1,32 @@
 {
-  "checked_at": "2026-12-19T23:10:49.061302+00:00",
+  "checked_at": "2026-12-20T04:49:42.764006+00:00",
   "before": 0,
-  "added": [
-    "In This World Mirrors Tell the Truth"
-  ],
+  "added": [],
   "rejected": [
     {
-      "title": "In This World The Ramen Clock Rewinds",
-      "errors": [],
-      "review": {
-        "scores": {
-          "hook": 7,
-          "clarity": 6,
-          "logic": 4,
-          "escalation": 7,
-          "payoff": 6,
-          "originality": 6,
-          "visual": 7
-        },
-        "weakest": "Rewind rule is inconsistent and dialogue mismatches visual: broth stays spilled, then Mikoto is drenched while Sorae claims broth is on his shirt",
-        "fixes": [
-          "State one clear rule: hourglass rewinds food only, not spills",
-          "Make Sorae visibly broth-soaked in final shot to match his line, not Mikoto",
-          "Show broth splash onto Sorae in shot 1 before the rewind so payoff is set up"
-        ]
-      }
-    },
-    {
-      "title": "In This World The Door Takes Your Words Literally",
+      "title": "In This World the Office Crane Won't Stay Still",
       "errors": [],
       "review": {
         "scores": {
           "hook": 6,
-          "clarity": 6,
-          "logic": 5,
+          "clarity": 5,
+          "logic": 4,
           "escalation": 6,
-          "payoff": 7,
+          "payoff": 4,
           "originality": 6,
           "visual": 7
         },
-        "weakest": "Dialogue/video mismatch: Miyako tells Rintaro to say 'let go' but video has her saying it, and 'hold on' freezing is not set up before it happens",
+        "weakest": "Payoff line asks what the hologram already showed, then crane becoming an airplane is an unstated twist with no joke landing",
         "fixes": [
-          "Make line 1 show door already frozen on Rintaro's hand: 'Your 'hold on' froze the door, idiot!'",
-          "Align speaker: Miyako herself says 'let go' in line 3 to trigger slam",
-          "Replace 'watch this' with direct trigger word for instant payoff"
+          "Move hologram replay to after line 3 so it proves his point as the payoff",
+          "Replace line 3 with a specific replayed insult, e.g. 'Then why's it calling you cheap?'",
+          "Cut paper airplane transformation or set it up in line 1 as escaping when touched",
+          "Make line 1 accusation specific: 'You touched my memory crane again!'"
         ]
       }
     }
   ],
-  "queue_count": 1,
-  "hours_since_upload": 10.08
+  "queue_count": 0,
+  "hours_since_upload": 4.85,
+  "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
