@@ -1,31 +1,73 @@
 {
-  "checked_at": "2026-12-20T10:45:10.653452+00:00",
+  "checked_at": "2026-12-20T12:37:16.076602+00:00",
   "before": 0,
   "added": [],
   "rejected": [
     {
-      "title": "In This World The Paper Crane Won’t Stick",
+      "title": "In This World The Espresso Timer Backfires",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 5,
-          "clarity": 3,
-          "logic": 2,
-          "escalation": 5,
+          "hook": 7,
+          "clarity": 5,
+          "logic": 4,
+          "escalation": 6,
+          "payoff": 5,
+          "originality": 7,
+          "visual": 8
+        },
+        "weakest": "Rule is unstated and visuals contradict it: coffee flows upward into the mug, then reverses back into the machine, so 'rewinds' never reads cleanly.",
+        "fixes": [
+          "State one rule in line 1: 'You set the timer backwards, idiot!'",
+          "Make all coffee move one way only: full mug visibly un-pours back into the machine across shots 2-3.",
+          "Move the payoff to line 3 after the mug empties: 'Great. Now un-drink your deadline.'"
+        ]
+      }
+    },
+    {
+      "title": "In This World The Catapult Cactus Clash",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 6,
+          "clarity": 4,
+          "logic": 3,
+          "escalation": 6,
           "payoff": 4,
-          "originality": 6,
+          "originality": 7,
+          "visual": 7
+        },
+        "weakest": "Payoff relies on unstated rule that cactus sprouts a crane, and 'punchline' line does not explain it",
+        "fixes": [
+          "Make line 2 state the rule: 'Your crane-catapult curses whatever it hits to grow cranes!'",
+          "Change line 3 to a concrete reaction: 'Great, now I'm the cactus perch!' as crane lands on Riku",
+          "Show catapult already aimed at cactus in shot 1 so the shot in shot 2 reads instantly"
+        ]
+      }
+    },
+    {
+      "title": "In This World The Mug Has a Mind",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 6,
+          "clarity": 4,
+          "logic": 3,
+          "escalation": 4,
+          "payoff": 4,
+          "originality": 5,
           "visual": 6
         },
-        "weakest": "Dialogue and visuals contradict: bag/ceiling glue is claimed while crane levitates from lunchbox, so the sticking rule is never established",
+        "weakest": "Mug screen reads 'Daichi' while Yukari claims it says she owns it, contradicting the rule and payoff",
         "fixes": [
-          "Make line 1 match shot 1: 'Why is that crane in my lunchbox?'",
-          "Replace ceiling claim with visible rule: 'It sticks to whoever lied last.'",
-          "Show crane stick to Mizuki's cheek on payoff instead of bouncing off, proving the rule"
+          "Make line 1 Yukari's accusation match Daichi holding the mug, or swap speakers",
+          "Change screen to read 'YUKARI' in shot 2, then flip to 'EMPTY' in shot 3 as the visible consequence",
+          "Replace water sip with Daichi forced to refill the mug for Yukari to resolve ownership"
         ]
       }
     }
   ],
   "queue_count": 0,
-  "hours_since_upload": 10.78,
+  "hours_since_upload": 12.7,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
