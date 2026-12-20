@@ -1,31 +1,73 @@
 {
-  "checked_at": "2026-12-20T16:05:10.585675+00:00",
+  "checked_at": "2026-12-20T18:35:31.298914+00:00",
   "before": 0,
   "added": [],
   "rejected": [
     {
-      "title": "In This World Coffee Chaos Freezes Time",
+      "title": "In This World The Fridge Turns Food to Fossils",
       "errors": [],
       "review": {
         "scores": {
-          "hook": 6,
+          "hook": 5,
+          "clarity": 6,
+          "logic": 4,
+          "escalation": 6,
+          "payoff": 6,
+          "originality": 7,
+          "visual": 7
+        },
+        "weakest": "Fossil rule is unstated in dialogue and the freezer line does not cause or explain the petrification",
+        "fixes": [
+          "Open on already gray, cracking sushi splitting the container for an instant visual hook",
+          "Change line 2 to state the rule, e.g. 'One night in there fossilizes anything!'",
+          "Make Jun tap the stone sushi in shot 3 so the clink and a tooth-risk gag land the payoff"
+        ]
+      }
+    },
+    {
+      "title": "In This World A Folded Promise Flips",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 7,
+          "clarity": 5,
+          "logic": 4,
+          "escalation": 7,
+          "payoff": 5,
+          "originality": 6,
+          "visual": 7
+        },
+        "weakest": "First line about stealing spotlight is disconnected, and why the crane would explode then flatten is unstated",
+        "fixes": [
+          "Change line 1 to: 'Hands off my glowing crane, idiot!' to state the conflict visually",
+          "Change line 2 to: 'It's overfolded, it'll burst flat!' to set up the payoff rule",
+          "Make line 3: 'Great, you saved it into a pancake.' for a cleaner final joke"
+        ]
+      }
+    },
+    {
+      "title": "In This World The Crane Refuses To Fly",
+      "errors": [],
+      "review": {
+        "scores": {
+          "hook": 5,
           "clarity": 4,
           "logic": 3,
           "escalation": 5,
           "payoff": 3,
           "originality": 5,
-          "visual": 7
+          "visual": 6
         },
-        "weakest": "Rule contradicts visual and payoff: line says only clocks freeze, but coffee freezes mid-air, and 'your brag just turned ice' has no setup or meaning",
+        "weakest": "Third line 'just a doodle' is unrelated to ego insult and forehead collapse, so no rule or payoff reads",
         "fixes": [
-          "Make rule match visual: 'only spilled coffee freezes, not us'",
-          "Replace payoff with consequence of frozen coffee, e.g. left character catches the frozen splash and drinks it like a popsicle",
-          "Show stopped clock in first shot to make time hook instantly visible"
+          "Make line 1 state a clear rule: 'That crane only flies for honest people'",
+          "Change line 3 to pay off ego: 'Great, it chose your forehead to land on'",
+          "Show crane refusing to lift in shot 1, then lifting only after Yume's insult in shot 2"
         ]
       }
     }
   ],
   "queue_count": 0,
-  "hours_since_upload": 16.11,
+  "hours_since_upload": 18.69,
   "error": "RuntimeError: Cloud maintenance needs attention; see state/cloud_health.json"
 }
